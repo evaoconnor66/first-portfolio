@@ -2,7 +2,7 @@ name: Deploy Portfolio to GitHub Pages
 
 on:
   push:
-    branches: [portfolio-redesign]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
