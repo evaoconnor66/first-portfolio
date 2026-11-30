@@ -93,9 +93,15 @@ const project = projects.find((project) => project.id === id);
 {/*============================================
 shows the content for my equia 
 ============================================*/}
+{/* Temporarily displays a Coming Soon message for unfinished case studies */}
+{["equia", "nuvair", "nos-nua"].includes(project.id) && (
+  <p className="project-coming-soon">
+    Full case study coming soon.
+  </p>
+)}
 
 {/* Displays the Equia case study only on the Equia page */}
-{project.id === "equia" && (
+{project.id === "equia" && false && (
  <>
 
 {/* gives a short overview of the project */}
