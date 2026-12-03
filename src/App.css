@@ -2977,3 +2977,85 @@ border-radius: 4px;
   font-style: italic;
   margin: 30px 0 50px;
 }
+/* GLOBAL IMAGE LIGHTBOX */
+
+/* Enlarged image container */
+.image-lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 40px;
+  border: none;
+  background: transparent;
+  box-sizing: border-box;
+}
+
+/* Centres the enlarged image */
+.image-lightbox[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Dark background behind the image */
+.image-lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.9);
+}
+
+/* Displays the full image without cropping */
+.image-lightbox img {
+  width: auto;
+  height: auto;
+  max-width: 90vw;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 4px;
+  cursor: default;
+}
+
+/* Close button */
+.image-lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  width: 45px;
+  height: 45px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  font-size: 32px;
+  cursor: pointer;
+  z-index: 1;
+}
+
+/* Close button hover effect */
+.image-lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Zoom cursor for eligible images */
+img:not(nav img, header img, footer img, a img, button img, dialog img) {
+  cursor: zoom-in;
+}
+
+/* Mobile lightbox adjustments */
+@media (max-width: 768px) {
+  .image-lightbox {
+    padding: 15px;
+  }
+
+  .image-lightbox img {
+    max-width: 95vw;
+    max-height: 80vh;
+  }
+
+  .image-lightbox-close {
+    top: 15px;
+    right: 15px;
+  }
+}
