@@ -2,6 +2,10 @@ import { useState } from "react";
 import { Link, useParams } from "react-router";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import EquiaResearchExpandable, {
+  EquiaResearchDetail,
+  type EquiaResearchCategoryId,
+} from "../components/EquiaResearchExpandable";
 import { projects } from "../data/projects";
 
 
@@ -13,6 +17,13 @@ function ProjectDetail() {
 const [selectedPhoto, setSelectedPhoto] = useState<number | null>(null);
 // Finds the project that matches the ID in the URL
 const project = projects.find((project) => project.id === id);
+const [researchOpen, setResearchOpen] = useState(false);
+const [researchCategory, setResearchCategory] = useState<EquiaResearchCategoryId | null>(null);
+
+function handleResearchMainToggle(open: boolean) {
+  setResearchOpen(open);
+  if (!open) setResearchCategory(null);
+}
 
 
   // Shows a message if the project cannot be found
@@ -35,7 +46,9 @@ const project = projects.find((project) => project.id === id);
 </Link>
 
 {/* Introduces the selected portfolio project */}
-<section className="project-detail-intro">
+<section className={`project-detail-intro ${
+  project.id === "equia" ? "equia-project-intro" : ""
+}`}>
 
   {/* Displays the completion year and project type */}
   <p className="project-details">
@@ -46,7 +59,11 @@ const project = projects.find((project) => project.id === id);
   <h1>{project.title}</h1>
 
   {/* Displays the project introduction */}
-  <p>{project.description}</p>
+  <p>
+    {project.id === "equia"
+      ? "Early insight for better equine care."
+      : project.description}
+  </p>
 
 </section>
 
@@ -56,7 +73,9 @@ const project = projects.find((project) => project.id === id);
 {/* Hides the main cover image on the photography project only */}
 {project.id !== "photography-series" && (
 
-<div className="project-detail-image">
+<div className={`project-detail-image ${
+  project.id === "equia" ? "equia-project-cover" : ""
+}`}>
   {project.id === "click-into-the-moment" ? (
 
     // Shows the video instead of the cover image
@@ -104,67 +123,370 @@ shows the content for my equia
 {project.id === "equia" && (
  <>
 
-{/* gives a short overview of the project */}
-<section className="project-overview">
-  <h2>Project Overview</h2>
+{/* Summarises the Equia project information */}
+<div className="project-quick-info equia-project-info">
+  <div className="project-info-item">
+    <span>My Role</span>
+    <p>Product Designer</p>
+  </div>
 
-  <p>
-  Equia is a connected equine back monitoring and recovery system designed to help riders identify early signs of discomfort and support preventative care. Developed as my final-year Product Design & Technology project, the system combines a handheld scanning device, therapeutic recovery rug and connected mobile application. The project involved user-centred research, concept development, CAD modelling, physical prototyping and iterative testing to create a practical solution for everyday equestrian environments.
+  <div className="project-info-item">
+    <span>Project Type</span>
+    <p>Individual Final Year Project</p>
+  </div>
+
+  <div className="project-info-item">
+    <span>Year</span>
+    <p>2025–2026</p>
+  </div>
+
+  <div className="project-info-item">
+    <span>Duration</span>
+    <p>6 months</p>
+  </div>
+
+  <div className="project-info-item">
+    <span>Tools</span>
+    <p>SolidWorks, Blender, Figma, Affinity &amp; Arduino</p>
+  </div>
+
+  <div className="project-info-item">
+    <span>Deliverables</span>
+    <p>Physical prototypes, digital experience &amp; product visualisation</p>
+  </div>
+</div>
+
+{/* Introduces the Equia challenge and contribution */}
+<div className="project-overview-grid equia-project-overview">
+  <div className="project-overview-item">
+    <span className="project-section-label">
+      <span className="equia-heading-number">01</span> The Challenge
+    </span>
+
+    <h2>Recognising the unseen.</h2>
+
+    <p>
+      Equine back discomfort can be difficult to identify during everyday riding routines, particularly before visible signs of discomfort develop.
+    </p>
+
+    <p>
+      Equia explores how product design and technology could support earlier awareness and more accessible preventative care.
+    </p>
+  </div>
+
+  <div className="project-overview-item">
+    <span className="project-section-label">
+      <span className="equia-heading-number">02</span> My Contribution
+    </span>
+
+    <h2>What I did.</h2>
+
+    <div className="equia-contribution-list">
+      <span>User-centred research</span>
+      <span>Concept development</span>
+      <span>CAD &amp; engineering design</span>
+      <span>Physical prototyping</span>
+      <span>Textile design &amp; construction</span>
+      <span>User testing &amp; evaluation</span>
+      <span>UX/UI design</span>
+      <span>Branding &amp; packaging</span>
+    </div>
+  </div>
+</div>
+
+{/* Introduces the Equia system solution */}
+<section className="equia-solution">
+  <div className="equia-solution-heading">
+    <span className="project-section-label">
+      <span className="equia-heading-number">03</span> THE SOLUTION
+    </span>
+    <h2>One connected experience.</h2>
+  </div>
+
+  <p className="equia-solution-introduction">
+    Equia brings together physical product design and digital technology to explore a more accessible approach to equine back monitoring and recovery.
   </p>
+
+  <div className="equia-product-showcase">
+    <article className="equia-product">
+      <div className="equia-product-image">
+        <img
+          src={`${import.meta.env.BASE_URL}images/equia/equia-sense-hero.png`}
+          alt="Equia Sense handheld monitoring device product visualisation"
+        />
+      </div>
+      <span className="equia-product-number"><span className="equia-heading-number">01</span> MONITOR</span>
+      <h3>Equia Sense</h3>
+      <p>
+        Product visualisation of a handheld monitoring device designed to help riders identify changes in their horse's back as part of their everyday care routine.
+      </p>
+    </article>
+
+    <article className="equia-product">
+      <div className="equia-product-image">
+        <img
+          src={`${import.meta.env.BASE_URL}images/equia/equia-restore-hero.jpg`}
+          alt="Equia Restore recovery rug product visualisation"
+        />
+      </div>
+      <span className="equia-product-number"><span className="equia-heading-number">02</span> RECOVER</span>
+      <h3>Equia Restore</h3>
+      <p>
+        Product visualisation of a recovery rug designed to support targeted thermal care while prioritising comfort, practicality and ease of use.
+      </p>
+    </article>
+
+    <article className="equia-product equia-app-product">
+      <div className="equia-product-image">
+        <img
+          src={`${import.meta.env.BASE_URL}images/equia/equia-app-hero.jpg`}
+          alt="Equia App proposed mobile interface visualisation"
+        />
+      </div>
+      <span className="equia-product-number"><span className="equia-heading-number">03</span> CONNECT</span>
+      <h3>Equia App</h3>
+      <p>
+        Proposed mobile interface visualisation designed to guide monitoring, visualise results and track changes over time.
+      </p>
+    </article>
+  </div>
 </section>
 {/* shows the main stages of my design process */}
 <section className="project-process">
-  <h2>Design Process</h2>
+<section className="equia-research">
+  <span className="project-section-label"><span className="equia-heading-number">04</span> RESEARCH &amp; DISCOVERY</span>
+  <h2>Understanding the horse and rider.</h2>
 
+  <div className="equia-research-main">
+    <div className="equia-research-image">
+      <img
+        src={`${import.meta.env.BASE_URL}images/equia/equia-research.png`}
+        alt="Equia research diagram illustrating equine anatomy and saddle fit considerations"
+      />
+    </div>
 
-{/* First stage of the Equia design process */}
+    <div className="equia-research-copy">
+      <h3>Designing around real needs.</h3>
+      <p>
+        I investigated the relationship between equine anatomy, saddle fit, movement and behavioural changes, with a particular focus on developing horses aged two to six.
+      </p>
+      <p>
+        My research identified a gap between professional assessment and the tools available to riders during everyday care.
+      </p>
+
+      <EquiaResearchExpandable
+        mainOpen={researchOpen}
+        activeCategory={researchCategory}
+        onMainToggle={handleResearchMainToggle}
+        onCategoryChange={setResearchCategory}
+      />
+    </div>
+  </div>
+
+  {researchOpen && researchCategory && (
+    <EquiaResearchDetail category={researchCategory} />
+  )}
+
+  <div className="equia-research-findings">
+    <h3>What the research revealed.</h3>
+    <div className="equia-research-findings-grid">
+      <div>
+        <span>01</span>
+        <h4>Comfort is dynamic</h4>
+        <p>Static saddle fit does not necessarily reflect comfort during movement.</p>
+      </div>
+      <div>
+        <span>02</span>
+        <h4>Behaviour matters</h4>
+        <p>Subtle changes in behaviour may be early indicators of discomfort.</p>
+      </div>
+      <div>
+        <span>03</span>
+        <h4>Anatomy changes</h4>
+        <p>Developing horses undergo muscular changes that can affect saddle suitability.</p>
+      </div>
+      <div>
+        <span>04</span>
+        <h4>Everyday practicality</h4>
+        <p>Equipment needs to suit busy, wet and muddy yard environments.</p>
+      </div>
+      <div>
+        <span>05</span>
+        <h4>Accessibility and confidence</h4>
+        <p>Riders need clearer, more accessible guidance.</p>
+      </div>
+      <div>
+        <span>06</span>
+        <h4>Trust and discretion</h4>
+        <p>Solutions should feel intuitive and integrate naturally into existing routines.</p>
+      </div>
+    </div>
+  </div>
+</section>
+  <section className="equia-concept-exploration">
+    <span className="project-section-label"><span className="equia-heading-number">05</span> CONCEPT EXPLORATION</span>
+    <h2>Exploring the possibilities.</h2>
+    <p className="equia-concept-introduction">
+      Following my research, I explored a range of physical product concepts addressing equine comfort, movement, accessibility and everyday care. This allowed me to investigate different approaches before narrowing the project into more developed design directions.
+    </p>
+    <details className="portfolio-expandable equia-research-expandable equia-ideation-disclosure">
+      <summary>
+        <span className="portfolio-expandable-copy">
+          <strong>Explore early ideation sketches</strong>
+          <small>6 initial concepts exploring different design opportunities.</small>
+        </span>
+        <span className="expandable-disclosure-icon" aria-hidden="true"></span>
+      </summary>
+      <div className="equia-research-expandable-content">
+        <div className="equia-ideation-gallery">
+          {[
+            ["01", "Adaptive pressure", "equia-ideation-01.jpg", "Adaptive pressure concept sketch exploring materials that could adapt to movement and changing pressure.", "Exploring materials that could adapt to movement and changing pressure."],
+            ["02", "Visual pressure feedback", "equia-ideation-02.jpg", "Visual pressure feedback concept sketch investigating accessible visual feedback for saddle fit awareness.", "Investigating accessible visual feedback to support awareness of potential saddle fit issues."],
+            ["03", "Shoulder freedom", "equia-ideation-03.jpg", "Shoulder freedom concept sketch exploring material selection and product geometry for natural movement.", "Exploring how material selection and product geometry could accommodate natural movement."],
+            ["04", "Spinal alignment", "equia-ideation-04.jpg", "Spinal alignment concept sketch investigating visual indicators of changes in back posture.", "Investigating visual indicators of changes in back posture."],
+            ["05", "Placement guidance", "equia-ideation-05.jpg", "Placement guidance concept sketch exploring visual cues for consistent equipment placement.", "Exploring simple visual cues to support consistent equipment placement."],
+            ["06", "Everyday practicality", "equia-ideation-06.jpg", "Everyday practicality concept sketch considering durability, cleaning and yard usability.", "Considering durability, cleaning and usability within working yard environments."],
+          ].map(([number, title, filename, alt, description]) => (
+            <article className="equia-ideation-item" key={number}>
+              <div className="equia-ideation-image">
+                <img src={`${import.meta.env.BASE_URL}images/equia/${filename}`} alt={alt} />
+              </div>
+              <p className="equia-ideation-caption">IDEA {number}</p>
+              <h4>{title}</h4>
+              <p>{description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </details>
+
+    <div className="equia-developed-concepts">
+      <h3>Developing three directions.</h3>
+      <p>
+        The initial exploration evolved into three more defined product concepts, each approaching equine comfort and preventative care from a different perspective.
+      </p>
+      <div className="equia-developed-grid">
+        {[
+          ["01", "Adaptive numnah", "equia-concept-numnah.jpg", "Equia adaptive numnah concept sketch", "A saddle pad concept exploring comfort, adaptability and the relationship between equipment and movement."],
+          ["02", "Handheld monitoring", "equia-concept-monitoring.jpg", "Equia handheld monitoring concept sketch", "A handheld product exploring how riders could incorporate regular back monitoring into everyday care routines."],
+          ["03", "Recovery rug", "equia-concept-recovery.jpg", "Equia recovery rug concept sketch", "A textile-based product exploring how physical recovery support could be integrated into familiar equestrian equipment."],
+        ].map(([number, title, filename, alt, description]) => (
+          <article className="equia-developed-item" key={number}>
+            <div className="equia-developed-image">
+              <img src={`${import.meta.env.BASE_URL}images/equia/${filename}`} alt={alt} />
+            </div>
+            <p className="equia-developed-caption"><span>CONCEPT {number}</span></p>
+            <h4>{title}</h4>
+            <p>{description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <div className="equia-concept-direction">
+      <h3>From individual products to a connected system.</h3>
+      <p>
+        The monitoring and recovery concepts were brought together to form the foundation of Equia. Rather than focusing solely on equipment used during riding, the project evolved towards a broader approach to everyday back monitoring and recovery.
+      </p>
+      <p>
+        This direction also created an opportunity to introduce a digital experience connecting the two physical products and supporting more accessible information for riders.
+      </p>
+    </div>
+  </section>
+  <section className="equia-sense-section">
+    <span className="project-section-label"><span className="equia-heading-number">06</span> EQUIA SENSE</span>
+    <h2>Designing for the hand.</h2>
+    <p className="equia-sense-introduction">
+      The development of Equia Sense focused on creating a handheld monitoring device that could be comfortably integrated into everyday equine care. Through iterative sketching, physical modelling and ergonomic exploration, I investigated how form, grip and usability could shape the product experience.
+    </p>
+
+    <div className="equia-sense-stage equia-sense-form-stage">
+      <span className="equia-sense-stage-label">01 FORM EXPLORATION</span>
+      <h3>Exploring different forms.</h3>
+      <p className="equia-sense-stage-paragraph">I explored a range of handheld configurations, considering different grip positions, product proportions and approaches to interaction before narrowing the design direction.</p>
+      <div className="equia-sense-form-grid">
+        <figure>
+          <img src={`${import.meta.env.BASE_URL}images/equia/equia-sense-form.jpg`} alt="Initial Equia Sense form exploration sketches" />
+        </figure>
+        <figure>
+          <img src={`${import.meta.env.BASE_URL}images/equia/equia-sense-form-refinement.jpg`} alt="Equia Sense refined form and interaction sketch development" />
+        </figure>
+      </div>
+      <p className="equia-sense-gallery-caption">Initial and refined sketch studies exploring handheld configurations, proportions and interaction.</p>
+    </div>
+
+    <div className="equia-sense-stage equia-sense-ergonomic-stage">
+      <span className="equia-sense-stage-label">02 ERGONOMICS</span>
+      <h3>Taking the design off the page.</h3>
+      <p className="equia-sense-stage-paragraph">Clay modelling allowed me to translate early sketches into physical forms, exploring how different profiles, proportions and grip positions felt in the hand. This informed subsequent sketch iterations and the development of a more comfortable and intuitive product.</p>
+      <div className="equia-sense-clay-gallery">
+        {[1, 2, 3, 4].map(number => (
+          <img
+            key={number}
+            src={`${import.meta.env.BASE_URL}images/equia/equia-sense-clay-0${number}.jpg`}
+            alt={`Equia Sense clay ergonomic model ${number}`}
+          />
+        ))}
+      </div>
+      <p className="equia-sense-gallery-caption">Physical clay models exploring alternative grip positions, product proportions and handheld interaction.</p>
+    </div>
+
+    <details className="portfolio-expandable equia-sense-expandable">
+      <summary>
+        <span className="portfolio-expandable-copy">
+          <strong>Explore the design development</strong>
+          <small>A closer look at the ergonomic and product design decisions behind Equia Sense.</small>
+        </span>
+        <span className="expandable-disclosure-icon" aria-hidden="true"></span>
+      </summary>
+      <div className="equia-sense-development-grid">
+        <div>
+          <span className="equia-research-key">01 Ergonomics</span>
+          <p>Exploring grip profiles and hand positioning to support comfortable handheld use.</p>
+        </div>
+        <div>
+          <span className="equia-research-key">02 Form and proportions</span>
+          <p>Refining the overall product size and geometry to balance usability with a compact physical form.</p>
+        </div>
+        <div>
+          <span className="equia-research-key">03 User interaction</span>
+          <p>Considering the positioning and accessibility of controls to support straightforward operation.</p>
+        </div>
+        <div>
+          <span className="equia-research-key">04 Material and surface considerations</span>
+          <p>Exploring how surface finishes, grip materials and product geometry could contribute to handling and everyday practicality.</p>
+        </div>
+      </div>
+    </details>
+
+    <div className="equia-sense-stage equia-sense-prototyping">
+      <span className="equia-sense-stage-label">03 PHYSICAL PROTOTYPING</span>
+      <h3>Bringing the design to life.</h3>
+      <p className="equia-sense-stage-paragraph">The refined design was translated into a physical prototype through CAD modelling, 3D printing and hand finishing. This allowed me to evaluate the product's physical appearance, scale, grip and overall design language.</p>
+      <div className="equia-sense-prototype-mosaic">
+        <figure className="equia-sense-prototype-main">
+          <img src={`${import.meta.env.BASE_URL}images/equia/roller-prototype-final.png`} alt="Final Equia Sense physical prototype" />
+        </figure>
+        <figure className="equia-sense-prototype-finishing">
+          <img src={`${import.meta.env.BASE_URL}images/equia/roller-prototype-finishing.png`} alt="Equia Sense prototype finishing and surface refinement" />
+        </figure>
+        <figure className="equia-sense-prototype-handheld">
+          <img src={`${import.meta.env.BASE_URL}images/equia/roller-prototype-handheld.png`} alt="Equia Sense physical prototype evaluated in hand" />
+        </figure>
+      </div>
+      <p className="equia-sense-gallery-caption equia-sense-prototype-caption">
+        Physical prototype development, surface finishing and evaluation of the handheld form.
+      </p>
+    </div>
+  </section>
 <div className="process-stage">
-  <h3>01 — Research & Problem Identification</h3>
-<p>
-  The project began by investigating equine back discomfort
-  and the challenges riders face in recognising early signs
-  of pain. Research explored the impact of saddle pressure,
-  muscular tension and repetitive strain, helping identify
-  opportunities for earlier assessment and preventative care.
-</p>
-  <img
-    src={`${import.meta.env.BASE_URL}images/equia/equia-research.png`}
-    alt="Equia research into equine back discomfort"
-    className="process-image"
-  />
-  <img
-  src={`${import.meta.env.BASE_URL}images/equia/equia-insights.png`}
-  alt="Five key research insights informing the Equia design"
-  className="process-image"
-/>
-</div>
-<div className="process-stage">
-  <h3>02 — Concept Development</h3>
-  <p>
-    Initial concepts explored different approaches to monitoring
-    equine back health and supporting recovery. Sketching and
-    design development helped refine the system into a practical
-    combination of physical products and a connected digital experience.
-  </p>
-  <img
-  src={`${import.meta.env.BASE_URL}images/equia/equia-concepts.png`}
-  alt="Early Equia concept sketches exploring three design directions"
-  className="process-image"
-/>
-</div>
-<div className="process-stage">
-  <h3>03 — CAD & Physical Prototyping</h3>
+  <h3><span className="equia-heading-number">03</span> CAD &amp; Physical Prototyping</h3>
   <p>
     The selected concepts were developed through CAD modelling,
     material exploration and physical prototyping. This stage
     focused on refining the products' form, construction and
     practical usability.
   </p>
-  <img
-  src={`${import.meta.env.BASE_URL}images/equia/equia-ergonomics.png`}
-  alt="Four clay prototypes exploring handheld grip ergonomics, thumb positioning and form refinement"
-  className="process-image"
-/>
 <img
   src={`${import.meta.env.BASE_URL}images/equia/equia-rug-prototyping.png`}
   alt="Recovery rug development showing pattern making, closure refinement, heating placement and physical prototyping"
@@ -177,7 +499,7 @@ shows the content for my equia
 />
 </div>
 <div className="process-stage">
-  <h3>04 — Testing & Evaluation</h3>
+  <h3><span className="equia-heading-number">04</span> Testing &amp; Evaluation</h3>
   <p>
   Ergonomic testing was conducted with 10 participants using
   full-scale physical prototypes. Participants evaluated grip
@@ -198,7 +520,7 @@ shows the content for my equia
 />
 </div>
 <div className="process-stage">
-  <h3>05 — CAD Development</h3>
+  <h3><span className="equia-heading-number">05</span> CAD Development</h3>
   <p>
     CAD modelling was used to develop and refine the Equia
     handheld scanner, exploring its overall form, component
@@ -213,7 +535,7 @@ shows the content for my equia
 />
 </div>
 <div className="process-stage">
-  <h3>06 — Design for Manufacture</h3>
+  <h3><span className="equia-heading-number">06</span> Design for Manufacture</h3>
   <p>
     The handheld scanner was developed with manufacturing and
     assembly in mind. Design considerations included injection
@@ -232,7 +554,7 @@ shows the content for my equia
   />
 </div>
 <div className="process-stage">
-  <h3>07 — Manufacturing & Assembly</h3>
+  <h3><span className="equia-heading-number">07</span> Manufacturing &amp; Assembly</h3>
   <p>
     Manufacturing development explored the assembly of the
     handheld scanner alongside the construction of the recovery
@@ -241,7 +563,7 @@ shows the content for my equia
     of functional components.
   </p>
 </div>
-<h4>Handheld Scanner — Assembly Sequence</h4>
+<h4>Handheld Scanner: Assembly Sequence</h4>
 
 <div className="assembly-sequence">
   <img
@@ -276,7 +598,7 @@ shows the content for my equia
   alt="Four-step Equia handheld scanner disassembly sequence showing access to internal components"
   className="process-image"
 />
-<h4>Recovery Rug — Construction Overview</h4>
+<h4>Recovery Rug: Construction Overview</h4>
 
 <p>
   The recovery rug was developed to combine practical textile
@@ -294,47 +616,47 @@ shows the content for my equia
 <h4>Key Construction Features</h4>
 
 <p>
-  <strong>01 - Outer Shell:</strong> Durable, water-resistant
+  <strong>01 Outer Shell:</strong> Durable, water-resistant
   fabric protects the internal components while maintaining
   flexibility and comfort.
 </p>
 
 <p>
-  <strong>02 - Hidden Zipper Access:</strong> A concealed zipper
+  <strong>02 Hidden Zipper Access:</strong> A concealed zipper
   provides access to the internal layers for maintenance,
   repair and component replacement.
 </p>
 
 <p>
-  <strong>03 - Teal Edge Finishing:</strong> Reinforced binding
+  <strong>03 Teal Edge Finishing:</strong> Reinforced binding
   improves edge durability, helps prevent fraying and
   provides a distinctive visual detail.
 </p>
 
 <p>
-  <strong>04 - Belly Strap & Buckle System:</strong> An adjustable
+  <strong>04 Belly Strap &amp; Buckle System:</strong> An adjustable
   fastening system helps secure the rug across different
   horse sizes while allowing movement.
 </p>
 
 <p>
-  <strong>05 - Main Body Panel:</strong> The shaped textile panel
+  <strong>05 Main Body Panel:</strong> The shaped textile panel
   follows the horse's back and houses the internal
   recovery components.
 </p>
 
 <p>
-  <strong>06 - Chest Strap Closure:</strong> An adjustable front
+  <strong>06 Chest Strap Closure:</strong> An adjustable front
   closure helps maintain a secure, comfortable fit while
   allowing quick fastening and removal.
 </p>
 
 <p>
-  <strong>07 - Control Module Pocket:</strong> A dedicated pocket
+  <strong>07 Control Module Pocket:</strong> A dedicated pocket
   near the withers provides accessible storage for the
   detachable control module.
 </p>
-<h4>Recovery Rug — Sewing & Assembly Process</h4>
+<h4>Recovery Rug: Sewing &amp; Assembly Process</h4>
 
 <p>
   The recovery rug was developed through a ten-step textile
@@ -358,33 +680,6 @@ shows the content for my equia
     src={`${import.meta.env.BASE_URL}images/equia/equia-rug-sewing-08-10.png`}
     alt="Recovery rug sewing steps 8 to 10"
   />
-</div>
-<div className="prototype-section">
-  <h3>Final Handheld Scanner Prototype</h3>
-
-  <p>
-    The scanner components were 3D printed, sanded and
-    spray-painted to achieve the final surface finish.
-    TPU grip sections were produced separately to improve
-    comfort and handling. The assembled prototype allowed
-    me to evaluate the product's form, scale and ergonomics.
-  </p>
-
-  <div className="prototype-gallery">
-    <img
-      src={`${import.meta.env.BASE_URL}images/equia/roller-prototype-finishing.png`}
-      alt="Finishing the 3D printed scanner prototype"
-    />
-    <img
-      src={`${import.meta.env.BASE_URL}images/equia/roller-prototype-handheld.png`}
-      alt="Handheld scanner prototype"
-    />
-    <img
-  src={`${import.meta.env.BASE_URL}images/equia/roller-prototype-final.png`}
-  alt="Final assembled scanner prototype"
-  className="prototype-hero-image"
-/>
-  </div>
 </div>
 </div>
 </section>
