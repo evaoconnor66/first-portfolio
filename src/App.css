@@ -2544,15 +2544,222 @@ border-radius: 4px;
   margin: 0 0 16px;
 }
 
-.equia-concept-direction p {
-  max-width: 750px;
+.equia-concept-direction-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.9fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.equia-concept-direction-copy p {
+  max-width: none;
   line-height: 1.7;
   margin: 0 0 16px;
 }
 
+.equia-concept-direction-copy p:last-child {
+  margin-bottom: 0;
+}
+
+.equia-concept-selection-diagram {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  width: 100%;
+}
+
+.equia-concept-selection-neutral {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 2px 8px;
+  align-items: baseline;
+  width: 100%;
+  padding: 7px 10px;
+  background: #f3f3f1;
+  border-left: 2px solid #bbb;
+  margin-bottom: 10px;
+}
+
+.equia-concept-selection-neutral span {
+  grid-row: 1 / span 2;
+  color: #777;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.equia-concept-selection-neutral strong {
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.equia-concept-selection-neutral small {
+  color: #666;
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.equia-concept-selection-label {
+  color: #ED3D82;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 0 0 6px;
+}
+
+.equia-concept-selection-products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.equia-concept-selection-product {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 2px 6px;
+  padding: 8px;
+  background: rgba(167, 184, 177, 0.24);
+  border-left: 2px solid #a7b8b1;
+}
+
+.equia-concept-selection-product span {
+  grid-row: 1 / span 2;
+  color: #ED3D82;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.equia-concept-selection-product small {
+  color: #666;
+  font-size: 9px;
+  line-height: 1.2;
+}
+
+.equia-concept-selection-product strong {
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.equia-concept-selection-connectors {
+  position: relative;
+  height: 24px;
+  margin: 0;
+}
+
+.equia-concept-selection-connectors::before,
+.equia-concept-selection-connectors::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  width: 1px;
+  height: 13px;
+  background: #a7b8b1;
+}
+
+.equia-concept-selection-connectors::before {
+  left: 25%;
+}
+
+.equia-concept-selection-connectors::after {
+  right: 25%;
+}
+
+.equia-concept-selection-connectors span {
+  position: absolute;
+  left: 25%;
+  right: 25%;
+  top: 11px;
+  height: 1px;
+  background: #a7b8b1;
+}
+
+.equia-concept-selection-connectors span::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: 13px;
+  background: #a7b8b1;
+  transform: translateX(-0.5px);
+}
+
+.equia-concept-selection-app {
+  width: 58%;
+  justify-self: center;
+  padding: 9px 12px;
+  margin-top: 0;
+  background: #333;
+  color: #fff;
+  text-align: center;
+}
+
+.equia-concept-selection-app strong {
+  display: block;
+  font-size: 13px;
+}
+
+.equia-concept-selection-app small {
+  display: block;
+  color: #fff;
+  font-size: 9px;
+  line-height: 1.3;
+}
+
+.equia-concept-selection-expandable {
+  width: 100%;
+  margin: 36px 0 8px;
+}
+
+.equia-concept-selection-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 44px;
+  padding: 28px 0 8px;
+}
+
+.equia-concept-selection-grid p {
+  max-width: none;
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.equia-concept-selection-conclusion {
+  border-top: 1px solid #ddd;
+  margin-top: 32px;
+  padding-top: 18px;
+}
+
+.equia-concept-selection-conclusion h3 {
+  color: #ED3D82;
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  line-height: 1.4;
+  text-transform: uppercase;
+  margin: 0 0 14px;
+}
+
+.equia-concept-selection-conclusion p {
+  max-width: none;
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.equia-concept-selection-expandable:not([open]) .expandable-disclosure-icon::before {
+  content: "+";
+}
+
+.equia-concept-selection-expandable[open] .expandable-disclosure-icon::before {
+  content: "−";
+}
+
 .equia-sense-section {
   border-top: 1px solid #ddd;
-  margin: 48px 0;
+  margin: 32px 0 48px;
   padding-top: 36px;
 }
 
@@ -2659,7 +2866,7 @@ border-radius: 4px;
 }
 
 .equia-sense-section .equia-sense-expandable {
-  margin: 28px 0 44px;
+  margin: 36px 0 52px;
 }
 
 .equia-sense-expandable:not([open]) .expandable-disclosure-icon::before {
@@ -2673,8 +2880,8 @@ border-radius: 4px;
 .equia-sense-development-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px 40px;
-  padding: 24px 18px 8px;
+  gap: 28px 44px;
+  padding: 28px 0 8px;
 }
 
 .equia-sense-development-grid .equia-research-key {
@@ -2682,6 +2889,30 @@ border-radius: 4px;
 }
 
 .equia-sense-development-grid p {
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.equia-sense-development-conclusion {
+  width: 100%;
+  border-top: 1px solid #ddd;
+  margin-top: 32px;
+  padding-top: 18px;
+}
+
+.equia-sense-development-conclusion h3 {
+  color: #ED3D82;
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  line-height: 1.4;
+  text-transform: uppercase;
+  margin: 0 0 14px;
+}
+
+.equia-sense-development-conclusion p {
   font-size: 15px;
   line-height: 1.7;
   margin: 0;
@@ -2732,6 +2963,651 @@ border-radius: 4px;
 .equia-sense-section .equia-sense-prototype-caption {
   width: 80%;
   margin-top: 14px;
+}
+
+.equia-restore-section {
+  border-top: 1px solid #ddd;
+  margin: 48px 0;
+  padding-top: 36px;
+}
+
+.equia-restore-section > h2,
+.equia-restore-stage h3 {
+  font-size: 28px;
+  margin: 12px 0 16px;
+}
+
+.equia-restore-section p.equia-restore-introduction,
+.equia-restore-section p.equia-restore-stage-paragraph,
+.equia-restore-section .equia-restore-gallery-caption {
+  width: 100%;
+  max-width: none !important;
+}
+
+.equia-restore-introduction {
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 0 0 48px !important;
+}
+
+.equia-restore-stage {
+  margin: 0 0 52px;
+}
+
+.equia-restore-stage-label {
+  display: block;
+  color: var(--color-accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+
+.equia-restore-stage h3 {
+  font-size: 24px;
+  margin: 0 0 18px;
+}
+
+.equia-restore-stage-paragraph {
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 0 0 28px !important;
+}
+
+.equia-restore-form-grid {
+  display: flex;
+  width: 100%;
+  gap: 22px;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.equia-restore-form-grid img {
+  display: block;
+  width: auto;
+  min-width: 0;
+  max-width: 32%;
+  height: 230px;
+  object-fit: contain;
+}
+
+.equia-restore-section .equia-restore-gallery-caption {
+  color: #777;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 14px 0 0;
+}
+
+.equia-restore-textile-strip {
+  display: flex;
+  width: 100%;
+  gap: 12px;
+  align-items: start;
+  justify-content: space-between;
+}
+
+.equia-restore-textile-strip figure {
+  width: auto;
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.equia-restore-textile-strip img {
+  display: block;
+  width: auto;
+  height: 220px;
+  object-fit: contain;
+}
+
+.equia-restore-textile-strip figcaption {
+  color: #777;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: center;
+  margin-top: 8px;
+}
+
+.equia-restore-textile-editorial {
+  display: grid;
+  grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+  gap: 28px;
+  align-items: center;
+  margin-top: 28px;
+}
+
+.equia-restore-textile-editorial > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  justify-self: start;
+}
+
+.equia-restore-textile-editorial h3 {
+  font-size: 22px;
+  margin: 0 0 12px;
+}
+
+.equia-restore-textile-editorial p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.equia-restore-expandable {
+  margin: 36px 0 52px;
+}
+
+.equia-restore-expandable:not([open]) .expandable-disclosure-icon::before {
+  content: "+";
+}
+
+.equia-restore-expandable[open] .expandable-disclosure-icon::before {
+  content: "−";
+}
+
+.equia-restore-development-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 44px;
+  padding: 28px 0 8px;
+}
+
+.equia-restore-development-grid .equia-research-key {
+  color: var(--color-accent);
+  margin: 0 0 8px;
+}
+
+.equia-restore-development-grid p {
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.equia-restore-expandable-conclusion {
+  border-top: 1px solid #ddd;
+  margin-top: 32px;
+  padding-top: 18px;
+}
+
+.equia-restore-expandable-conclusion h3 {
+  color: #ED3D82;
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  line-height: 1.4;
+  text-transform: uppercase;
+  margin: 0 0 14px;
+}
+
+.equia-restore-expandable-conclusion p {
+  width: 100%;
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.equia-restore-prototype-gallery {
+  container-type: inline-size;
+  display: flex;
+  width: 100%;
+  gap: 16px;
+  align-items: flex-end;
+  justify-content: flex-start;
+  margin: 28px 0 0;
+}
+
+.equia-restore-prototype-gallery img {
+  display: block;
+  width: auto;
+  height: calc((100cqi - 64px) / 5.493);
+  max-width: none;
+  flex: 0 0 auto;
+}
+
+.equia-app-section {
+  border-top: 1px solid #ddd;
+  margin: 48px 0;
+  padding-top: 36px;
+}
+
+.equia-app-section > h2 {
+  font-size: 28px;
+  margin: 12px 0 16px;
+}
+
+.equia-app-introduction,
+.equia-app-stage-paragraph,
+.equia-app-screen-group > p {
+  width: 100%;
+  max-width: none !important;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.equia-app-introduction {
+  margin: 0 0 56px;
+}
+
+.equia-app-stage {
+  margin-bottom: 56px;
+}
+
+.equia-app-stage + .equia-app-stage {
+  border-top: 1px solid #ddd;
+  padding-top: 36px;
+}
+
+.equia-app-stage-label {
+  display: block;
+  color: #ED3D82;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+
+.equia-app-stage h3 {
+  font-size: 24px;
+  margin: 0 0 18px;
+}
+
+.equia-app-stage-paragraph {
+  margin: 0 0 28px;
+}
+
+.equia-app-architecture-grid {
+  display: grid;
+  grid-template-columns: 47fr 53fr;
+  gap: 20px;
+  align-items: end;
+}
+
+.equia-app-architecture-grid figure,
+.equia-app-wireframe-comparison figure,
+.equia-app-screen-grid figure {
+  margin: 0;
+}
+
+.equia-app-architecture-grid img,
+.equia-app-wireframe-comparison img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.equia-app-architecture-grid figcaption,
+.equia-app-wireframe-comparison figcaption,
+.equia-app-screen-grid figcaption {
+  color: #777;
+  font-size: 12px;
+  line-height: 1.4;
+  margin-top: 10px;
+}
+
+.equia-app-journey {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.equia-app-journey-stage {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px;
+  align-items: baseline;
+  border-bottom: 1px solid #a7b8b1;
+  padding-bottom: 8px;
+}
+
+.equia-app-journey-stage span {
+  color: #ED3D82;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.equia-app-wireframe-group {
+  margin-top: 28px;
+}
+
+.equia-app-wireframe-group h4,
+.equia-app-screen-group h4 {
+  font-size: 18px;
+  margin: 0 0 12px;
+}
+
+.equia-app-wireframe-comparison {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+}
+
+.equia-app-wireframe-comparison-digital {
+  gap: 20px;
+}
+
+.equia-app-wireframe-comparison figure {
+  width: auto;
+  height: auto;
+  display: block;
+  min-width: 0;
+}
+
+.equia-app-wireframe-comparison img {
+  width: auto;
+  height: clamp(110px, 13vw, 150px);
+  object-fit: contain;
+  object-position: center;
+}
+
+.equia-app-screen-group {
+  margin-top: 36px;
+}
+
+.equia-app-screen-group > p {
+  width: 100%;
+  max-width: none;
+  line-height: 1.7;
+  margin: 0 0 22px;
+}
+
+.equia-app-screen-grid {
+  --equia-app-screen-width: 160px;
+  display: grid;
+  gap: 12px;
+  justify-content: center;
+  align-items: start;
+}
+
+.equia-app-screen-grid-four {
+  grid-template-columns: repeat(4, var(--equia-app-screen-width));
+}
+
+.equia-app-screen-grid-five {
+  grid-template-columns: repeat(5, var(--equia-app-screen-width));
+}
+
+.equia-app-screen-grid figure {
+  min-width: 0;
+}
+
+.equia-app-screen {
+  width: var(--equia-app-screen-width);
+  aspect-ratio: 9 / 19.5;
+  overflow: hidden;
+  background: transparent;
+}
+
+.equia-app-screen img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.equia-app-screen-grid figcaption {
+  text-align: center;
+}
+
+.equia-app-final-interface-caption {
+  width: 100%;
+  max-width: none !important;
+  color: #777;
+  font-size: 12px;
+  line-height: 1.4;
+  margin: 24px 0 30px;
+}
+
+.equia-app-expandable {
+  margin: 36px 0 52px;
+}
+
+.equia-app-expandable:not([open]) .expandable-discretion-icon::before,
+.equia-app-expandable:not([open]) .expandable-disclosure-icon::before {
+  content: "+";
+}
+
+.equia-app-expandable[open] .expandable-discretion-icon::before,
+.equia-app-expandable[open] .expandable-disclosure-icon::before {
+  content: "−";
+}
+
+.equia-app-development-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 44px;
+  padding: 28px 0 8px;
+}
+
+.equia-app-development-grid p {
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.equia-app-expandable-conclusion {
+  border-top: 1px solid #ddd;
+  margin-top: 32px;
+  padding-top: 18px;
+}
+
+.equia-app-expandable-conclusion h3 {
+  color: #ED3D82;
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  line-height: 1.4;
+  text-transform: uppercase;
+  margin: 0 0 14px;
+}
+
+.equia-app-expandable-conclusion p {
+  width: 100%;
+  max-width: none;
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.equia-testing-section,
+.equia-engineering-section {
+  border-top: 1px solid #ddd;
+  margin: 48px 0;
+  padding-top: 36px;
+}
+
+.equia-testing-section > h2,
+.equia-engineering-section > h2 {
+  font-size: 28px;
+  margin: 12px 0 16px;
+}
+
+.equia-technical-introduction {
+  width: 100%;
+  max-width: none !important;
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 0 0 32px;
+}
+
+.equia-testing-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+  align-items: center;
+}
+
+.equia-testing-layout figure,
+.equia-engineering-subsection figure {
+  margin: 0;
+}
+
+.equia-testing-layout img,
+.equia-engineering-subsection img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.equia-testing-layout figcaption,
+.equia-engineering-subsection figcaption {
+  color: #777;
+  font-size: 12px;
+  line-height: 1.4;
+  margin-top: 10px;
+}
+
+.equia-testing-points {
+  display: grid;
+  gap: 24px;
+}
+
+.equia-testing-points p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.equia-engineering-subsection {
+  border-top: 1px solid #ddd;
+  margin-top: 48px;
+  padding-top: 32px;
+}
+
+.equia-engineering-number {
+  display: block;
+  color: #ED3D82;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.equia-engineering-subsection h3 {
+  font-size: 24px;
+  margin: 0 0 18px;
+}
+
+.equia-engineering-subsection > p {
+  width: 100%;
+  max-width: none;
+  line-height: 1.7;
+  margin: 0 0 28px;
+}
+
+.equia-engineering-centred-image {
+  width: min(72%, 760px);
+  margin: 0 auto !important;
+}
+
+.equia-cad-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.equia-manufacturing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.equia-engineering-expandable {
+  margin: 28px 0 44px;
+}
+
+.equia-engineering-expandable h4 {
+  margin: 28px 0 16px;
+}
+
+.equia-assembly-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.equia-disassembly {
+  width: 100%;
+  margin: 0 0 16px;
+}
+
+.equia-rug-construction {
+  width: min(58%, 620px);
+  margin: 0 auto !important;
+}
+
+.equia-construction-features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 44px;
+  padding: 24px 0 8px;
+}
+
+.equia-construction-features p {
+  line-height: 1.7;
+  margin: 0 0 18px;
+}
+
+.equia-rug-sewing-sequence {
+  display: grid;
+  gap: 20px;
+}
+
+@media (max-width: 1100px) {
+  .equia-app-screen-grid {
+    --equia-app-screen-width: clamp(96px, calc((100vw - 144px) / 5), 140px);
+  }
+}
+
+@media (max-width: 600px) {
+  .equia-app-architecture-grid,
+  .equia-app-wireframe-comparison,
+  .equia-app-wireframe-comparison-digital,
+  .equia-app-development-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .equia-testing-layout,
+  .equia-cad-layout,
+  .equia-manufacturing-grid,
+  .equia-assembly-grid,
+  .equia-construction-features {
+    grid-template-columns: 1fr;
+  }
+
+  .equia-engineering-centred-image,
+  .equia-rug-construction {
+    width: 100%;
+  }
+
+  .equia-app-wireframe-comparison,
+  .equia-app-wireframe-comparison-digital {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .equia-app-wireframe-comparison img {
+    height: 120px;
+  }
+
+  .equia-app-journey {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .equia-app-screen-grid {
+    --equia-app-screen-width: 120px;
+  }
+  .equia-app-screen-grid-four,
+  .equia-app-screen-grid-five {
+    grid-template-columns: repeat(2, var(--equia-app-screen-width));
+  }
 }
 
 .equia-sense-prototyping-expanded p {
@@ -2873,14 +3749,22 @@ border-radius: 4px;
 }
 
 .equia-research-detail h3 { font-size: 26px; margin: 0 0 12px; }
-.equia-research-detail-introduction { max-width: 760px; }
+.equia-research-detail-introduction {
+  width: 100%;
+  max-width: none;
+  margin-bottom: 28px;
+}
 .equia-research-detail p { font-size: 15px; line-height: 1.7; }
 .equia-research-subheading { font-size: 17px; margin: 28px 0 16px; }
 .equia-research-topic-grid,
 .equia-gap-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 28px 40px;
+  gap: 28px 44px;
+}
+
+.equia-research-detail-introduction + .equia-research-topic-grid {
+  margin-top: 24px;
 }
 
 .equia-research-topic-grid h4,
@@ -2900,8 +3784,34 @@ border-radius: 4px;
 
 .equia-research-implication {
   border-top: 1px solid #ddd;
-  margin-top: 28px;
+  width: 100%;
+  max-width: none;
+  margin-top: 32px;
   padding-top: 18px;
+}
+
+.equia-research-implication > .equia-research-key {
+  color: #ED3D82;
+  font-size: 11px;
+  margin: 0 0 14px;
+}
+
+.equia-concept-selection-conclusion h3,
+.equia-sense-development-conclusion h3,
+.equia-restore-expandable-conclusion h3,
+.equia-research-implication > .equia-research-key {
+  color: #ED3D82;
+  opacity: 1;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 14px;
+}
+
+.equia-research-implication > p {
+  width: 100%;
+  max-width: none;
+  margin: 0;
 }
 
 .equia-fitting-process {
@@ -2986,6 +3896,9 @@ border-radius: 4px;
   .equia-sense-section .equia-sense-prototype-caption {
     width: 90%;
   }
+  .equia-restore-textile-strip { flex-wrap: wrap; justify-content: flex-start; }
+  .equia-restore-textile-strip figure { flex: 0 0 calc((100% - 24px) / 3); }
+  .equia-restore-textile-strip img { width: 100%; height: 220px; }
 }
 
 @media (max-width: 700px) {
@@ -2994,6 +3907,10 @@ border-radius: 4px;
   .equia-gap-grid,
   .equia-fitting-process,
   .equia-criteria-grid { grid-template-columns: 1fr; }
+  .equia-concept-direction-layout,
+  .equia-concept-selection-grid {
+    grid-template-columns: 1fr;
+  }
 
   .equia-research-method-grid button:nth-child(odd),
   .equia-research-method-grid button:nth-child(even) { padding-left: 0; padding-right: 0; }
@@ -3025,6 +3942,50 @@ border-radius: 4px;
   .equia-sense-prototype-mosaic,
   .equia-sense-section .equia-sense-prototype-caption {
     width: 100%;
+  }
+  .equia-restore-form-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+  .equia-restore-form-grid img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: 280px;
+  }
+  .equia-restore-textile-strip {
+    flex-wrap: wrap;
+  }
+  .equia-restore-textile-strip figure {
+    flex: 0 0 calc((100% - 12px) / 2);
+    width: 100%;
+  }
+  .equia-restore-textile-strip figure:last-child {
+    flex: 0 0 50%;
+    width: 50%;
+    margin-inline: auto;
+  }
+  .equia-restore-textile-strip img {
+    width: 100%;
+    height: 210px;
+  }
+  .equia-restore-textile-editorial {
+    grid-template-columns: 1fr;
+  }
+  .equia-restore-textile-editorial > img {
+    max-height: 320px;
+  }
+  .equia-restore-development-grid {
+    grid-template-columns: 1fr;
+  }
+  .equia-restore-prototype-gallery {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .equia-restore-prototype-gallery img {
+    height: 220px;
+    max-width: 48%;
+    width: auto;
   }
 }
 
