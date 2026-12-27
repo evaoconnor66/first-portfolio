@@ -1,56 +1,161 @@
-/* ==================================================
-   07 - FOOTER: ALL PAGES
+/* =========================================
+   SHARED PORTFOLIO FOOTER
+   ========================================= */
 
-   Controls the footer at the bottom of my website.
-
-   Includes:
-   - Copyright information
-   - Social media and contact links
-   - Hover effects
-
-   Shared across every page.
-   ================================================== */
-
-/* Arranges the footer content horizontally */
 .footer {
+  display: block;
   width: 100%;
-  padding: 32px 8%;
-
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 24px;
-
+  padding: 0;
   background-color: var(--color-charcoal);
   color: var(--color-white);
+  border: none;
+}
 
+.footer-inner {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: 0 var(--layout-gutter);
+}
+
+/* Contact invitation */
+
+.footer-contact {
+  padding: clamp(56px, 7vw, 104px) 0;
+}
+
+.footer .footer-label {
+  margin: 0 0 24px;
+  color: var(--project-highlight);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.footer .footer-intro {
+  margin: 0 0 8px;
+  color: var(--color-white);
+  font-size: clamp(18px, 2vw, 26px);
+  font-weight: 400;
+}
+
+.footer-heading {
+  margin: 0 0 24px;
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  font-size: clamp(64px, 10vw, 144px);
+  font-weight: 700;
+  letter-spacing: -0.065em;
+  line-height: 0.95;
+}
+
+.footer-heading span {
+  color: var(--project-highlight);
+}
+
+html[data-theme="personal"] .footer-heading span {
+  color: var(--project-primary);
+}
+
+/* Email link */
+
+.footer-email {
+  display: inline-block;
+  max-width: 100%;
+  padding-bottom: 4px;
+  color: var(--color-white);
+  font-size: clamp(16px, 2vw, 22px);
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.footer-email:hover {
+  color: var(--project-highlight);
+  border-color: var(--project-highlight);
+}
+
+/* Social links and copyright */
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px 0;
   border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
 
-/* Arranges the social media and contact links in a row */
 .footer-links {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 16px;
 }
 
-/* Sets the default colour of footer links and icons */
 .footer-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
   color: var(--color-white);
-  transition: color 0.2s ease;
+  border-radius: 6px;
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast);
 }
 
-/* Changes footer links and icons to pink on hover */
 .footer-links a:hover {
-  color: var(--color-accent);
+  color: var(--project-highlight);
+  background-color: rgba(255, 255, 255, 0.06);
 }
 
-/* Styles the copyright information */
-.footer p {
+.footer .footer-copyright {
   margin: 0;
+  color: #BFC5C3;
   font-size: 14px;
-  line-height: 1.6;
-  color: var(--color-white);
-  opacity: 0.7;
+  line-height: 1.5;
 }
 
+/* Compact contact page footer */
+
+.footer-compact .footer-bottom {
+  border-top: none;
+}
+
+/* Keyboard accessibility */
+
+.footer a:focus-visible {
+  outline: 2px solid var(--project-highlight);
+  outline-offset: 4px;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .footer-contact {
+    padding: 56px 0;
+  }
+
+  .footer-heading {
+    font-size: clamp(56px, 13vw, 88px);
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 20px 0 28px;
+  }
+
+  .footer-links {
+    gap: 8px;
+  }
+
+  .footer .footer-copyright {
+    font-size: 13px;
+  }
+}

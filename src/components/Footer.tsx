@@ -1,46 +1,71 @@
-
 import { Instagram, Linkedin, Envelope } from "react-bootstrap-icons";
+import { useLocation } from "react-router";
 
 function Footer() {
+  const location = useLocation();
+  const compact = location.pathname === "/contact";
+
   return (
-    <footer className="footer">
+    <footer className={`footer ${compact ? "footer-compact" : ""}`}>
+      <div className="footer-inner">
 
-      {/* Social media and contact links */}
-      <div className="footer-links">
+        {!compact && (
+          <div className="footer-contact">
+            <p className="footer-label">Get In Touch</p>
 
-        {/* Instagram */}
-        <a
-          href="https://www.instagram.com/evas_innovations/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Visit my design Instagram"
-        >
-          <Instagram size={24} />
-        </a>
+            <p className="footer-intro">
+              Have something in mind?
+            </p>
 
-        {/* LinkedIn */}
-        <a
-          href="https://www.linkedin.com/in/evaoconnor66/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Visit my LinkedIn profile"
-        >
-          <Linkedin size={24} />
-        </a>
+            <h2 className="footer-heading">
+              Let's talk<span>.</span>
+            </h2>
 
-        {/* Email */}
-        <a
-          href="mailto:evaoconnor66@gmail.com"
-          aria-label="Email me"
-        >
-          <Envelope size={24} />
-        </a>
+            <a
+              href="mailto:evaoconnor66@gmail.com"
+              className="footer-email"
+            >
+              evaoconnor66@gmail.com
+            </a>
+          </div>
+        )}
+
+        <div className="footer-bottom">
+          <div className="footer-links">
+
+            <a
+              href="https://www.instagram.com/evas_innovations/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Visit my design Instagram"
+            >
+              <Instagram size={22} />
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/evaoconnor66/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Visit my LinkedIn profile"
+            >
+              <Linkedin size={22} />
+            </a>
+
+            <a
+              href="mailto:evaoconnor66@gmail.com"
+              aria-label="Email me"
+            >
+              <Envelope size={22} />
+            </a>
+
+          </div>
+
+          <p className="footer-copyright">
+            © {new Date().getFullYear()} Eva O'Connor
+          </p>
+        </div>
 
       </div>
-
-      {/* Copyright */}
-      <p>© 2026 Eva O'Connor</p>
-
     </footer>
   );
 }

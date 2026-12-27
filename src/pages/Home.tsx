@@ -234,26 +234,7 @@ function Home() {
           05 - CONTACT SECTION
           ========================================== */}
 
-      <section className="contact-cta">
-
-        <p className="section-label">Get In Touch</p>
-
-        <h2>Have something in mind?</h2>
-
-        {/* Main contact statement */}
-        <h3 className="home-contact-statement">
-          Let's talk.
-        </h3>
-
-        {/* Opens the visitor's email application */}
-        <a
-          href="mailto:evaoconnor66@gmail.com"
-          className="contact-email"
-        >
-          evaoconnor66@gmail.com
-        </a>
-
-      </section>
+      
 
 
       {/* ==========================================
