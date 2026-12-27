@@ -1,12 +1,646 @@
-/* ==================================================
-   03 - HOMEPAGE: HERO SECTION
+/* =========================================
+   HOMEPAGE
+   ========================================= */
 
-   Controls the first section of my homepage.
-   Includes my name, introduction and pink dot.
-   ================================================== */
+.home-page {
+  width: 100%;
+  background: var(--color-background);
+}
 
-/* Creates the main introduction area */
-:where(.home-page, .project-detail-page) .hero {
+/* =========================================
+   01 HERO
+   ========================================= */
+
+.home-hero {
+  width: 100%;
+}
+
+.home-hero-inner {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+  padding: clamp(28px, 3vw, 48px)
+    var(--layout-gutter)
+    clamp(36px, 4vw, 56px);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr)
+    minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 3vw, 48px);
+}
+
+.home-hero-content {
+  min-width: 0;
+}
+
+.home-hero-greeting {
+  display: inline-block;
+  margin: 0 0 12px 8px;
+
+  font-family: var(--font-handwritten);
+  font-size: clamp(32px, 4vw, 56px);
+  font-weight: 600;
+  line-height: 1;
+
+  color: var(--color-accent);
+  transform: rotate(-6deg);
+}
+
+.home-hero-name {
+  margin: 0;
+
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.075em;
+  line-height: 0.94;
+
+  color: var(--color-charcoal);
+}
+
+.home-first-name {
+  display: block;
+  font-size: clamp(96px, 14vw, 195px);
+}
+
+.home-last-name {
+  display: block;
+  font-size: clamp(48px, 7.7vw, 112px);
+  white-space: nowrap;
+}
+
+.home-name-dot {
+  color: var(--color-accent);
+}
+
+.home-hero-role {
+  margin: 20px 0 24px;
+
+  font-size: clamp(13px, 1.4vw, 19px);
+  font-weight: 600;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+
+  color: var(--color-charcoal);
+}
+
+/* =========================================
+   POLAROID PORTRAIT
+   ========================================= */
+
+.home-portrait-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 24px 20px;
+  min-width: 0;
+}
+
+.home-polaroid {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  max-width: 320px;
+  margin: 0;
+  padding: 14px 14px 18px;
+
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+
+  box-shadow: 0 12px 30px
+    rgba(23, 29, 28, 0.12);
+
+  transform: rotate(6deg);
+  transition: transform 350ms ease;
+}
+
+.home-polaroid::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+
+  inset: 12px -18px -18px 12px;
+
+  background: var(--color-secondary);
+  transform: rotate(-9deg);
+}
+
+.home-polaroid::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+
+  background: var(--color-white);
+}
+
+.home-polaroid-image {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
+.home-polaroid img {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center 35%;
+
+  transform: scale(1.045);
+}
+
+.home-polaroid figcaption {
+  margin-top: 12px;
+
+  font-family: var(--font-handwritten);
+  font-size: clamp(23px, 2.5vw, 32px);
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+
+  color: var(--color-charcoal);
+}
+
+.home-polaroid-tape {
+  position: absolute;
+  z-index: 2;
+
+  top: -13px;
+  left: 50%;
+
+  width: 100px;
+  height: 29px;
+
+  background: rgba(237, 61, 130, 0.76);
+  transform: translateX(-50%) rotate(-9deg);
+
+  clip-path: polygon(
+    2% 0,
+    98% 0,
+    100% 20%,
+    97% 40%,
+    100% 60%,
+    97% 80%,
+    100% 100%,
+    0 100%,
+    3% 80%,
+    0 60%,
+    3% 40%,
+    0 20%
+  );
+}
+
+@media (hover: hover) {
+  .home-polaroid:hover {
+    transform: rotate(2deg) translateY(-4px);
+  }
+}
+
+/* =========================================
+   HOMEPAGE BUTTONS
+   ========================================= */
+
+.home-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: fit-content;
+  min-height: 46px;
+  padding: 12px 24px;
+
+  border: 1px solid transparent;
+  border-radius: 5px;
+
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  text-align: center;
+
+  cursor: pointer;
+
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease,
+    transform 200ms ease;
+}
+
+.home-button-dark {
+  background: var(--color-charcoal);
+  color: var(--color-white);
+}
+
+.home-button-dark:hover {
+  background: var(--color-secondary);
+  color: var(--color-charcoal);
+}
+
+.home-button-blue {
+  background: var(--color-secondary);
+  color: var(--color-charcoal);
+}
+
+.home-button-blue:hover {
+  background: var(--color-white);
+  color: var(--color-charcoal);
+}
+
+.home-button-outline {
+  border-color: var(--color-charcoal);
+  background: transparent;
+  color: var(--color-charcoal);
+}
+
+.home-button-outline:hover {
+  background: var(--color-charcoal);
+  color: var(--color-white);
+}
+
+/* =========================================
+   02 BEYOND THE PORTFOLIO
+   ========================================= */
+
+.home-about-strip {
+  width: 100%;
+  background: var(--color-charcoal);
+  color: var(--color-white);
+}
+
+.home-about-inner {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+
+  padding: clamp(24px, 3vw, 40px)
+    var(--layout-gutter);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.home-about-note {
+  display: inline-block;
+  margin: 0 0 8px;
+
+  font-family: var(--font-handwritten);
+  font-size: clamp(23px, 2.5vw, 32px);
+  font-weight: 500;
+
+  color: var(--color-secondary);
+  transform: rotate(-3deg);
+}
+
+.home-about-heading h2 {
+  margin: 0;
+
+  font-family: var(--font-heading);
+  font-size: clamp(32px, 4.5vw, 64px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+
+  color: var(--color-white);
+}
+
+.home-about-heading h2 span {
+  color: var(--color-accent);
+}
+
+.home-about-inner .home-button {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   03 SELECTED WORK
+   ========================================= */
+
+.home-selected-work {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+
+  padding: clamp(48px, 5vw, 72px)
+    var(--layout-gutter);
+
+  scroll-margin-top: 12px;
+}
+
+.home-work-heading {
+  margin-bottom: clamp(24px, 3vw, 40px);
+}
+
+.home-work-heading h2 {
+  margin: 0;
+
+  font-family: var(--font-heading);
+  font-size: var(--type-section-title);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+
+  color: var(--color-charcoal);
+}
+
+.home-work-heading h2 span {
+  color: var(--color-accent);
+}
+
+/* =========================================
+   PROJECT PREVIEWS
+   ========================================= */
+
+.home-work-card {
+  min-width: 0;
+}
+
+.home-work-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.home-work-image {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.home-work-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+
+  transition: transform 400ms ease;
+}
+
+.home-work-info {
+  padding-top: 16px;
+}
+
+.home-work-info h3 {
+  margin: 0 0 6px;
+
+  font-family: var(--font-heading);
+  font-size: clamp(23px, 2.5vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+
+  color: var(--color-charcoal);
+  transition: color 200ms ease;
+}
+
+.home-work-info p {
+  margin: 0;
+
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+
+  color: var(--color-muted);
+}
+
+@media (hover: hover) {
+  .home-work-link:hover .home-work-image img {
+    transform: scale(1.025);
+  }
+
+  .home-work-link:hover .home-work-info h3 {
+    color: var(--project-ink);
+  }
+
+  .home-work-featured .home-work-link:hover
+    .home-button-dark {
+    background: var(--color-secondary);
+    color: var(--color-charcoal);
+  }
+}
+
+/* =========================================
+   EQUIA FINAL YEAR DESIGN PROJECT
+   ========================================= */
+
+.home-work-featured {
+  margin-bottom: clamp(40px, 5vw, 72px);
+}
+
+.home-work-featured .home-work-link {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.85fr)
+    minmax(0, 1fr);
+
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+}
+
+.home-work-featured .home-work-image {
+  border-radius: 0;
+}
+
+.home-work-featured .home-work-image img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.home-work-featured .home-work-info {
+  padding: 0;
+  min-width: 0;
+}
+
+.home-work-featured .home-featured-note {
+  display: inline-block;
+  margin: 0;
+
+  font-family: var(--font-handwritten);
+  font-size: clamp(24px, 2.8vw, 36px);
+  font-weight: 500;
+  line-height: 1.2;
+
+  color: var(--project-ink);
+  transform: rotate(-3deg);
+}
+
+.home-work-featured .home-work-info h3 {
+  margin: 12px 0;
+
+  font-size: clamp(40px, 5vw, 72px);
+  letter-spacing: -0.055em;
+}
+
+.home-featured-dot {
+  color: var(--color-accent);
+}
+
+.home-work-featured .home-featured-date {
+  margin-top: 6px;
+}
+
+.home-work-featured .home-button {
+  margin-top: 24px;
+}
+
+/* =========================================
+   STAGGERED PROJECT GALLERY
+   ========================================= */
+
+.home-work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+
+  column-gap: var(--grid-gap);
+  row-gap: clamp(32px, 5vw, 64px);
+}
+
+.home-work-grid .home-work-card:nth-child(even) {
+  margin-top: clamp(24px, 4vw, 64px);
+}
+
+/* =========================================
+   VIEW MORE PROJECTS
+   ========================================= */
+
+.home-more-projects {
+  display: flex;
+  justify-content: center;
+
+  margin-top: clamp(40px, 5vw, 72px);
+}
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (max-width: 1000px) {
+  .home-hero-inner {
+    gap: 24px;
+  }
+
+  .home-first-name {
+    font-size: clamp(90px, 14vw, 150px);
+  }
+
+  .home-last-name {
+    font-size: clamp(44px, 7.5vw, 80px);
+  }
+
+  .home-polaroid {
+    max-width: 280px;
+  }
+
+  .home-work-featured .home-work-link {
+    gap: 24px;
+  }
+}
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 768px) {
+  .home-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+
+    padding-top: 32px;
+    padding-bottom: 48px;
+  }
+
+  .home-first-name {
+    font-size: clamp(80px, 23vw, 160px);
+  }
+
+  .home-last-name {
+    font-size: clamp(32px, 11vw, 80px);
+  }
+
+  .home-hero-role {
+    margin-top: 18px;
+    margin-bottom: 20px;
+  }
+
+  .home-portrait-area {
+    padding: 24px 20px 20px;
+  }
+
+  .home-polaroid {
+    width: 75%;
+    max-width: 280px;
+  }
+
+  .home-about-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .home-work-featured .home-work-link {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .home-work-featured .home-work-info h3 {
+    font-size: 44px;
+  }
+
+  .home-work-featured .home-featured-note {
+    font-size: 27px;
+  }
+
+  .home-work-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .home-work-grid .home-work-card:nth-child(even) {
+    margin-top: 0;
+  }
+
+  .home-work-info {
+    padding-top: 12px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .home-polaroid,
+  .home-button,
+  .home-work-image img,
+  .home-work-info h3 {
+    transition: none;
+  }
+
+  .home-polaroid:hover {
+    transform: rotate(6deg);
+  }
+
+  .home-work-link:hover .home-work-image img {
+    transform: none;
+  }
+}
+
+/* =========================================
+   LEGACY SHARED STYLES
+
+   Retained temporarily to protect the
+   Projects and individual case study pages.
+   ========================================= */
+
+:where(.project-detail-page) .hero {
   width: 100%;
   min-height: 440px;
   padding: 48px 6% 64px;
@@ -17,28 +651,9 @@
   background-color: var(--color-background);
 }
 
-/* Controls the width of the text inside the hero */
-:where(.home-page) .hero-text {
-  width: 100%;
-  max-width: 1000px;
-}
-
-/* Small pink introduction above my name */
-:where(.home-page) .hero-intro {
-  font-family: 'DM Sans', sans-serif;
-  font-size: 18px;
-  font-weight: 500;
-  color: var(--color-accent);
-  margin-bottom: 16px;
-}
-
-/* Main EVA O'CONNOR heading */
-:where(.home-page, .project-detail-page) .hero h1 {
-  font-family: 'Space Grotesk', sans-serif;
-
-  /* Adjusts the heading size to fit different screens */
+:where(.project-detail-page) .hero h1 {
+  font-family: var(--font-heading);
   font-size: clamp(3rem, 8vw, 8rem);
-
   font-weight: 700;
   letter-spacing: -0.05em;
   line-height: 1.05;
@@ -47,85 +662,7 @@
   margin-bottom: 28px;
 }
 
-/* Keeps the first name and surname on separate lines */
-:where(.home-page) .hero-first-name,
-:where(.home-page) .hero-last-name {
-  display: block;
-}
-
-/* Pink full stop after my name */
-:where(.home-page) .hero-dot {
-  color: var(--color-accent);
-  font-size: 1.6em;
-  margin-left: 0.08em;
-}
-
-/* Short description underneath my name */
-:where(.home-page) .hero-description {
-  max-width: 620px;
-  font-size: 19px;
-  line-height: 1.7;
-  color: var(--color-text);
-  margin: 0;
-}
-
-
-/* ==================================================
-   04 - HOMEPAGE: SELECTED WORK
-
-   Displays my most recent portfolio projects.
-
-   Includes:
-   - Two-column staggered gallery
-   - Project image containers
-   - Project titles and categories
-   - Hover effects
-
-   Designed to work with any portfolio project.
-   ================================================== */
-
-/* Adds spacing around the Selected Work section */
-:where(.home-page) .featured-projects {
-  padding: 64px 6% 80px;
-}
-
-/* Styles the Selected Work heading */
-:where(.home-page) .featured-projects h2 {
-  font-size: clamp(32px, 4vw, 42px);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  color: var(--color-text);
-  margin-bottom: 40px;
-}
-
-/* Arranges the projects into two columns */
-:where(.home-page) .project-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 32px;
-  row-gap: 32px;
-}
-
-/* Stacks projects vertically within each column */
-:where(.home-page) .project-column {
-  display: flex;
-  flex-direction: column;
-  gap: 60px;
-  min-width: 0;
-}
-
-/* Moves the right column down for a staggered layout */
-:where(.home-page) .project-column-right {
-  padding-top: 100px;
-}
-
-/* Keeps featured cards within one grid column */
-:where(.home-page) .featured-card {
-  grid-column: span 1;
-}
-
-/* Controls the container around each project image */
-:where(.home-page, .projects-page) .project-image-placeholder {
+:where(.projects-page) .project-image-placeholder {
   width: 100%;
   height: auto;
   min-width: 0;
@@ -139,15 +676,16 @@
   border-radius: 16px;
 }
 
-/* Displays images at their original proportions */
-:where(.home-page, .projects-page, .project-detail-page) .project-cover-image {
+:where(.projects-page, .project-detail-page)
+  .project-cover-image {
   display: block;
   width: 100%;
   height: auto;
   object-fit: contain;
 }
-/* Controls the container around each featured project image */
-:where(.home-page, .projects-page) .featured-projects .project-image-placeholder {
+
+:where(.projects-page)
+  .featured-projects .project-image-placeholder {
   width: 100%;
   min-width: 0;
   overflow: hidden;
@@ -160,257 +698,76 @@
   border-radius: 16px;
 }
 
-/* Displays landscape images at their original proportions */
-:where(.home-page, .projects-page) .featured-projects .project-image-landscape {
+:where(.projects-page)
+  .featured-projects .project-image-landscape {
   height: auto;
   aspect-ratio: auto;
 }
 
-/* Limits the height of portrait images */
-:where(.home-page, .projects-page) .featured-projects .project-image-portrait {
+:where(.projects-page)
+  .featured-projects .project-image-portrait {
   height: 550px;
   aspect-ratio: auto;
 }
 
-/* Displays landscape images at full column width */
-:where(.home-page, .projects-page, .project-detail-page) .featured-projects .project-cover-image {
+:where(.projects-page, .project-detail-page)
+  .featured-projects .project-cover-image {
   display: block;
   width: 100%;
   height: auto;
+
   object-fit: contain;
   border-radius: 16px;
 }
 
-/* Preserves the original proportions of portrait images */
-:where(.home-page, .projects-page) .featured-projects .project-image-portrait img {
+:where(.projects-page)
+  .featured-projects .project-image-portrait img {
   width: auto;
   max-width: 100%;
   height: 100%;
+
   object-fit: contain;
   border-radius: 16px;
 }
 
-/* Adds a smooth animation to project cards */
-:where(.home-page) .project-card {
-  transition: transform 0.3s ease;
-}
-
-/* Slightly lifts project cards when hovered over */
-:where(.home-page) .project-card:hover {
-  transform: translateY(-4px);
-}
-
-/* Adds spacing between project images and information */
-:where(.home-page, .project-detail-page) .project-info {
+:where(.project-detail-page) .project-info {
   padding-top: 16px;
 }
 
-/* Small label showing the project category */
-:where(.home-page) .project-type {
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: var(--color-accent);
-  margin: 0 0 8px;
-}
-
-/* Styles the title underneath each project image */
-:where(.home-page, .project-detail-page) .project-info h3 {
-  font-family: 'Space Grotesk', sans-serif;
+:where(.project-detail-page) .project-info h3 {
+  font-family: var(--font-heading);
   font-size: clamp(24px, 2.5vw, 30px);
   font-weight: 700;
   letter-spacing: -0.03em;
+
   color: var(--color-text);
   margin: 0 0 8px;
 }
 
-/* Small status text underneath the project title */
-:where(.home-page) .project-status {
-  font-size: 14px;
-  color: var(--color-text);
-  opacity: 0.65;
-  margin: 0;
-}
-/* Homepage portrait images on mobile */
-@media (max-width: 768px) {
-  :where(.home-page, .projects-page) .featured-projects .project-image-portrait {
-    height: auto;
-  }
-
-  :where(.home-page, .projects-page) .featured-projects .project-image-portrait img {
-    width: auto;
-    max-width: 100%;
-    height: auto;
-    max-height: 400px;
-    object-fit: contain;
-    border-radius: 16px;
-  }
-}
-
-/* ==================================================
-   05 - HOMEPAGE: ABOUT PREVIEW
-
-   Controls the "Beyond the portfolio" section.
-
-   Includes:
-   - Dark background
-   - Pink accent line
-   - Introduction heading
-   - Link to my About page
-   ================================================== */
-
-/* Creates the dark introduction section */
-:where(.home-page) .about-preview {
-  width: 100%;
-  padding: 64px 8% 80px;
-
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  text-align: right;
-
-  background-color: var(--color-charcoal);
-  color: var(--color-white);
-}
-
-/* Creates the short pink line above the introduction */
-:where(.home-page) .about-preview::before {
-  content: "";
-  display: block;
-
-  width: 80px;
-  height: 3px;
-
-  background-color: var(--color-accent);
-  border-radius: 2px;
-  margin-bottom: 32px;
-}
-
-/* Small pink label introducing the section */
-:where(.home-page, .projects-page, .contact-page, .project-detail-page) .section-label {
+:where(.projects-page, .contact-page, .project-detail-page)
+  .section-label {
   font-size: 15px;
   font-weight: 500;
   letter-spacing: 0.02em;
+
   color: var(--color-accent);
   margin: 0 0 16px;
 }
 
-/* Main heading in the About Preview */
-:where(.home-page) .about-preview h2 {
-  max-width: 750px;
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(32px, 3.5vw, 52px);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
+@media (max-width: 768px) {
+  :where(.projects-page)
+    .featured-projects .project-image-portrait {
+    height: auto;
+  }
 
-  color: var(--color-white);
-  margin-bottom: 28px;
+  :where(.projects-page)
+    .featured-projects .project-image-portrait img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 400px;
+
+    object-fit: contain;
+    border-radius: 16px;
+  }
 }
-
-/* Highlights selected words in pink */
-:where(.home-page) .about-highlight {
-  color: var(--color-accent);
-}
-
-/* Styles the link to my full About page */
-:where(.home-page) .text-link {
-  display: inline-block;
-
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--color-white);
-
-  transition: color 0.2s ease;
-}
-
-/* Changes the link to pink when hovered over */
-:where(.home-page) .text-link:hover {
-  color: var(--color-accent);
-}
-
-/* ==================================================
-   06 - HOMEPAGE: CONTACT SECTION
-
-   Controls the "Get In Touch" section.
-
-   Includes:
-   - Dark background
-   - Large pink heading
-   - Clickable email address
-   - Contact button
-   ================================================== */
-
-/* Creates the dark contact section */
-:where(.home-page) .contact-cta {
-  width: 100%;
-  padding: 80px 8%;
-
-  background-color: var(--color-charcoal);
-  color: var(--color-white);
-}
-
-/* Small introductory heading */
-:where(.home-page) .contact-cta h2 {
-  font-size: clamp(28px, 3vw, 36px);
-  font-weight: 500;
-  line-height: 1.2;
-
-  color: var(--color-white);
-  margin-bottom: 16px;
-}
-
-/* Large pink contact heading */
-:where(.home-page) .contact-cta h3 {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(48px, 6vw, 88px);
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 1.05;
-
-  color: var(--color-accent);
-  margin-bottom: 32px;
-}
-
-/* Styles the clickable email address */
-:where(.home-page) .contact-email {
-  display: inline-block;
-
-  font-size: clamp(20px, 2.5vw, 30px);
-  font-weight: 400;
-
-  color: var(--color-white);
-  border-bottom: 1px solid currentColor;
-  padding-bottom: 6px;
-
-  transition: color 0.3s ease;
-}
-
-/* Changes the email to pink when hovered over */
-:where(.home-page) .contact-email:hover {
-  color: var(--color-accent);
-}
-
-/* Styles the button linking to my Contact page */
-:where(.home-page) .contact-button {
-  display: inline-block;
-  padding: 14px 24px;
-
-  background-color: var(--color-accent);
-  color: var(--color-white);
-
-  font-size: 16px;
-  font-weight: 600;
-  border-radius: 8px;
-
-  transition: background-color 0.2s ease,
-              transform 0.2s ease;
-}
-
-/* Darkens and slightly lifts the button on hover */
-:where(.home-page) .contact-button:hover {
-  background-color: #D52D70;
-  transform: translateY(-2px);
-}
-
-

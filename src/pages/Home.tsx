@@ -1,248 +1,218 @@
-
-/* ==================================================
-   HOME PAGE
-
-   Includes:
-   01 - Navigation
-   02 - Hero introduction
-   03 - About preview
-   04 - Selected work
-   05 - Contact section
-   06 - Footer
-   ================================================== */
-
-// Imports reusable components and project data
 import { Link } from "react-router";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import { sortedProjects } from "../data/projects";
+import Headshot from "../assets/Headshot.png";
+import { homepageProjects } from "../data/projects";
+import type { Project } from "../data/projects";
+
+/* =========================================
+   REUSABLE PROJECT PREVIEW
+   ========================================= */
+
+function HomeProjectCard({
+  project,
+  featured = false,
+}: {
+  project: Project;
+  featured?: boolean;
+}) {
+  return (
+    <article
+      className={`home-work-card ${
+        featured ? "home-work-featured" : ""
+      }`}
+    >
+      <Link
+        to={`/projects/${project.id}`}
+        className="home-work-link"
+      >
+        <div className="home-work-image">
+          <img
+            src={project.image}
+            alt={`${project.title} project cover`}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        <div className="home-work-info">
+          {featured && (
+            <p className="home-featured-note">
+              Final year design project
+            </p>
+          )}
+
+          <h3>
+            {project.title}
+            {featured && (
+              <span className="home-featured-dot">.</span>
+            )}
+          </h3>
+
+          <p>{project.type}</p>
+
+          {featured && (
+            <>
+              <p className="home-featured-date">
+                2025–2026 · 6 months
+              </p>
+
+              <span className="home-button home-button-dark">
+                View project
+              </span>
+            </>
+          )}
+        </div>
+      </Link>
+    </article>
+  );
+}
+
+/* =========================================
+   HOMEPAGE
+   ========================================= */
 
 function Home() {
+  const [featuredProject, ...otherProjects] = homepageProjects;
 
-  // Automatically selects the most recent project
-  const featuredProject = sortedProjects[0];
-
-  // Selects the next four most recent projects
-  const otherProjects = sortedProjects.slice(1, 5);
-
-  // Identifies portrait and landscape project images
-  function getImageClass(projectId: string) {
-    return projectId === "photography-series" ||
-      projectId === "nos-nua"
-      ? "project-image-portrait"
-      : "project-image-landscape";
+  function scrollToWork() {
+    document
+      .getElementById("selected-work")
+      ?.scrollIntoView({
+        behavior: window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches
+          ? "auto"
+          : "smooth",
+        block: "start",
+      });
   }
 
   return (
     <div className="home-page">
-
-      {/* ==========================================
-          01 - NAVIGATION
-          ========================================== */}
-
       <Navbar />
 
+      <main>
+        {/* 01 HERO */}
 
-      {/* ==========================================
-          02 - HERO INTRODUCTION
-          ========================================== */}
+        <section className="home-hero">
+          <div className="home-hero-inner">
+            <div className="home-hero-content">
+              <p className="home-hero-greeting">
+                Hey, I'm
+              </p>
 
-      <section className="hero">
-        <div className="hero-text">
+              <h1 className="home-hero-name">
+                <span className="home-first-name">
+                  EVA
+                </span>
 
-          {/* Introduces my design specialism */}
-          <p className="hero-intro">
-            PRODUCT & INTERACTION DESIGNER
-          </p>
+                <span className="home-last-name">
+                  O'CONNOR
+                  <span className="home-name-dot">.</span>
+                </span>
+              </h1>
 
-          {/* Displays my name across two lines */}
-          <h1>
-            <span className="hero-first-name">EVA</span>
+              <p className="home-hero-role">
+                Product &amp; Interaction Designer
+              </p>
 
-            <span className="hero-last-name">
-              O'CONNOR<span className="hero-dot">.</span>
-            </span>
-          </h1>
+              <button
+                type="button"
+                className="home-button home-button-dark"
+                onClick={scrollToWork}
+              >
+                Explore my work
+              </button>
+            </div>
 
-        </div>
-      </section>
+            <div className="home-portrait-area">
+              <figure className="home-polaroid">
+                <span
+                  className="home-polaroid-tape"
+                  aria-hidden="true"
+                />
 
+                <div className="home-polaroid-image">
+                  <img
+                    src={Headshot}
+                    alt="Portrait of Eva O'Connor"
+                    fetchPriority="high"
+                  />
+                </div>
 
-      {/* ==========================================
-          03 - ABOUT PREVIEW
-          ========================================== */}
+                <figcaption>
+                  nice to meet you!
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
 
-      <section className="about-preview">
+        {/* 02 BEYOND THE PORTFOLIO */}
 
-        {/* Highlights part of the heading in pink */}
-        <h2>
-          Beyond the{" "}
-          <span className="about-highlight">portfolio.</span>
-        </h2>
+        <section className="home-about-strip">
+          <div className="home-about-inner">
+            <div className="home-about-heading">
+              <p className="home-about-note">
+                A little more about me...
+              </p>
 
-        {/* Links to my full About page */}
-        <Link to="/about" className="text-link">
-          Get to know me →
-        </Link>
+              <h2>
+                Beyond the{" "}
+                <span>portfolio.</span>
+              </h2>
+            </div>
 
-      </section>
+            <Link
+              to="/about"
+              className="home-button home-button-blue"
+            >
+              Get to know me
+            </Link>
+          </div>
+        </section>
 
+        {/* 03 SELECTED WORK */}
 
-      {/* ==========================================
-          04 - SELECTED WORK
-          ========================================== */}
-
-      <section className="featured-projects">
-
-        <h2>Selected Work</h2>
-
-        {/* Creates a two-column staggered gallery */}
-        <div className="project-grid">
-
-
-          {/* LEFT COLUMN */}
-          <div className="project-column project-column-left">
-
-            {/* Displays my most recent project first */}
-            {featuredProject && (
-              <article className="project-card featured-card">
-
-                <Link to={`/projects/${featuredProject.id}`}>
-
-                  {/* Displays the cover using the correct image proportions */}
-                  <div
-                    className={`project-image-placeholder ${getImageClass(
-                      featuredProject.id
-                    )}`}
-                  >
-                    {featuredProject.image ? (
-                      <img
-                        src={featuredProject.image}
-                        alt={`${featuredProject.title} project cover`}
-                        className="project-cover-image"
-                      />
-                    ) : (
-                      <div className="coming-soon-placeholder">
-                        <span>COMING SOON</span>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Displays the project category and title */}
-                  <div className="project-info">
-                    <p className="project-type">
-                      {featuredProject.type}
-                    </p>
-                    <h3>{featuredProject.title}</h3>
-                  </div>
-
-                </Link>
-              </article>
-            )}
-
-            {/* Displays alternating projects in the left column */}
-            {otherProjects
-              .filter((_, index) => index % 2 === 1)
-              .map((project) => (
-                <article className="project-card" key={project.id}>
-
-                  <Link to={`/projects/${project.id}`}>
-
-                    {/* Displays the project cover or a placeholder */}
-                    <div
-                      className={`project-image-placeholder ${getImageClass(
-                        project.id
-                      )}`}
-                    >
-                      {project.image ? (
-                        <img
-                          src={project.image}
-                          alt={`${project.title} project cover`}
-                          className="project-cover-image"
-                        />
-                      ) : (
-                        <div className="coming-soon-placeholder">
-                          <span>COMING SOON</span>
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Displays the project category and title */}
-                    <div className="project-info">
-                      <p className="project-type">
-                        {project.type}
-                      </p>
-                      <h3>{project.title}</h3>
-                    </div>
-
-                  </Link>
-                </article>
-              ))}
-
+        <section
+          className="home-selected-work"
+          id="selected-work"
+        >
+          <div className="home-work-heading">
+            <h2>
+              Selected Work<span>.</span>
+            </h2>
           </div>
 
+          {featuredProject && (
+            <HomeProjectCard
+              project={featuredProject}
+              featured
+            />
+          )}
 
-          {/* RIGHT COLUMN */}
-          <div className="project-column project-column-right">
-
-            {/* Displays the remaining alternating projects */}
-            {otherProjects
-              .filter((_, index) => index % 2 === 0)
-              .map((project) => (
-                <article className="project-card" key={project.id}>
-
-                  <Link to={`/projects/${project.id}`}>
-
-                    {/* Displays the project cover or a placeholder */}
-                    <div
-                      className={`project-image-placeholder ${getImageClass(
-                        project.id
-                      )}`}
-                    >
-                      {project.image ? (
-                        <img
-                          src={project.image}
-                          alt={`${project.title} project cover`}
-                          className="project-cover-image"
-                        />
-                      ) : (
-                        <div className="coming-soon-placeholder">
-                          <span>COMING SOON</span>
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Displays the project category and title */}
-                    <div className="project-info">
-                      <p className="project-type">
-                        {project.type}
-                      </p>
-                      <h3>{project.title}</h3>
-                    </div>
-
-                  </Link>
-                </article>
-              ))}
-
+          <div className="home-work-grid">
+            {otherProjects.map((project) => (
+              <HomeProjectCard
+                key={project.id}
+                project={project}
+              />
+            ))}
           </div>
 
-        </div>
-      </section>
-
-
-      {/* ==========================================
-          05 - CONTACT SECTION
-          ========================================== */}
-
-      
-
-
-      {/* ==========================================
-          06 - FOOTER
-          ========================================== */}
+          <div className="home-more-projects">
+            <Link
+              to="/projects"
+              className="home-button home-button-outline"
+            >
+              View more projects
+            </Link>
+          </div>
+        </section>
+      </main>
 
       <Footer />
-
     </div>
   );
 }
