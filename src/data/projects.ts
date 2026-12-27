@@ -45,7 +45,7 @@ export const projects = [
 
   {
     id: "eve",
-    title: "EVE — Colour After Dark",
+    title: "EVE - Colour After Dark",
     image: `${import.meta.env.BASE_URL}images/eve/eve-render-0200.png`,
     date: "2026-12-11",
     period: "October–December 2026",

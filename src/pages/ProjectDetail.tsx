@@ -1,151 +1,180 @@
-import NosNua from "../case-studies/NosNua";
-import Nuvair from "../case-studies/Nuvair";
+import { Link, useParams } from "react-router";
+
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
+import ProjectMetadata from "../components/ProjectMetadata";
+import ProjectContents from "../components/ProjectContents";
+
+import { getProjectById } from "../data/projects";
+import { projectMetadata } from "../data/projectMetadata";
+
 import Equia from "../case-studies/Equia";
-import PhotographicSeries from "../case-studies/PhotographicSeries";
-import ClickIntoTheMoment from "../case-studies/ClickIntoTheMoment";
 import Align from "../case-studies/Align";
 import PhysicalComputing from "../case-studies/PhysicalComputing";
 import Eve from "../case-studies/Eve";
-import { Link, useParams } from "react-router";
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
-import { projects } from "../data/projects";
+import ClickIntoTheMoment from "../case-studies/ClickIntoTheMoment";
+import PhotographicSeries from "../case-studies/PhotographicSeries";
+import NosNua from "../case-studies/NosNua";
+import Nuvair from "../case-studies/Nuvair";
 
+const caseStudies = {
+  equia: Equia,
+  align: Align,
+  "physical-computing": PhysicalComputing,
+  eve: Eve,
+  "click-into-the-moment": ClickIntoTheMoment,
+  "photography-series": PhotographicSeries,
+  "nos-nua": NosNua,
+  nuvair: Nuvair,
+};
 
+export default function ProjectDetail() {
 
-function ProjectDetail() {
-  // Gets the project ID from the website URL
   const { id } = useParams();
-// Finds the project that matches the ID in the URL
-const project = projects.find((project) => project.id === id);
-  // Shows a message if the project cannot be found
+
+  const project = getProjectById(id ?? "");
+
   if (!project) {
-    return <p>Project not found.</p>;
+    return (
+      <div className="project-detail-page">
+        <Navbar />
+
+        <main className="project-detail-content">
+          <h1>Project not found.</h1>
+
+          <Link to="/projects" className="back-to-projects">
+            Back to projects
+          </Link>
+        </main>
+
+        <Footer />
+      </div>
+    );
   }
 
-  return (
+  const metadata = projectMetadata[project.id];
 
-    <div className="project-detail-page" data-project={project.id} key={project.id}>
-{/* puts my reusable navbar on the project page */}
-<Navbar />
+  const CaseStudy =
+    caseStudies[project.id as keyof typeof caseStudies];
 
-<main className="project-detail-content">
-{/* introduces the individual project */}
+  const openingLayout = metadata?.layout ?? "image-led";
 
-{/* Allows visitors to return to the main projects page */}
-<Link to="/projects" className="back-to-projects">
-  ← Back to Projects
-</Link>
-
-{/* Introduces the selected portfolio project */}
-<section className={`project-detail-intro ${
-  project.id === "equia" ? "equia-project-intro" : ""
-}`}>
-
-  {/* Displays the completion year and project type */}
-  <p className="project-details">
-    {project.date.slice(0, 4)} | {project.type}
-  </p>
-
-  {/* Displays the project title */}
-  <h1>{project.title}</h1>
-
-  {/* Displays the project introduction */}
-  <p>
-    {project.id === "equia"
+  const introduction =
+    project.id === "equia"
       ? "Early insight for better equine care."
-      : project.description}
-  </p>
+      : project.description;
 
-</section>
-
-{/* displays the video for Click Into the Moment */}
-{/* All other projects continue displaying their original cover images */}
-
-{/* Hides the main cover image on the photography project only */}
-{project.id !== "photography-series" && (
-
-<div className={`project-detail-image ${
-  project.id === "equia" ? "equia-project-cover" : ""
-}`}>
-  {project.id === "click-into-the-moment" ? (
-
-    // Shows the video instead of the cover image
-    <video
-      className="project-video"
-      controls
-      playsInline
-      poster={project.image}
+  return (
+    <div
+      className="project-detail-page"
+      data-project={project.id}
+      key={project.id}
     >
-      <source
-        src={`${import.meta.env.BASE_URL}videos/click-into-the-moment.mp4`}
-        type="video/mp4"
-      />
-      Your browser does not support video playback.
-    </video>
 
-  ) : project.image ? (
+      <Navbar />
 
-// Shows the cover image for every other project
-<img
-  src={project.image}
-  alt={`${project.title} project cover`}
-  className={`project-cover-image ${
-    project.id === "nos-nua" ? "project-detail-portrait" : ""
-  }`}
+      <main className="project-detail-content">
+
+        {/* PROJECT OPENING */}
+
+        <header className="case-study-header">
+
+          <Link
+            to="/projects"
+            className="back-to-projects"
+          >
+            Back to projects
+          </Link>
+
+          <div
+            className={`case-study-opening case-study-opening--${openingLayout}`}
+          >
+
+            {/* PROJECT TITLE AND INTRODUCTION */}
+
+            <div className="case-study-intro">
+
+              {metadata?.annotation && (
+                <p className="case-study-annotation">
+                  {metadata.annotation}
+                </p>
+              )}
+
+              <p className="case-study-discipline">
+                {project.type}
+              </p>
+
+              <h1 className="case-study-title">
+                {project.title}<span>.</span>
+              </h1>
+
+              <p className="case-study-description">
+                {introduction}
+              </p>
+
+            </div>
+
+            {/* PROJECT COVER IMAGE OR VIDEO */}
+
+            <div className="case-study-hero">
+
+              {project.id === "click-into-the-moment" ? (
+
+                <video
+                  className="case-study-hero-video"
+                  controls
+                  playsInline
+                  preload="metadata"
+                  poster={project.image}
+                >
+                  <source
+                    src={`${import.meta.env.BASE_URL}videos/click-into-the-moment.mp4`}
+                    type="video/mp4"
+                  />
+
+                  Your browser does not support video playback.
+
+                </video>
+
+              ) : (
+
+                <img
+                  src={project.image}
+                  alt={`${project.title} project cover`}
+                  className="case-study-hero-image"
+                  loading="eager"
+                  decoding="async"
+                />
+
+              )}
+
+            </div>
+
+          </div>
+
+          {/* PROJECT METADATA */}
+
+          <ProjectMetadata project={project} />
+
+<ProjectContents
+  key={project.id}
+  projectId={project.id}
 />
 
-  ) : (
-    "Image Placeholder"
-  )}
-</div>
-)}
+        </header>
 
+        {/* INDIVIDUAL CASE STUDY CONTENT */}
 
-{/* Displays the Nós-Nua case study only on the Nós-Nua page */}
-{project.id === "nos-nua" && <NosNua />}
+        <div className="case-study-body">
 
+          {CaseStudy && <CaseStudy />}
 
+        </div>
 
+      </main>
 
+      <Footer />
 
-{/* Displays the NUVAIR case study only on the NUVAIR page */}
-{project.id === "nuvair" && <Nuvair />}
-
-{/*============================================
-shows the content for my equia 
-============================================*/}
-
-{/* Displays the Equia case study only on the Equia page */}
-{project.id === "equia" && <Equia />}
-
-{/*============================================
-shows the content for my photography project
-============================================*/}
-
-{/* Displays extra content only for my Photographic Series project */}
-{project.id === "photography-series" && <PhotographicSeries />}
-
-{/*============================================
-shows the content for my video production 
-============================================*/}
-
-
-{/* Displays my video production project only on its own page */}
-{project.id === "click-into-the-moment" && <ClickIntoTheMoment />}
-
-{/* Displays the Align case study only on the Align page */}
-{project.id === "align" && <Align />}
-
-{/* Displays the Physical Computing case study */}
-{project.id === "physical-computing" && <PhysicalComputing />}
-{project.id === "eve" && <Eve />}
-</main>
-
-{/* puts my reusable footer at the bottom of the project page */}
-<Footer />
     </div>
   );
 }
-
-export default ProjectDetail;
