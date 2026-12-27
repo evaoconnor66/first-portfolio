@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 1528 1080" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:affinity="https://www.affinity.studio/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:1.5;">
+    <rect id="_01_Final_Circuit_Schematic" affinity:id="01_Final_Circuit_Schematic" x="0" y="0" width="1527.429" height="1080" style="fill:none;"/>
+    <g id="_01_Final_Circuit_Schematic1" affinity:id="01_Final_Circuit_Schematic">
+        <g id="resisotr" transform="matrix(0,0.797357,-0.797357,0,655.451437,-145.455947)">
+            <path d="M456,150L560,150L560,186L456,186L456,150" style="fill:none;stroke:black;stroke-width:5.23px;"/>
+            <path d="M560,168L622,168" style="fill:none;stroke:black;stroke-width:5.23px;"/>
+            <path d="M456,168L395,168" style="fill:none;stroke:black;stroke-width:5.23px;"/>
+            <g transform="matrix(0,-0.762323,0.762323,0,404.319034,477.680154)">
+                <text x="445px" y="135.846px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:41.667px;">R1 4.7 MΩ</text>
+            </g>
+        </g>
+        <g id="gnd" transform="matrix(1,0,0,1,247.663327,66.442746)">
+            <path d="M508,312L508,352" style="fill:none;stroke:black;stroke-width:4.17px;"/>
+            <path d="M476,352L540,352" style="fill:none;stroke:black;stroke-width:4.17px;"/>
+            <path d="M488,367L528,367" style="fill:none;stroke:black;stroke-width:4.17px;"/>
+            <path d="M499,381L518,381" style="fill:none;stroke:black;stroke-width:4.17px;"/>
+        </g>
+        <g id="sheilded-cab-e" affinity:id="sheilded cab,e" transform="matrix(0.995868,0,0,0.995868,248.813459,-546.718411)">
+            <path d="M388.906,907.249L629,907" style="fill:none;stroke:black;stroke-width:4.18px;"/>
+            <path d="M450,887L566,887C566,887 581.929,892.328 582,907C582.071,921.672 563,929 563,929L452,929C452,929 434.15,923.024 435,907C435.85,890.976 450,887 450,887" style="fill:none;stroke:black;stroke-opacity:0.5;stroke-width:4.18px;stroke-dasharray:4.184,8.368,0,0,0,0;"/>
+        </g>
+        <path d="M875.214,356.534L1014,356.534" style="fill:none;stroke:black;stroke-width:4.17px;"/>
+        <g transform="matrix(1,0,0,1,-33,-119)">
+            <rect x="1047" y="392" width="137" height="162" style="fill:rgb(140,140,140);stroke:black;stroke-width:4.17px;"/>
+        </g>
+        <g transform="matrix(0.607843,0,0,0.607843,743.509804,174.08992)">
+            <text x="473.15px" y="135.846px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:41.667px;">Sensor <tspan x="614.446px " y="135.846px ">A</tspan></text>
+        </g>
+        <g transform="matrix(0.607843,0,0,0.607843,743.509804,382.08992)">
+            <text x="497.106px" y="135.846px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:41.667px;">T<tspan x="521.011px 530.268px " y="135.846px 135.846px ">in</tspan> foil</text>
+        </g>
+        <g transform="matrix(0.607843,0,0,0.607843,-0.490196,94.08992)">
+            <text x="531.062px" y="135.846px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:41.667px;">D4</text>
+        </g>
+        <g transform="matrix(0.607843,0,0,0.607843,-0.490196,279.08992)">
+            <text x="531.062px" y="135.846px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:41.667px;">D2</text>
+        </g>
+        <g transform="matrix(0.607843,0,0,0.607843,402.093995,240.08992)">
+            <text x="445.001px" y="135.846px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:41.667px;">Sheilded cable</text>
+        </g>
+        <g transform="matrix(0.607843,0,0,0.607843,402.093995,557.08992)">
+            <text x="445.001px" y="135.846px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:41.667px;">Sheilded cable</text>
+        </g>
+        <g transform="matrix(0.607843,0,0,0.607843,-128.490196,28.568627)">
+            <text x="591.176px" y="135.846px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:41.667px;">Arduino</text>
+        </g>
+        <g transform="matrix(0.607843,0,0,0.607843,-0.490196,759.654565)">
+            <text x="511.398px" y="135.846px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:41.667px;">GND</text>
+        </g>
+        <g transform="matrix(0.746575,0,0,0.746575,103.143836,225.880086)">
+            <path d="M407,815.651L642.663,815.651L642.663,877.615" style="fill:none;stroke:black;stroke-width:5.58px;"/>
+        </g>
+        <g id="connected-junction" affinity:id="connected junction" transform="matrix(1,0,0,1,14.214286,-186)">
+            <path d="M395,543L621.898,542.782" style="fill:none;stroke:black;stroke-width:4.17px;"/>
+            <g transform="matrix(1,0,0,1,21,24)">
+                <circle cx="487" cy="519" r="5" style="stroke:black;stroke-width:4.17px;"/>
+            </g>
+        </g>
+        <g transform="matrix(0.757143,0,0,1.383415,98.842857,-16.289819)">
+            <rect x="57" y="79" width="350" height="609" style="fill:none;stroke:black;stroke-width:3.74px;"/>
+        </g>
+        <path d="M521.495,169.505L407,170" style="fill:none;stroke:black;stroke-width:4.17px;"/>
+        <g id="resisotr1" affinity:id="resisotr" transform="matrix(0,0.797357,-0.797357,0,655.451437,168.544053)">
+            <path d="M456,150L560,150L560,186L456,186L456,150" style="fill:none;stroke:black;stroke-width:5.23px;"/>
+            <path d="M560,168L622,168" style="fill:none;stroke:black;stroke-width:5.23px;"/>
+            <path d="M456,168L395,168" style="fill:none;stroke:black;stroke-width:5.23px;"/>
+            <g transform="matrix(0,-0.762323,0.762323,0,404.319034,477.680154)">
+                <text x="445px" y="135.846px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:41.667px;">R2 4.7 MΩ</text>
+            </g>
+        </g>
+        <g id="gnd1" affinity:id="gnd" transform="matrix(1,0,0,1,247.663327,380.442746)">
+            <path d="M508,312L508,352" style="fill:none;stroke:black;stroke-width:4.17px;"/>
+            <path d="M476,352L540,352" style="fill:none;stroke:black;stroke-width:4.17px;"/>
+            <path d="M488,367L528,367" style="fill:none;stroke:black;stroke-width:4.17px;"/>
+            <path d="M499,381L518,381" style="fill:none;stroke:black;stroke-width:4.17px;"/>
+        </g>
+        <g id="gnd2" affinity:id="gnd" transform="matrix(0.746575,0,0,0.746575,203.680155,648.154431)">
+            <path d="M508,312L508,352" style="fill:none;stroke:black;stroke-width:5.58px;"/>
+            <path d="M476,352L540,352" style="fill:none;stroke:black;stroke-width:5.58px;"/>
+            <path d="M488,367L528,367" style="fill:none;stroke:black;stroke-width:5.58px;"/>
+            <path d="M499,381L518,381" style="fill:none;stroke:black;stroke-width:5.58px;"/>
+        </g>
+        <g id="sheilded-cab-e1" affinity:id="sheilded cab,e" transform="matrix(0.995868,0,0,0.995868,248.813459,-232.718411)">
+            <path d="M388.906,907.249L629,907" style="fill:none;stroke:black;stroke-width:4.18px;"/>
+            <path d="M450,887L566,887C566,887 581.929,892.328 582,907C582.071,921.672 563,929 563,929L452,929C452,929 434.15,923.024 435,907C435.85,890.976 450,887 450,887" style="fill:none;stroke:black;stroke-opacity:0.5;stroke-width:4.18px;stroke-dasharray:4.184,8.368,0,0,0,0;"/>
+        </g>
+        <g transform="matrix(1,0,0,1,0,314)">
+            <path d="M875.214,356.534L1014,356.534" style="fill:none;stroke:black;stroke-width:4.17px;"/>
+        </g>
+        <g transform="matrix(1,0,0,1,-33,195)">
+            <rect x="1047" y="392" width="137" height="162" style="fill:rgb(140,140,140);stroke:black;stroke-width:4.17px;"/>
+        </g>
+        <g transform="matrix(0.607843,0,0,0.607843,743.509804,488.08992)">
+            <text x="472px" y="135.846px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:41.667px;">Sensor B</text>
+        </g>
+        <g transform="matrix(0.607843,0,0,0.607843,743.509804,696.08992)">
+            <text x="497.106px" y="135.846px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:41.667px;">T<tspan x="521.011px 530.268px " y="135.846px 135.846px ">in</tspan> foil</text>
+        </g>
+        <g transform="matrix(0.607843,0,0,0.607843,-0.490196,408.08992)">
+            <text x="531.062px" y="135.846px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:41.667px;">D5</text>
+        </g>
+        <g transform="matrix(0.607843,0,0,0.607843,-0.490196,593.08992)">
+            <text x="531.062px" y="135.846px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:41.667px;">D3</text>
+        </g>
+        <g id="connected-junction1" affinity:id="connected junction" transform="matrix(1,0,0,1,14.214286,128)">
+            <path d="M395,543L621.898,542.782" style="fill:none;stroke:black;stroke-width:4.17px;"/>
+            <g transform="matrix(1,0,0,1,21,24)">
+                <circle cx="487" cy="519" r="5" style="stroke:black;stroke-width:4.17px;"/>
+            </g>
+        </g>
+        <g transform="matrix(1,0,0,1,0,314)">
+            <path d="M521.495,169.505L407,170" style="fill:none;stroke:black;stroke-width:4.17px;"/>
+        </g>
+    </g>
+</svg>

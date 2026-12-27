@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 1528 1080" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:affinity="https://www.affinity.studio/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:1.5;">
+    <g transform="matrix(1,0,0,1,-1763,0)">
+        <g id="_02_Sensor_Construction" affinity:id="02_Sensor_Construction" transform="matrix(1,0,0,1,-0.649044,0)">
+            <rect x="1763.649" y="0" width="1527.429" height="1080" style="fill:none;"/>
+            <g transform="matrix(1,0,0,1,233.36333,121.948223)">
+                <rect x="1853" y="213" width="264.5" height="408.521" style="fill:rgb(140,140,140);stroke:black;stroke-width:8.33px;"/>
+            </g>
+            <g transform="matrix(1,0,0,1,233.36333,121.948223)">
+                <rect x="2025" y="378.443" width="81" height="82.557" style="fill:rgb(204,102,51);stroke:rgb(204,102,51);stroke-width:4.17px;"/>
+            </g>
+            <g transform="matrix(0.884615,0,0,1,476.36333,123.948223)">
+                <path d="M2106,412.943L2132,412.943" style="fill:none;stroke:rgb(204,102,51);stroke-width:8.83px;"/>
+            </g>
+            <g transform="matrix(1,0,0,1,233.36333,121.948223)">
+                <path d="M2497.002,405L2531,405C2531,405 2556.479,406.646 2581,358C2581.038,358.262 2596.67,324.69 2597,322C2597.33,319.31 2682,321 2682,321L2682,341L2610,341C2610,341 2587.505,382.099 2579,396C2575.856,401.139 2568.149,410.005 2560.801,414.943C2550.014,422.192 2538,424 2538,424L2493,424L2492,405L2497.002,405" style="fill:rgb(211,217,223);stroke:rgb(211,217,223);stroke-width:4.17px;"/>
+            </g>
+            <g transform="matrix(1,0,0,1,233.36333,121.948223)">
+                <path d="M2497.002,415L2534,415C2534,415 2566.843,408.694 2585,371C2603.157,333.306 2603,330.5 2603,330.5L2678,330.5" style="fill:none;stroke:rgb(58,125,175);stroke-width:4.17px;"/>
+            </g>
+            <g transform="matrix(1,0,0,1,233.36333,121.948223)">
+                <path d="M2484,428C2484,428 2565.761,457.237 2606,524C2606.304,523.687 2678,524 2678,524L2678,534L2601,534C2601,534 2574.785,479.746 2471,434C2367.215,388.254 2484,428 2484,428Z" style="fill:rgb(144,150,156);stroke:rgb(144,150,156);stroke-width:4.17px;"/>
+            </g>
+            <g transform="matrix(1,0,0,1,233.36333,121.948223)">
+                <path d="M2146,396L2480,396C2480,396 2496.748,400.983 2497,414.943C2497.252,428.903 2467,434 2467,434L2149,434C2149,434 2128.497,429.181 2129,414.943C2129.503,400.704 2146,396 2146,396" style="fill:rgb(51,51,51);stroke:rgb(51,51,51);stroke-width:4.17px;"/>
+            </g>
+            <g transform="matrix(1,0,0,1,233.36333,121.948223)">
+                <rect x="2674" y="323" width="61" height="15" style="fill:rgb(85,85,85);stroke:rgb(85,85,85);stroke-width:4.17px;"/>
+            </g>
+            <g transform="matrix(1,0,0,1,233.36333,319.948223)">
+                <rect x="2674" y="323" width="61" height="15" style="fill:rgb(85,85,85);stroke:rgb(85,85,85);stroke-width:4.17px;"/>
+            </g>
+            <g transform="matrix(0.607843,0,0,0.607843,1954.457324,729.829274)">
+                <text x="471.642px" y="135.846px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:41.667px;">copper tape</text>
+            </g>
+            <g transform="matrix(0.607843,0,0,0.607843,2349.723918,694.829274)">
+                <text x="468.438px" y="135.846px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:41.667px;">bare outer sheild</text>
+            </g>
+            <g transform="matrix(0.607843,0,0,0.607843,2613.293998,619.829274)">
+                <text x="459.706px" y="135.846px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:41.667px;">GND</text>
+            </g>
+            <g transform="matrix(0.607843,0,0,0.607843,2529.803054,330.829274)">
+                <text x="466.123px" y="135.846px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:41.667px;">recieve pin</text>
+            </g>
+            <g transform="matrix(0.607843,0,0,0.607843,2395.627661,245.038143)">
+                <text x="489.12px" y="135.846px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:41.667px;">insulated wire</text>
+            </g>
+            <g transform="matrix(0.607843,0,0,0.607843,2164.803054,391.829274)">
+                <text x="483.302px" y="135.846px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:41.667px;">sheilded cable</text>
+            </g>
+            <g transform="matrix(0.607843,0,0,0.607843,1838.803054,199.829274)">
+                <text x="555.913px" y="135.846px" style="font-family:'ArialMT', 'Arial', sans-serif;font-size:41.667px;">T<tspan x="579.818px 589.075px " y="135.846px 135.846px ">in</tspan> foil</text>
+            </g>
+            <g transform="matrix(1,0,0,1,233.36333,121.948223)">
+                <path d="M1980.175,163.791L1980.175,242" style="fill:none;stroke:black;stroke-width:4.17px;"/>
+            </g>
+            <g transform="matrix(1,0,0,1,233.36333,121.948223)">
+                <path d="M2074.663,672.312L2074.663,438" style="fill:none;stroke:black;stroke-width:4.17px;"/>
+            </g>
+            <g transform="matrix(1,0,0,1,233.36333,121.948223)">
+                <path d="M2548,473L2493,540L2493,623" style="fill:none;stroke:black;stroke-width:4.17px;"/>
+            </g>
+            <g transform="matrix(1,0,0,1,233.36333,121.948223)">
+                <path d="M2568,372.238L2537,305L2537,209" style="fill:none;stroke:black;stroke-width:4.17px;"/>
+            </g>
+        </g>
+    </g>
+</svg>

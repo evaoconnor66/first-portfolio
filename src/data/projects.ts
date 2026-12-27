@@ -1,7 +1,16 @@
 
 /* Stores information about all my portfolio projects */
 export const projects = [
-
+  {
+    id: "align",
+    title: "Align",
+    image: `${import.meta.env.BASE_URL}images/align/align-lifestyle-wide.png`,
+    date: "2026-12-17",
+    type: "Product Design | Interaction Design | UX/UI",
+    categories: ["Product Design", "UX/UI & Interactive"],
+    description:
+      "A connected physical and digital focus management experience designed to support task organisation, prioritisation and focused working.",
+  },
   // My Interactive Media Workshop video production project
   {
     id: "click-into-the-moment",
@@ -38,28 +47,54 @@ export const projects = [
     description:
       "A connected equine health and recovery system combining physical product design and a digital experience.",
   },
-  {
-    id: "nos-nua",
-    title: "Nós-Nua",
-    image: `${import.meta.env.BASE_URL}images/other work/nos-nua-cover.png`,
-    date: "2025-09-01",
-    type: "Commercial Design | Branding | Web Design",
-    categories: ["Product Design", "Visual & Creative"],
-    description:
-      "Commercial design work including packaging, photography and website development.",
-  },
+
+
+{
+  id: "nos-nua",
+  title: "Nós-Nua",
+  image: `${import.meta.env.BASE_URL}images/nos nua/nos-nua-cover.png`,
+  date: "2025-09-01",
+  type: "Commercial Design | Packaging | E-commerce",
+  categories: ["Product Design", "UX/UI & Interactive", "Visual & Creative"],
+  description:
+    "Commercial design for an Irish dance brand, spanning retail packaging, Shopify website development, product photography and social media content.",
+},
+
+
 
   // NUVAIR project — image and details can be updated later
+
+// Industry-led design project in collaboration with Dolmen
 {
   id: "nuvair",
   title: "NUVAIR",
-  image: `${import.meta.env.BASE_URL}images/other work/nuvair-cover.jpeg`,
+  image: `${import.meta.env.BASE_URL}images/nuvair/nuvair-cover.jpeg`,
   date: "2025-11-01",
-  type: "Product Design | Concept Development",
+  type: "Product Design | Medical Device Design",
   categories: ["Product Design"],
-  description: "Product design concept exploring form and functionality.",
+  description:
+    "A sustainable dry powder inhaler concept for 2035, developed during a six-week collaborative design project in response to an industry brief issued by Dolmen.",
 },
-
+  {
+    id: "physical-computing",
+    title: "Interactive Art Installation",
+    image: `${import.meta.env.BASE_URL}images/physical-computing/pc-cover.png`,
+    date: "2026-12-13",
+    type: "Physical Computing | Interaction Design | Creative Coding",
+    categories: ["UX/UI & Interactive", "Visual & Creative"],
+    description:
+      "An interactive art installation exploring curiosity and unpredictability through capacitive sensing, physical interaction and a generative sand and marble environment.",
+  },
+  {
+    id: "eve",
+    title: "EVE — Colour After Dark",
+    image: `${import.meta.env.BASE_URL}images/eve/eve-render-0200.png`,
+    date: "2026-12-11",
+    type: "3D Modelling | Animation | Creative Direction",
+    categories: ["Visual & Creative"],
+    description:
+      "A luxury cosmetics advertisement exploring product visualisation, cinematic lighting, material development and 3D animation.",
+  },
 /* PROJECT TEMPLATE — saved for adding future projects
 {
   id: "coming-soon-1",

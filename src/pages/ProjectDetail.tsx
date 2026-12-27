@@ -109,15 +109,699 @@ function handleResearchMainToggle(open: boolean) {
 </div>
 )}
 
+
+{/* Displays the Nós-Nua case study only on the Nós-Nua page */}
+{project.id === "nos-nua" && (
+  <>
+    {/* Project information */}
+    <div className="project-quick-info equia-project-info">
+      <div className="project-info-item">
+        <span>My Role</span>
+        <p>Design &amp; Marketing Intern</p>
+      </div>
+
+      <div className="project-info-item">
+        <span>Project Type</span>
+        <p>Industry Placement</p>
+      </div>
+
+      <div className="project-info-item">
+        <span>Year</span>
+        <p>2025</p>
+      </div>
+
+      <div className="project-info-item">
+        <span>Duration</span>
+        <p>9 months + continued support</p>
+      </div>
+
+      <div className="project-info-item">
+        <span>Tools</span>
+        <p>Affinity Suite, Figma, Canva &amp; Shopify</p>
+      </div>
+
+      <div className="project-info-item">
+        <span>Deliverables</span>
+        <p>Packaging, e-commerce, photography &amp; digital content</p>
+      </div>
+    </div>
+
+    <section className="project-process nos-nua-process">
+
+      {/* 01 Overview and Contribution */}
+      <section className="equia-sense-section nos-nua-overview">
+        <span className="project-section-label">
+          <span className="equia-heading-number">01</span> OVERVIEW
+        </span>
+
+        <h2>Bringing a product to market.</h2>
+
+        <p>
+          During my industry placement with PDPA Research, I worked
+          across the development and launch of Nós-Nua, an Irish
+          dance accessories brand. My responsibilities spanned
+          packaging design, regulatory research, e-commerce
+          development, photography and digital marketing, helping
+          create a consistent customer experience across physical
+          and digital touchpoints.
+        </p>
+
+        <div className="nos-nua-contribution-grid">
+          <div>
+            <h3>Packaging &amp; product communication</h3>
+
+            <div className="equia-contribution-list">
+              <span>Retail and display packaging design</span>
+              <span>Packaging and labelling regulatory research</span>
+              <span>Material and product information</span>
+              <span>Packaging prototyping and refinement</span>
+              <span>Print-ready artwork preparation</span>
+              <span>Customer-facing instructional content</span>
+            </div>
+          </div>
+
+          <div>
+            <h3>Digital &amp; brand experience</h3>
+
+            <div className="equia-contribution-list">
+              <span>Website design in Figma</span>
+              <span>Shopify development and website launch</span>
+              <span>Product and lifestyle photography</span>
+              <span>Photographic editing and retouching</span>
+              <span>Instagram launch and management</span>
+              <span>Social media content and campaign planning</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 02 Packaging Design */}
+      <section className="equia-sense-section nos-nua-packaging">
+        <span className="project-section-label">
+          <span className="equia-heading-number">02</span> PACKAGING DESIGN
+        </span>
+
+        <h2>From concept to retail.</h2>
+
+        <p>
+          I developed the packaging system for Nós-Nua's lace
+          twists, from initial concepts and structural development
+          through to final artwork and print preparation. The design
+          balanced product visibility, brand consistency and
+          practical retail requirements.
+        </p>
+
+        <div className="nos-nua-packaging-grid">
+          <figure>
+            <img
+              src={`${import.meta.env.BASE_URL}images/nos nua/nos-nua-packaging-01.png`}
+              alt="Finished Nós-Nua retail packaging and outer box"
+              loading="lazy"
+            />
+            <figcaption>
+              Finished retail and outer packaging.
+            </figcaption>
+          </figure>
+
+          <figure>
+            <img
+              src={`${import.meta.env.BASE_URL}images/nos nua/nos-nua-packaging-artwork-01.png`}
+              alt="Unfolded Nós-Nua retail packaging artwork"
+              loading="lazy"
+            />
+            <figcaption>
+              Final packaging artwork and structural layout.
+            </figcaption>
+          </figure>
+
+          <figure>
+            <img
+              src={`${import.meta.env.BASE_URL}images/nos nua/nos-nua-packaging-02.png`}
+              alt="Finished packaging for black and white lace twists"
+              loading="lazy"
+            />
+            <figcaption>
+              Packaging for the black and white product variants.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div className="nos-nua-packaging-details">
+          <div>
+            <h3>Design &amp; development</h3>
+            <p>
+              I explored packaging layouts, product presentation,
+              structural concepts and information hierarchy,
+              refining the designs through prototyping and
+              preparation for commercial print.
+            </p>
+          </div>
+
+          <div>
+            <h3>Regulatory &amp; retail considerations</h3>
+            <p>
+              I researched packaging and labelling requirements,
+              including material composition, multilingual
+              information, barcodes and product identification,
+              alongside customer instructions and retail display
+              requirements.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 03 Website Design */}
+      <section className="equia-sense-section nos-nua-website">
+        <span className="project-section-label">
+          <span className="equia-heading-number">03</span> WEBSITE DESIGN
+        </span>
+
+        <h2>Building the online experience.</h2>
+
+        <p>
+          I designed, developed and launched the Nós-Nua e-commerce
+          website, translating the brand's visual identity into a
+          functional online shopping experience. From initial design
+          in Figma to implementation in Shopify, I focused on clear
+          navigation, product presentation and consistency across
+          desktop and mobile devices.
+        </p>
+
+        <div className="nos-nua-website-grid">
+          <figure className="nos-nua-website-desktop">
+            <img
+              src={`${import.meta.env.BASE_URL}images/nos nua/nos-nua-website-01.png`}
+              alt="Nós-Nua desktop Shopify website homepage"
+              loading="lazy"
+            />
+            <figcaption>
+              Desktop e-commerce website.
+            </figcaption>
+          </figure>
+
+          <div className="nos-nua-website-mobile">
+            <figure>
+              <img
+                src={`${import.meta.env.BASE_URL}images/nos nua/nos-nua-website-mobile-01.png`}
+                alt="Nós-Nua mobile website experience"
+                loading="lazy"
+              />
+            </figure>
+
+            <figure>
+              <img
+                src={`${import.meta.env.BASE_URL}images/nos nua/nos-nua-website-mobile-02.png`}
+                alt="Nós-Nua mobile website layout"
+                loading="lazy"
+              />
+            </figure>
+
+            <figcaption>
+              Mobile e-commerce experience.
+            </figcaption>
+          </div>
+        </div>
+
+        <div className="nos-nua-website-details">
+          <div>
+            <h3>Design &amp; development</h3>
+            <p>
+              Website layout, visual styling, responsive design,
+              product listings, navigation and Shopify implementation.
+            </p>
+          </div>
+
+          <div>
+            <h3>Content &amp; launch</h3>
+            <p>
+              Original product photography, product information,
+              instructional content and preparation of the website
+              for its commercial launch.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 04 Photography */}
+      <section className="equia-sense-section nos-nua-photography">
+        <span className="project-section-label">
+          <span className="equia-heading-number">04</span> PHOTOGRAPHY
+        </span>
+
+        <h2>Capturing the product in use.</h2>
+
+        <p>
+          I produced and edited product and lifestyle photography
+          for the Nós-Nua website and promotional channels.
+          The photography focused on communicating the product's
+          appearance, application and connection to Irish dance,
+          while maintaining a consistent visual style across
+          digital and commercial materials.
+        </p>
+
+        {/* Finished product photography */}
+        <div className="nos-nua-product-grid">
+          <figure>
+            <img
+              src={`${import.meta.env.BASE_URL}images/nos nua/nos-nua-product-01.jpg`}
+              alt="Edited product photograph of an Irish dance shoe fitted with Nós-Nua lace twists"
+              loading="lazy"
+            />
+          </figure>
+
+          <figure>
+            <img
+              src={`${import.meta.env.BASE_URL}images/nos nua/nos-nua-product-02.jpg`}
+              alt="Edited product photograph showing Nós-Nua lace twists on an Irish dance shoe"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+
+        <p className="nos-nua-gallery-caption">
+          Final edited product photography created for the
+          e-commerce website and promotional materials.
+        </p>
+
+        {/* Original studio photography */}
+        <h3 className="nos-nua-gallery-heading">
+          Behind the photography.
+        </h3>
+
+        <div className="nos-nua-studio-grid">
+          {["01", "02", "03", "04", "05", "06"].map((number) => (
+            <figure key={number}>
+              <img
+                src={`${import.meta.env.BASE_URL}images/nos nua/nos-nua-studio-${number}.jpg`}
+                alt={`Original Nós-Nua studio photograph ${number}`}
+                loading="lazy"
+              />
+            </figure>
+          ))}
+        </div>
+
+        <p className="nos-nua-gallery-caption">
+          Original studio photography exploring product
+          presentation, composition and different viewpoints.
+        </p>
+
+        {/* Lifestyle photography */}
+        <figure className="nos-nua-lifestyle">
+          <img
+            src={`${import.meta.env.BASE_URL}images/nos nua/nos-nua-lifestyle-01.png`}
+            alt="Lifestyle photograph of Irish dancers wearing dance shoes fitted with lace twists"
+            loading="lazy"
+          />
+          <figcaption>
+            Lifestyle photography connecting the product
+            with its intended users and environment.
+          </figcaption>
+        </figure>
+      </section>
+
+      {/* 05 Social Media */}
+      <section className="equia-sense-section nos-nua-social">
+        <span className="project-section-label">
+          <span className="equia-heading-number">05</span> SOCIAL MEDIA
+        </span>
+
+        <h2>Building a recognisable brand presence.</h2>
+
+        <p>
+          Alongside the website launch, I supported the launch
+          and management of Nós-Nua's Instagram presence.
+          I developed promotional graphics, photographic content
+          and campaign plans, maintaining a consistent visual
+          language across packaging, e-commerce and social media.
+        </p>
+
+        <div className="nos-nua-social-grid">
+          {["01", "02", "03", "04", "05", "06"].map((number) => (
+            <figure key={number}>
+              <img
+                src={`${import.meta.env.BASE_URL}images/nos nua/nos-nua-social-${number}.png`}
+                alt={`Nós-Nua social media campaign graphic ${number}`}
+                loading="lazy"
+              />
+            </figure>
+          ))}
+        </div>
+
+        <p className="nos-nua-gallery-caption">
+          A selection of promotional graphics and social media
+          content created for the brand.
+        </p>
+
+        <div className="nos-nua-social-details">
+          <div>
+            <h3>Content creation</h3>
+            <p>
+              Product-focused graphics, lifestyle imagery,
+              promotional messaging and branded visual content
+              for Instagram.
+            </p>
+          </div>
+
+          <div>
+            <h3>Campaign planning</h3>
+            <p>
+              Content calendars, launch preparation and
+              coordination of visual communication across
+              the brand's digital channels.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 06 Reflection */}
+      <section className="equia-sense-section nos-nua-reflection">
+        <span className="project-section-label">
+          <span className="equia-heading-number">06</span> REFLECTION
+        </span>
+
+        <h2>Designing beyond the concept.</h2>
+
+        <p>
+          Working with Nós-Nua gave me practical experience
+          in bringing a commercial product to market.
+          It allowed me to work across physical packaging,
+          digital experiences and visual communication,
+          while responding to real production requirements,
+          regulatory considerations and business needs.
+        </p>
+
+        <div className="nos-nua-reflection-grid">
+          <div>
+            <h3>Commercial design experience</h3>
+            <p>
+              I developed a stronger understanding of how
+              design decisions translate into manufactured
+              packaging, customer-facing experiences and
+              commercial deliverables.
+            </p>
+          </div>
+
+          <div>
+            <h3>Cross-disciplinary development</h3>
+            <p>
+              Taking responsibility across multiple areas
+              strengthened my ability to work independently,
+              adapt to different design challenges and
+              maintain consistency throughout a product launch.
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </section>
+  </>
+)}
+
+
+
+
+
+{/* Displays the NUVAIR case study only on the NUVAIR page */}
+{project.id === "nuvair" && (
+  <>
+    {/* Project information */}
+    <div className="project-quick-info equia-project-info">
+      <div className="project-info-item">
+        <span>My Role</span>
+        <p>Product Designer</p>
+      </div>
+
+      <div className="project-info-item">
+        <span>Project Type</span>
+        <p>Industry-led Group Project</p>
+      </div>
+
+      <div className="project-info-item">
+        <span>Year</span>
+        <p>2025</p>
+      </div>
+
+      <div className="project-info-item">
+        <span>Duration</span>
+        <p>6 weeks</p>
+      </div>
+
+      <div className="project-info-item">
+        <span>Industry Collaboration</span>
+        <p>Dolmen</p>
+      </div>
+
+      <div className="project-info-item">
+        <span>Deliverables</span>
+        <p>Concept development, product design &amp; visual communication</p>
+      </div>
+    </div>
+
+    {/* 01 The Challenge and 02 My Contribution */}
+    <div className="project-overview-grid equia-project-overview">
+      <div className="project-overview-item">
+        <span className="project-section-label">
+          <span className="equia-heading-number">01</span> The Challenge
+        </span>
+
+        <h2>Rethinking respiratory care.</h2>
+
+        <p>
+          Working in response to an industry brief issued by Dolmen,
+          our team explored what a more sustainable dry powder inhaler
+          could look like in 2035.
+        </p>
+
+        <p>
+          The challenge was to consider product longevity, material
+          selection and everyday usability while maintaining a
+          compact and approachable product experience.
+        </p>
+      </div>
+
+      <div className="project-overview-item">
+        <span className="project-section-label">
+          <span className="equia-heading-number">02</span> My Contribution
+        </span>
+
+        <h2>Designing within a team.</h2>
+
+        <div className="equia-contribution-list">
+          <span>Research &amp; collaborative ideation</span>
+          <span>Concept sketching</span>
+          <span>Product form exploration</span>
+          <span>Interaction development</span>
+          <span>Visual communication</span>
+          <span>Final presentation board design</span>
+        </div>
+      </div>
+    </div>
+
+    <section className="project-process">
+
+      {/* 03 Concept Exploration */}
+      <section className="equia-concept-exploration">
+        <span className="project-section-label">
+          <span className="equia-heading-number">03</span> CONCEPT EXPLORATION
+        </span>
+
+        <h2>Exploring alternative interactions.</h2>
+
+        <p className="equia-concept-introduction">
+          My concept development explored different approaches to
+          inhaler form, cartridge replacement and dose preparation.
+          Through sketching, I investigated how physical interactions
+          and visual feedback could support a more intuitive
+          everyday experience.
+        </p>
+
+        <div className="nuvair-concept-grid">
+          <figure>
+            <img
+              src={`${import.meta.env.BASE_URL}images/nuvair/nuvair-concept-01.png`}
+              alt="NUVAIR refillable cartridge concept sketch"
+            />
+            <figcaption>
+              <span>CONCEPT 01</span>
+              <h3>Refillable cartridge</h3>
+              <p>
+                Exploring cartridge replacement, grip and
+                visible feedback within a handheld form.
+              </p>
+            </figcaption>
+          </figure>
+
+          <figure>
+            <img
+              src={`${import.meta.env.BASE_URL}images/nuvair/nuvair-concept-02.png`}
+              alt="NUVAIR compact rotating inhaler concept sketch"
+            />
+            <figcaption>
+              <span>CONCEPT 02</span>
+              <h3>Compact rotating form</h3>
+              <p>
+                Investigating a pocket-sized configuration
+                with a rotating dose preparation mechanism.
+              </p>
+            </figcaption>
+          </figure>
+
+          <figure className="nuvair-concept-wide">
+            <img
+              src={`${import.meta.env.BASE_URL}images/nuvair/nuvair-concept-03.png`}
+              alt="NUVAIR rotating interaction sequence sketch"
+            />
+            <figcaption>
+              <span>INTERACTION DEVELOPMENT</span>
+              <h3>Exploring the user journey.</h3>
+              <p>
+                Developing the relationship between physical
+                movement, dose preparation and visual feedback
+                through sequential interaction sketches.
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      {/* 04 Final Design */}
+      <section className="equia-sense-section">
+        <span className="project-section-label">
+          <span className="equia-heading-number">04</span> FINAL DESIGN
+        </span>
+
+        <h2>Designed around reuse.</h2>
+
+        <p className="equia-sense-introduction">
+          The team's final concept brought together a reusable
+          inhaler body, replaceable cartridges and considered
+          physical interactions. The proposed design explored
+          how product longevity and everyday usability could
+          inform a more sustainable approach to respiratory care.
+        </p>
+
+        <div className="nuvair-final-layout">
+          <figure className="nuvair-design-board">
+            <img
+              src={`${import.meta.env.BASE_URL}images/nuvair/nuvair-design-board.png`}
+              alt="NUVAIR final presentation board showing the product concept, features and design development"
+            />
+            <figcaption>
+              Final presentation board designed by me,
+              communicating our team's developed product concept.
+            </figcaption>
+          </figure>
+
+          <div className="nuvair-final-features">
+            <h3>Key design features.</h3>
+
+            <div>
+              <span className="equia-research-key">
+                01 REFILLABLE CARTRIDGES
+              </span>
+              <p>
+                Replaceable powder cartridges intended to
+                reduce the need to discard the entire device.
+              </p>
+            </div>
+
+            <div>
+              <span className="equia-research-key">
+                02 ERGONOMIC FORM
+              </span>
+              <p>
+                A compact, curved profile designed around
+                handheld use and everyday portability.
+              </p>
+            </div>
+
+            <div>
+              <span className="equia-research-key">
+                03 DOSE COUNTER
+              </span>
+              <p>
+                A visible counter intended to help users
+                keep track of their doses.
+              </p>
+            </div>
+
+            <div>
+              <span className="equia-research-key">
+                04 VISUAL FEEDBACK
+              </span>
+              <p>
+                A feedback window designed to communicate
+                movement within the dose preparation mechanism.
+              </p>
+            </div>
+
+            <div>
+              <span className="equia-research-key">
+                05 DETACHABLE MOUTHPIECE
+              </span>
+              <p>
+                A removable mouthpiece designed with
+                cleaning and maintenance in mind.
+              </p>
+            </div>
+
+            <div>
+              <span className="equia-research-key">
+                06 MATERIAL CONSIDERATIONS
+              </span>
+              <p>
+                Proposed material choices included recycled
+                polypropylene content, with consideration
+                given to durability and product lifespan.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <p className="nuvair-team-credit">
+          The final product design, CAD development and product
+          visualisations were collaborative team outputs.
+          The individual concept sketches and final presentation
+          board shown here represent my own design contributions.
+        </p>
+      </section>
+
+      {/* 05 Reflection */}
+      <section className="equia-sense-section">
+        <span className="project-section-label">
+          <span className="equia-heading-number">05</span> REFLECTION
+        </span>
+
+        <h2>Designing for a more sustainable future.</h2>
+
+        <p>
+          Working within a multidisciplinary design challenge
+          allowed me to explore the relationship between
+          sustainability, product functionality and user
+          interaction within a medical device context.
+        </p>
+
+        <p>
+          The project strengthened my collaborative design,
+          concept sketching and visual communication skills,
+          while providing experience responding to an
+          industry-led design brief.
+        </p>
+
+        <p className="nuvair-team-credit">
+          NUVAIR was developed as an academic design concept.
+          Its clinical performance and environmental impact
+          have not been independently validated.
+        </p>
+      </section>
+
+    </section>
+  </>
+)}
+
 {/*============================================
 shows the content for my equia 
 ============================================*/}
-{/* Temporarily displays a Coming Soon message for unfinished case studies */}
-{["nuvair", "nos-nua"].includes(project.id) && (
-  <p className="project-coming-soon">
-    Full case study coming soon.
-  </p>
-)}
 
 {/* Displays the Equia case study only on the Equia page */}
 {project.id === "equia" && (
@@ -1856,6 +2540,2107 @@ shows the content for my video production
   </div>
 </details>
   </section>
+)}
+
+{/* Displays the Align case study only on the Align page */}
+{project.id === "align" && (
+  <>
+    {/* Project information */}
+    <div className="project-quick-info equia-project-info">
+      <div className="project-info-item">
+        <span>My Role</span>
+        <p>Product &amp; Interaction Designer</p>
+      </div>
+
+      <div className="project-info-item">
+        <span>Project Type</span>
+        <p>MSc Interaction &amp; Experience Design</p>
+      </div>
+
+      <div className="project-info-item">
+        <span>Year</span>
+        <p>2026</p>
+      </div>
+
+      <div className="project-info-item">
+        <span>Duration</span>
+        <p>Autumn Semester</p>
+      </div>
+
+      <div className="project-info-item">
+        <span>Project Development</span>
+        <p>Collaborative concept &amp; individual redesign</p>
+      </div>
+
+      <div className="project-info-item">
+        <span>Deliverables</span>
+        <p>Physical prototype, functional application &amp; product visualisation</p>
+      </div>
+    </div>
+
+    <section className="project-process align-process">
+
+      {/* 01 Design Challenge */}
+      <section className="equia-sense-section align-overview">
+        <span className="project-section-label">
+          <span className="equia-heading-number">01</span> THE CHALLENGE
+        </span>
+
+        <h2>Making focus feel more manageable.</h2>
+
+        <div className="align-intro-grid">
+          <div>
+            <p>
+              Managing multiple tasks, competing priorities and
+              digital distractions can make it difficult to
+              decide where to begin and maintain focus throughout
+              the working day.
+            </p>
+
+            <p>
+              Align explores how a connected physical and digital
+              experience could support task organisation,
+              prioritisation and focused working, reducing the
+              need to continually navigate between different
+              productivity tools.
+            </p>
+
+            <p>
+              The project developed from an initial collaborative
+              design concept into an individual evaluation,
+              redesign and prototyping project.
+            </p>
+          </div>
+
+          <div className="align-brand-intro">
+            <img
+              src={`${import.meta.env.BASE_URL}images/align/align-logo.svg`}
+              alt="Align brand identity"
+            />
+          </div>
+        </div>
+
+        <div className="align-system-grid">
+          <figure>
+            <img
+              src={`${import.meta.env.BASE_URL}images/align/align-lifestyle-close.png`}
+              alt="Align physical Focus Hub in a working environment"
+              loading="lazy"
+            />
+
+            <figcaption>
+              <h3>The Focus Hub</h3>
+              <p>
+                A dedicated physical interface for viewing tasks,
+                managing focus sessions and interacting with
+                everyday priorities.
+              </p>
+            </figcaption>
+          </figure>
+
+          <figure>
+            <img
+              src={`${import.meta.env.BASE_URL}images/align/align-dashboard-preview.png`}
+              alt="Align desktop application dashboard"
+              loading="lazy"
+            />
+
+            <figcaption>
+              <h3>The desktop application</h3>
+              <p>
+                A functional digital workspace for planning,
+                organising tasks and supporting the transition
+                into focused work.
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      {/* 02 Research and Project Origins */}
+      <section className="equia-sense-section align-origins">
+        <span className="project-section-label">
+          <span className="equia-heading-number">02</span> RESEARCH &amp; ORIGINS
+        </span>
+
+        <h2>From tangible tasks to connected experiences.</h2>
+
+        <p>
+          Align originated from the Flip Task Board, a collaborative
+          project developed with Aaron King. The original concept
+          explored how tangible interactions, visual task
+          organisation and a companion application could support
+          everyday productivity.
+        </p>
+
+        <p>
+          This initial design provided the foundation for my
+          individual evaluation and redesign, allowing me to
+          reconsider the relationship between the physical
+          product and its digital experience.
+        </p>
+
+        <details className="align-expandable">
+          <summary>
+            Explore the original group project
+          </summary>
+
+          <div className="align-expandable-content">
+            <div className="align-gallery-two">
+              <figure>
+                <img
+                  src={`${import.meta.env.BASE_URL}images/align/align-original-concept.png`}
+                  alt="Original Flip Task Board concept sketch"
+                  loading="lazy"
+                />
+                <figcaption>
+                  Original collaborative concept.
+                </figcaption>
+              </figure>
+
+              <figure>
+                <img
+                  src={`${import.meta.env.BASE_URL}images/align/align-original-prototype.png`}
+                  alt="Physical Flip Task Board prototype"
+                  loading="lazy"
+                />
+                <figcaption>
+                  Initial physical prototype.
+                </figcaption>
+              </figure>
+
+              <figure>
+                <img
+                  src={`${import.meta.env.BASE_URL}images/align/align-original-interaction.png`}
+                  alt="Exploration of tangible task interactions"
+                  loading="lazy"
+                />
+                <figcaption>
+                  Exploration of physical task interactions.
+                </figcaption>
+              </figure>
+
+              <figure>
+                <img
+                  src={`${import.meta.env.BASE_URL}images/align/align-original-app.png`}
+                  alt="Original green companion application interface"
+                  loading="lazy"
+                />
+                <figcaption>
+                  Original companion application concept.
+                </figcaption>
+              </figure>
+            </div>
+
+            <p className="align-credit">
+              The Flip Task Board was developed collaboratively
+              by Eva O'Connor and Aaron King. The following
+              evaluation, redesign and development of Align
+              represent my individual project work.
+            </p>
+          </div>
+        </details>
+      </section>
+
+      {/* 03 Evaluation and Concept Development */}
+      <section className="equia-sense-section align-development">
+        <span className="project-section-label">
+          <span className="equia-heading-number">03</span> EVALUATION &amp; REDESIGN
+        </span>
+
+        <h2>Reconsidering the experience.</h2>
+
+        <p>
+          Rather than simply refining the appearance of the
+          original concept, I evaluated how its physical and
+          digital interactions supported the intended experience.
+          This informed a new set of design requirements and
+          alternative directions for development.
+        </p>
+
+        <div className="align-principles-grid">
+          <div>
+            <span className="equia-research-key">01</span>
+            <h3>Reduce complexity</h3>
+            <p>
+              Simplify interactions and avoid introducing
+              unnecessary steps into everyday task management.
+            </p>
+          </div>
+
+          <div>
+            <span className="equia-research-key">02</span>
+            <h3>Support prioritisation</h3>
+            <p>
+              Help users identify what requires their attention
+              without presenting every task at once.
+            </p>
+          </div>
+
+          <div>
+            <span className="equia-research-key">03</span>
+            <h3>Encourage focused working</h3>
+            <p>
+              Create a clearer transition between planning
+              activities and completing individual tasks.
+            </p>
+          </div>
+
+          <div>
+            <span className="equia-research-key">04</span>
+            <h3>Connect the experience</h3>
+            <p>
+              Establish complementary roles for the physical
+              device and desktop application.
+            </p>
+          </div>
+        </div>
+
+        <details className="align-expandable">
+          <summary>
+            Explore the evaluation and design requirements
+          </summary>
+
+          <div className="align-expandable-content">
+            <div className="align-gallery-two">
+              <figure>
+                <img
+                  src={`${import.meta.env.BASE_URL}images/align/align-critical-evaluation.png`}
+                  alt="Critical evaluation of the original design"
+                  loading="lazy"
+                />
+                <figcaption>
+                  Critical evaluation of the original concept.
+                </figcaption>
+              </figure>
+
+              <figure>
+                <img
+                  src={`${import.meta.env.BASE_URL}images/align/align-design-requirements.png`}
+                  alt="Design requirements established through evaluation"
+                  loading="lazy"
+                />
+                <figcaption>
+                  Design requirements informing the redesign.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </details>
+
+        <h3 className="align-subheading">
+          Exploring alternative directions.
+        </h3>
+
+        <p>
+          Through concept sketching and comparative evaluation,
+          I explored two alternative directions: the Focus Hub
+          and the Focus Workspace. Both investigated different
+          ways of connecting physical interactions with digital
+          task management.
+        </p>
+
+        <div className="align-gallery-two">
+          {["01", "02", "03", "04"].map((number) => (
+            <figure key={number}>
+              <img
+                src={`${import.meta.env.BASE_URL}images/align/align-concept-${number}.jpg`}
+                alt={`Align concept exploration sketch ${number}`}
+                loading="lazy"
+              />
+            </figure>
+          ))}
+        </div>
+
+        <div className="align-concept-comparison">
+          <div>
+            <span className="align-concept-score">88/100</span>
+            <h3>Focus Hub</h3>
+            <p>
+              A dedicated physical interface supporting
+              individual tasks and focused working.
+            </p>
+          </div>
+
+          <div>
+            <span className="align-concept-score">82/100</span>
+            <h3>Focus Workspace</h3>
+            <p>
+              An alternative direction exploring a broader
+              workspace management experience.
+            </p>
+          </div>
+        </div>
+
+        <p>
+          The comparative concept evaluation informed the
+          selection of the Focus Hub as the primary direction
+          for further development.
+        </p>
+      </section>
+
+      {/* 04 Physical Product Development */}
+      <section className="equia-sense-section align-physical">
+        <span className="project-section-label">
+          <span className="equia-heading-number">04</span> PHYSICAL PRODUCT DESIGN
+        </span>
+
+        <h2>Designing a dedicated space for focus.</h2>
+
+        <p>
+          The physical device was developed as a compact
+          desktop product that complements the digital
+          workspace. Its form, interface and physical controls
+          were designed around quick, deliberate interactions
+          without requiring continuous engagement with a
+          computer screen.
+        </p>
+
+        <h3 className="align-subheading">
+          Form and interaction development.
+        </h3>
+
+        <div className="align-gallery-three">
+          {["01", "02", "03"].map((number) => (
+            <figure key={number}>
+              <img
+                src={`${import.meta.env.BASE_URL}images/align/align-development-${number}.jpg`}
+                alt={`Align physical product development sketch ${number}`}
+                loading="lazy"
+              />
+            </figure>
+          ))}
+        </div>
+
+        <p className="align-caption">
+          Exploring product form, screen positioning,
+          physical controls and interaction sequences.
+        </p>
+
+        <div className="align-feature-layout">
+          <figure>
+            <img
+              src={`${import.meta.env.BASE_URL}images/align/align-render-01.png`}
+              alt="Final Align Focus Hub product visualisation"
+              loading="lazy"
+            />
+          </figure>
+
+          <div className="align-feature-list">
+            <div>
+              <span className="equia-research-key">
+                01 DEDICATED DISPLAY
+              </span>
+              <p>
+                Presents relevant task information, schedules
+                and focus session feedback.
+              </p>
+            </div>
+
+            <div>
+              <span className="equia-research-key">
+                02 ROTARY DIAL
+              </span>
+              <p>
+                Provides a tangible method of adjusting
+                focus session duration.
+              </p>
+            </div>
+
+            <div>
+              <span className="equia-research-key">
+                03 TASK COMPLETION
+              </span>
+              <p>
+                A dedicated physical button creates a
+                deliberate interaction for completing tasks.
+              </p>
+            </div>
+
+            <div>
+              <span className="equia-research-key">
+                04 DESKTOP FORM
+              </span>
+              <p>
+                An angled, compact enclosure designed
+                to sit within an everyday working environment.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <h3 className="align-subheading">
+          From CAD to physical prototype.
+        </h3>
+
+        <p>
+          I developed the enclosure and physical controls
+          through CAD modelling, form refinement and physical
+          prototyping. A laser-cut MDF model allowed me to
+          explore the scale, positioning and interaction
+          of the proposed device.
+        </p>
+
+        <div className="align-gallery-three">
+          {["01", "02", "final"].map((number) => (
+            <figure key={number}>
+              <img
+                src={`${import.meta.env.BASE_URL}images/align/align-cad-${number}.png`}
+                alt={`Align CAD development ${number}`}
+                loading="lazy"
+              />
+            </figure>
+          ))}
+        </div>
+
+        <p className="align-caption">
+          CAD development and refinement of the physical enclosure.
+        </p>
+
+        <details className="align-expandable">
+          <summary>
+            Explore physical construction and component development
+          </summary>
+
+          <div className="align-expandable-content">
+            <div className="align-gallery-three">
+              {[
+                {
+                  file: "align-construction-dial.jpeg",
+                  caption: "Rotary dial construction."
+                },
+                {
+                  file: "align-construction-panel.jpeg",
+                  caption: "Front panel development."
+                },
+                {
+                  file: "align-construction-assembly.jpeg",
+                  caption: "Physical enclosure assembly."
+                },
+                {
+                  file: "align-button-development.png",
+                  caption: "Button development."
+                },
+                {
+                  file: "align-model-development.png",
+                  caption: "Physical model development."
+                },
+                {
+                  file: "align-model-final.png",
+                  caption: "Completed physical model."
+                }
+              ].map((item) => (
+                <figure key={item.file}>
+                  <img
+                    src={`${import.meta.env.BASE_URL}images/align/${item.file}`}
+                    alt={item.caption}
+                    loading="lazy"
+                  />
+                  <figcaption>{item.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </details>
+
+        <h3 className="align-subheading">
+          Exploring physical interaction.
+        </h3>
+
+        <div className="align-gallery-three">
+          {[
+            {
+              file: "align-prototype-button.png",
+              caption: "Task completion interaction."
+            },
+            {
+              file: "align-prototype-dial.png",
+              caption: "Focus timer adjustment."
+            },
+            {
+              file: "align-prototype-schedule.png",
+              caption: "Viewing scheduled tasks."
+            }
+          ].map((item) => (
+            <figure key={item.file}>
+              <img
+                src={`${import.meta.env.BASE_URL}images/align/${item.file}`}
+                alt={item.caption}
+                loading="lazy"
+              />
+              <figcaption>{item.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+
+        <p className="align-caption">
+          The physical prototype used printed interface
+          inserts to demonstrate proposed interactions
+          and screen states.
+        </p>
+
+        <details className="align-expandable">
+          <summary>
+            Explore the physical device interfaces
+          </summary>
+
+          <div className="align-expandable-content">
+            <div className="align-gallery-three">
+              {[
+                "schedule",
+                "priority",
+                "task",
+                "breakdown",
+                "suggestions",
+                "timer",
+                "focus",
+                "completed",
+                "group-completed"
+              ].map((screen) => (
+                <figure key={screen}>
+                  <img
+                    src={`${import.meta.env.BASE_URL}images/align/align-interface-${screen}.png`}
+                    alt={`Align physical device ${screen} interface`}
+                    loading="lazy"
+                  />
+                  <figcaption>
+                    {screen.replace(/-/g, " ")}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </details>
+      </section>
+
+      {/* 05 Digital Experience */}
+      <section className="equia-sense-section align-digital">
+        <span className="project-section-label">
+          <span className="equia-heading-number">05</span> DIGITAL EXPERIENCE
+        </span>
+
+        <h2>Connecting planning with focused working.</h2>
+
+        <p>
+          Alongside the physical product, I designed and
+          developed a functional desktop application.
+          The digital experience supports task organisation,
+          prioritisation, planning and focus sessions,
+          establishing a complementary role to the
+          proposed physical device.
+        </p>
+
+        <div className="align-gallery-two align-digital-development">
+          <figure>
+            <img
+              src={`${import.meta.env.BASE_URL}images/align/align-app-sketch.jpg`}
+              alt="Early Align application interaction sketches"
+              loading="lazy"
+            />
+            <figcaption>
+              Early digital interaction exploration.
+            </figcaption>
+          </figure>
+
+          <figure>
+            <img
+              src={`${import.meta.env.BASE_URL}images/align/align-dashboard-preview.png`}
+              alt="Developed Align desktop application interface"
+              loading="lazy"
+            />
+            <figcaption>
+              Developed desktop application.
+            </figcaption>
+          </figure>
+        </div>
+
+        <h3 className="align-subheading">
+          Designing the core interactions.
+        </h3>
+
+        <div className="align-video-grid">
+          {[
+            {
+              file: "dashboard",
+              title: "Dashboard & prioritisation",
+              description:
+                "A central workspace for reviewing tasks, identifying priorities and deciding what to work on next."
+            },
+            {
+              file: "task-breakdown",
+              title: "AI-assisted task breakdown",
+              description:
+                "An interaction designed to help users approach larger tasks through smaller, more manageable steps."
+            },
+            {
+              file: "device-handoff",
+              title: "Focus & device handoff",
+              description:
+                "Exploring the transition from desktop task management to a dedicated physical focus experience."
+            },
+            {
+              file: "focus-widget",
+              title: "Floating focus widget",
+              description:
+                "A compact interface designed to keep relevant task and session information visible while working."
+            }
+          ].map((item) => (
+            <article className="align-video-item" key={item.file}>
+              <video
+                controls
+                playsInline
+                preload="none"
+                poster={`${import.meta.env.BASE_URL}images/align/align-${item.file}-preview.png`}
+                aria-label={item.title}
+              >
+                <source
+                  src={`${import.meta.env.BASE_URL}videos/align/align-${item.file}.mp4`}
+                  type="video/mp4"
+                />
+              </video>
+
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+            </article>
+          ))}
+        </div>
+
+        <details className="align-expandable">
+          <summary>
+            Explore more application interactions
+          </summary>
+
+          <div className="align-expandable-content">
+            <div className="align-video-grid">
+              {[
+                {
+                  file: "onboarding",
+                  title: "Onboarding",
+                  description:
+                    "Introducing users to the Align experience."
+                },
+                {
+                  file: "synchronisation",
+                  title: "Synchronisation",
+                  description:
+                    "Demonstrating the proposed relationship between the desktop application and physical device."
+                },
+                {
+                  file: "supporting-information",
+                  title: "Supporting information",
+                  description:
+                    "Keeping additional information accessible within the task management experience."
+                },
+                {
+                  file: "calendar",
+                  title: "Calendar planning",
+                  description:
+                    "Organising tasks within a broader planning and scheduling experience."
+                }
+              ].map((item) => (
+                <article className="align-video-item" key={item.file}>
+                  <video
+                    controls
+                    playsInline
+                    preload="none"
+                    poster={`${import.meta.env.BASE_URL}images/align/align-${item.file}-preview.png`}
+                    aria-label={item.title}
+                  >
+                    <source
+                      src={`${import.meta.env.BASE_URL}videos/align/align-${item.file}.mp4`}
+                      type="video/mp4"
+                    />
+                  </video>
+
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </details>
+
+        <p className="align-caption">
+          Screen recordings of the developed desktop application.
+          Physical device connectivity is presented as a
+          proposed interaction rather than a fully implemented
+          hardware integration.
+        </p>
+      </section>
+
+      {/* 06 Testing and Refinement */}
+      <section className="equia-sense-section align-testing">
+        <span className="project-section-label">
+          <span className="equia-heading-number">06</span> TESTING &amp; REFINEMENT
+        </span>
+
+        <h2>Developing through iteration.</h2>
+
+        <p>
+          Evaluation continued throughout the development
+          process, informing refinements to both the physical
+          product and digital experience. The desktop
+          application progressed through two functional
+          prototype versions, allowing interactions and
+          functionality to be tested and refined.
+        </p>
+
+        <div className="align-testing-grid">
+          <div>
+            <span className="align-version">V1</span>
+            <h3>Initial functional prototype</h3>
+            <p className="align-version-date">
+              2 December 2026
+            </p>
+            <p>
+              Established the core application structure
+              and provided a working foundation for
+              evaluating the proposed digital experience.
+            </p>
+          </div>
+
+          <div>
+            <span className="align-version">V2</span>
+            <h3>Refined functional prototype</h3>
+            <p className="align-version-date">
+              14 December 2026
+            </p>
+            <p>
+              Developed the application further through
+              iterative refinement, functional testing
+              and improvements to the interaction experience.
+            </p>
+          </div>
+        </div>
+
+        <div className="align-testing-result">
+          <div>
+            <span className="align-testing-number">91/91</span>
+            <h3>Functional checks passed</h3>
+          </div>
+
+          <p>
+            The final application passed all recorded
+            functional testing checks. These results
+            demonstrate the tested functionality of
+            the prototype rather than independently
+            validated usability or long-term effectiveness.
+          </p>
+        </div>
+
+        <details className="align-expandable">
+          <summary>
+            Explore evaluation results
+          </summary>
+
+          <div className="align-expandable-content">
+            <figure className="align-evaluation-image">
+              <img
+                src={`${import.meta.env.BASE_URL}images/align/align-evaluation-results.png`}
+                alt="Align project evaluation results"
+                loading="lazy"
+              />
+              <figcaption>
+                Supporting evaluation documentation.
+              </figcaption>
+            </figure>
+          </div>
+        </details>
+      </section>
+
+      {/* 07 Final Outcome */}
+      <section className="equia-sense-section align-outcome">
+        <span className="project-section-label">
+          <span className="equia-heading-number">07</span> FINAL OUTCOME
+        </span>
+
+        <h2>One connected focus experience.</h2>
+
+        <p>
+          Align brings together physical product design,
+          interaction design and functional application
+          development within a cohesive experience.
+          The final concept explores how dedicated
+          physical interactions and a complementary
+          digital workspace could support a more
+          considered approach to everyday productivity.
+        </p>
+
+        <figure className="align-final-hero">
+          <img
+            src={`${import.meta.env.BASE_URL}images/align/align-lifestyle-close.png`}
+            alt="Final Align Focus Hub visualised in its intended environment"
+            loading="lazy"
+          />
+          <figcaption>
+            Final product visualisation within a desktop environment.
+          </figcaption>
+        </figure>
+
+        <div className="align-gallery-two">
+          <figure>
+            <img
+              src={`${import.meta.env.BASE_URL}images/align/align-render-02.png`}
+              alt="Final Align product visualisation"
+              loading="lazy"
+            />
+          </figure>
+
+          <figure>
+            <img
+              src={`${import.meta.env.BASE_URL}images/align/align-render-03.png`}
+              alt="Alternative view of the final Align Focus Hub"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+
+        <div className="align-final-brand">
+          <img
+            src={`${import.meta.env.BASE_URL}images/align/align-logo.svg`}
+            alt="Align"
+            loading="lazy"
+          />
+        </div>
+      </section>
+
+      {/* 08 Reflection */}
+      <section className="equia-sense-section align-reflection">
+        <span className="project-section-label">
+          <span className="equia-heading-number">08</span> REFLECTION
+        </span>
+
+        <h2>Designing beyond the physical product.</h2>
+
+        <p>
+          Align allowed me to build upon my background in
+          product design while developing my understanding
+          of interaction and experience design. The project
+          challenged me to consider not only how a product
+          looks and functions, but how it fits within a
+          broader experience and supports everyday behaviour.
+        </p>
+
+        <div className="align-reflection-grid">
+          <div>
+            <h3>Design development</h3>
+            <p>
+              Bringing together physical prototyping,
+              interface design and functional application
+              development strengthened my ability to design
+              across connected physical and digital touchpoints.
+            </p>
+          </div>
+
+          <div>
+            <h3>Future development</h3>
+            <p>
+              Further development would focus on functional
+              hardware integration, extended user testing
+              and evaluating the experience within real
+              working environments.
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </section>
+  </>
+)}
+
+{/* Displays the Physical Computing case study */}
+{project.id === "physical-computing" && (
+  <>
+    {/* Project information */}
+    <div className="project-quick-info equia-project-info">
+      <div className="project-info-item">
+        <span>My Role</span>
+        <p>Interaction Designer &amp; Creative Developer</p>
+      </div>
+
+      <div className="project-info-item">
+        <span>Project Type</span>
+        <p>Individual MSc Project</p>
+      </div>
+
+      <div className="project-info-item">
+        <span>Year</span>
+        <p>2026</p>
+      </div>
+
+      <div className="project-info-item">
+        <span>Duration</span>
+        <p>Autumn Semester</p>
+      </div>
+
+      <div className="project-info-item">
+        <span>Tools &amp; Technologies</span>
+        <p>Arduino, Processing, Affinity &amp; DaVinci Resolve</p>
+      </div>
+
+      <div className="project-info-item">
+        <span>Deliverables</span>
+        <p>Interactive installation, functional prototypes &amp; technical documentation</p>
+      </div>
+    </div>
+
+    <section className="project-process pc-process">
+
+      {/* 01 Concept */}
+      <section className="equia-sense-section pc-concept">
+        <span className="project-section-label">
+          <span className="equia-heading-number">01</span> THE CONCEPT
+        </span>
+
+        <h2>Your presence changes everything.</h2>
+
+        <p>
+          This interactive art installation explores curiosity,
+          discovery and unpredictability through a virtual
+          environment of sand and moving marbles.
+        </p>
+
+        <p>
+          Inspired by magnetic attraction and repulsion,
+          I wanted to create an experience where participants
+          could influence their surroundings without having
+          complete control over the outcome. Physical gestures
+          change the movement of the marbles, creating
+          unexpected collisions, patterns and temporary
+          trails within the sand.
+        </p>
+
+        <figure className="pc-feature-video">
+          <video
+            controls
+            playsInline
+            preload="none"
+            poster={`${import.meta.env.BASE_URL}images/physical-computing/pc-v15-final-preview.png`}
+            aria-label="Refined interactive sand and marble environment"
+          >
+            <source
+              src={`${import.meta.env.BASE_URL}videos/physical-computing/pc-v15-final.mp4`}
+              type="video/mp4"
+            />
+          </video>
+
+          <figcaption>
+            Refined digital prototype demonstrating the
+            visual environment and marble behaviour.
+          </figcaption>
+        </figure>
+
+        <details className="pc-expandable">
+          <summary>Explore the initial brainstorming</summary>
+
+          <div className="pc-expandable-content">
+            <div className="pc-gallery-three">
+              {["01", "02", "03"].map((number) => (
+                <figure key={number}>
+                  <img
+                    src={`${import.meta.env.BASE_URL}images/physical-computing/pc-brainstorm-${number}.jpeg`}
+                    alt={`Initial physical computing brainstorming ${number}`}
+                    loading="lazy"
+                  />
+                </figure>
+              ))}
+            </div>
+
+            <p className="pc-caption">
+              Early handwritten exploration of possible
+              interactions, technologies and creative directions.
+            </p>
+          </div>
+        </details>
+      </section>
+
+      {/* 02 Interaction Design */}
+      <section className="equia-sense-section pc-interaction">
+        <span className="project-section-label">
+          <span className="equia-heading-number">02</span> INTERACTION DESIGN
+        </span>
+
+        <h2>Influence rather than control.</h2>
+
+        <p>
+          The experience was designed around two contrasting
+          physical gestures. Touching a sensor is an intuitive
+          action, while hovering above it introduces an
+          interaction that participants can discover through
+          experimentation.
+        </p>
+
+        <div className="pc-interaction-grid">
+          <div>
+            <span className="pc-interaction-number">01</span>
+            <h3>Hover to attract</h3>
+            <p>
+              Bringing a hand close to a sensor attracts
+              the marbles towards that side of the environment.
+            </p>
+          </div>
+
+          <div>
+            <span className="pc-interaction-number">02</span>
+            <h3>Touch to repel</h3>
+            <p>
+              Touching the sensor pushes the marbles away,
+              creating movement and unexpected collisions.
+            </p>
+          </div>
+
+          <div>
+            <span className="pc-interaction-number">03</span>
+            <h3>Interact together</h3>
+            <p>
+              Two independent sensors allow participants
+              to influence the same environment simultaneously.
+            </p>
+          </div>
+        </div>
+
+        <div className="pc-interaction-media">
+          <figure className="pc-portrait-video">
+            <video
+              controls
+              playsInline
+              preload="none"
+              poster={`${import.meta.env.BASE_URL}images/physical-computing/pc-sensor-interaction-preview.png`}
+              aria-label="Hand interacting with the capacitive sensor"
+            >
+              <source
+                src={`${import.meta.env.BASE_URL}videos/physical-computing/pc-sensor-interaction.mp4`}
+                type="video/mp4"
+              />
+            </video>
+
+            <figcaption>
+              Physical interaction with the capacitive sensor.
+            </figcaption>
+          </figure>
+
+          <div>
+            <h3>Designing for discovery.</h3>
+
+            <p>
+              Rather than providing complete control over
+              individual marbles, the interactions influence
+              their movement within a shared environment.
+              Collisions between marbles create additional
+              movement and unpredictable chain reactions.
+            </p>
+
+            <p>
+              Temporary trails reveal previous movement,
+              allowing participants to see the visual
+              consequences of their interactions before
+              the sand gradually returns to its original state.
+            </p>
+
+            <figure>
+              <img
+                src={`${import.meta.env.BASE_URL}images/physical-computing/pc-v15-final-cover-75.png`}
+                alt="Marbles and temporary trails within the digital sand environment"
+                loading="lazy"
+              />
+
+              <figcaption>
+                Visual traces of movement within the sand.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      {/* 03 Technical Development */}
+      <section className="equia-sense-section pc-technical">
+        <span className="project-section-label">
+          <span className="equia-heading-number">03</span> TECHNICAL DEVELOPMENT
+        </span>
+
+        <h2>Connecting physical and digital interactions.</h2>
+
+        <p>
+          The installation combines Arduino-based capacitive
+          sensing with a custom Processing environment.
+          Physical interactions are detected by the sensors,
+          interpreted by the Arduino and communicated to
+          Processing through serial communication.
+        </p>
+
+        <div className="pc-system-flow">
+          <div>
+            <span>01</span>
+            <h3>Physical input</h3>
+            <p>Hand proximity and touch</p>
+          </div>
+
+          <div>
+            <span>02</span>
+            <h3>Capacitive sensing</h3>
+            <p>Aluminium foil sensors</p>
+          </div>
+
+          <div>
+            <span>03</span>
+            <h3>Arduino</h3>
+            <p>Detection and serial communication</p>
+          </div>
+
+          <div>
+            <span>04</span>
+            <h3>Processing</h3>
+            <p>Movement and visual feedback</p>
+          </div>
+        </div>
+
+        <div className="pc-hardware-layout">
+          <figure>
+            <img
+              src={`${import.meta.env.BASE_URL}images/physical-computing/pc-complete-circuit.jpeg`}
+              alt="Complete Arduino circuit with two aluminium foil capacitive sensors"
+              loading="lazy"
+            />
+
+            <figcaption>
+              Complete dual-sensor circuit.
+            </figcaption>
+          </figure>
+
+          <div>
+            <h3>Building the physical system.</h3>
+
+            <p>
+              I developed a dual-sensor circuit using an
+              Arduino Uno, breadboard, resistors and
+              aluminium foil sensing surfaces.
+            </p>
+
+            <p>
+              Each sensor was independently calibrated
+              to distinguish between no interaction,
+              hovering and direct touch. These states
+              were used to trigger different behaviours
+              within the digital environment.
+            </p>
+
+            <p>
+              The development process involved refining
+              sensor sensitivity, wiring arrangements
+              and communication between Arduino and
+              Processing.
+            </p>
+          </div>
+        </div>
+
+        <div className="pc-gallery-three pc-hardware-gallery">
+          {[
+            {
+              file: "pc-arduino-breadboard.jpeg",
+              caption: "Arduino and breadboard development."
+            },
+            {
+              file: "pc-shielded-cable.jpeg",
+              caption: "Shielded cable connections."
+            },
+            {
+              file: "pc-sensor-closeup.jpeg",
+              caption: "Aluminium foil capacitive sensor."
+            }
+          ].map((item) => (
+            <figure key={item.file}>
+              <img
+                src={`${import.meta.env.BASE_URL}images/physical-computing/${item.file}`}
+                alt={item.caption}
+                loading="lazy"
+              />
+
+              <figcaption>{item.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+
+        <h3 className="pc-subheading">
+          Refining sensor reliability.
+        </h3>
+
+        <p>
+          During physical testing, I investigated fluctuations
+          in sensor readings and refined the circuit using
+          shielded wiring and 4.7 MΩ resistors. Independent
+          calibration helped establish more reliable
+          distinctions between proximity and touch.
+        </p>
+
+        <details className="pc-expandable">
+          <summary>Explore the technical diagrams</summary>
+
+          <div className="pc-expandable-content">
+            <div className="pc-diagram-grid">
+              {[
+                {
+                  file: "pc-circuit-schematic.svg",
+                  title: "Final circuit schematic"
+                },
+                {
+                  file: "pc-sensor-construction.svg",
+                  title: "Sensor construction"
+                },
+                {
+                  file: "pc-capacitive-sensing.svg",
+                  title: "Capacitive sensing principles"
+                },
+                {
+                  file: "pc-system-architecture.svg",
+                  title: "System architecture"
+                }
+              ].map((item) => (
+                <figure key={item.file}>
+                  <img
+                    src={`${import.meta.env.BASE_URL}images/physical-computing/${item.file}`}
+                    alt={item.title}
+                    loading="lazy"
+                  />
+
+                  <figcaption>{item.title}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </details>
+      </section>
+
+      {/* 04 Experimentation */}
+      <section className="equia-sense-section pc-experimentation">
+        <span className="project-section-label">
+          <span className="equia-heading-number">04</span> EXPERIMENTATION
+        </span>
+
+        <h2>Building complexity through iteration.</h2>
+
+        <p>
+          The Processing environment was developed
+          incrementally, beginning with a single moving
+          marble before introducing multiple marbles,
+          collisions, physical interactions and visual
+          feedback.
+        </p>
+
+        <div className="pc-video-grid">
+          {[
+            {
+              file: "pc-single-marble",
+              title: "Single marble movement",
+              description:
+                "Establishing movement, velocity and boundary behaviour."
+            },
+            {
+              file: "pc-multiple-marbles",
+              title: "Multiple marble interactions",
+              description:
+                "Introducing collisions and movement transfer between marbles."
+            }
+          ].map((item) => (
+            <article className="pc-video-item" key={item.file}>
+              <video
+                controls
+                playsInline
+                preload="none"
+                poster={`${import.meta.env.BASE_URL}images/physical-computing/${item.file}-preview.png`}
+                aria-label={item.title}
+              >
+                <source
+                  src={`${import.meta.env.BASE_URL}videos/physical-computing/${item.file}.mp4`}
+                  type="video/mp4"
+                />
+              </video>
+
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+            </article>
+          ))}
+        </div>
+
+        <h3 className="pc-subheading">
+          Developing the visual environment.
+        </h3>
+
+        <p>
+          As the interaction system developed, I experimented
+          with sand grooves, fading trails, marble appearance
+          and visual responses to participant input.
+          These elements helped communicate movement
+          while maintaining the exploratory nature
+          of the experience.
+        </p>
+
+        <div className="pc-video-grid">
+          {[
+            {
+              file: "pc-v12",
+              title: "Sand ripple experimentation",
+              description:
+                "Exploring additional visual responses within the sand environment."
+            },
+            {
+              file: "pc-v13",
+              title: "Interaction feedback",
+              description:
+                "Introducing text and visual cues to encourage exploration."
+            }
+          ].map((item) => (
+            <article className="pc-video-item" key={item.file}>
+              <video
+                controls
+                playsInline
+                preload="none"
+                poster={`${import.meta.env.BASE_URL}images/physical-computing/${item.file}-preview.png`}
+                aria-label={item.title}
+              >
+                <source
+                  src={`${import.meta.env.BASE_URL}videos/physical-computing/${item.file}.mp4`}
+                  type="video/mp4"
+                />
+              </video>
+
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+            </article>
+          ))}
+        </div>
+
+        <details className="pc-expandable">
+          <summary>Explore additional Processing experiments</summary>
+
+          <div className="pc-expandable-content">
+            <div className="pc-video-grid">
+              {[
+                {
+                  file: "pc-v10",
+                  title: "Stationary marble behaviour"
+                },
+                {
+                  file: "pc-v11",
+                  title: "Hover feedback"
+                }
+              ].map((item) => (
+                <article className="pc-video-item" key={item.file}>
+                  <video
+                    controls
+                    playsInline
+                    preload="none"
+                    poster={`${import.meta.env.BASE_URL}images/physical-computing/${item.file}-preview.png`}
+                    aria-label={item.title}
+                  >
+                    <source
+                      src={`${import.meta.env.BASE_URL}videos/physical-computing/${item.file}.mp4`}
+                      type="video/mp4"
+                    />
+                  </video>
+
+                  <h3>{item.title}</h3>
+                </article>
+              ))}
+            </div>
+          </div>
+        </details>
+
+        <details className="pc-expandable">
+          <summary>Explore the development documentation</summary>
+
+          <div className="pc-expandable-content">
+            <div className="pc-gallery-two">
+              <figure>
+                <img
+                  src={`${import.meta.env.BASE_URL}images/physical-computing/pc-marble-movement.jpg`}
+                  alt="Documented development of marble movement"
+                  loading="lazy"
+                />
+
+                <figcaption>
+                  Developing marble movement.
+                </figcaption>
+              </figure>
+
+              <figure>
+                <img
+                  src={`${import.meta.env.BASE_URL}images/physical-computing/pc-marble-bounce.jpg`}
+                  alt="Documented development of marble boundary behaviour"
+                  loading="lazy"
+                />
+
+                <figcaption>
+                  Developing boundary and bounce behaviour.
+                </figcaption>
+              </figure>
+            </div>
+
+            <div className="pc-documentation-layout">
+              <figure>
+                <img
+                  src={`${import.meta.env.BASE_URL}images/physical-computing/pc-code-development.png`}
+                  alt="Early Processing code development documentation"
+                  loading="lazy"
+                />
+
+                <figcaption>
+                  Early code development and logic.
+                </figcaption>
+              </figure>
+
+              <figure>
+                <img
+                  src={`${import.meta.env.BASE_URL}images/physical-computing/pc-overview.png`}
+                  alt="Overview of physical computing project documentation"
+                  loading="lazy"
+                />
+
+                <figcaption>
+                  Project development documentation.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      {/* 05 Physical Installation */}
+      <section className="equia-sense-section pc-installation">
+        <span className="project-section-label">
+          <span className="equia-heading-number">05</span> PHYSICAL INSTALLATION
+        </span>
+
+        <h2>Bringing the experience into a physical space.</h2>
+
+        <p>
+          The working installation was presented as a
+          tabletop projection with two capacitive sensors
+          positioned at opposite ends of the interactive
+          environment.
+        </p>
+
+        <div className="pc-installation-layout">
+          <figure className="pc-portrait-video">
+            <video
+              controls
+              playsInline
+              preload="none"
+              poster={`${import.meta.env.BASE_URL}images/physical-computing/pc-installation-demonstration-preview.png`}
+              aria-label="Demonstration of the physical interactive installation"
+            >
+              <source
+                src={`${import.meta.env.BASE_URL}videos/physical-computing/pc-installation-demonstration.mp4`}
+                type="video/mp4"
+              />
+            </video>
+
+            <figcaption>
+              Demonstration of the working physical installation.
+            </figcaption>
+          </figure>
+
+          <div>
+            <h3>Physical integration and testing.</h3>
+
+            <p>
+              The installation brought together the
+              Processing environment, Arduino circuit
+              and physical sensing surfaces within
+              a shared interactive space.
+            </p>
+
+            <p>
+              Testing focused on the reliability of
+              individual and simultaneous interactions,
+              the movement of the marbles and the
+              relationship between the physical sensors
+              and projected environment.
+            </p>
+
+            <h3 className="pc-subheading">
+              Tested interactions
+            </h3>
+
+            <div className="pc-testing-list">
+              <span>Independent sensor detection</span>
+              <span>Hover and touch recognition</span>
+              <span>Simultaneous sensor interaction</span>
+              <span>Serial communication</span>
+              <span>Marble collisions and boundary behaviour</span>
+              <span>Physical tabletop interaction</span>
+            </div>
+          </div>
+        </div>
+
+        <h3 className="pc-subheading">
+          Responding to feedback.
+        </h3>
+
+        <p>
+          Following the physical demonstration, I continued
+          developing the digital experience, exploring
+          additional visual feedback, clearer interaction
+          cues and refinements to marble behaviour.
+          This resulted in a separate, refined digital
+          prototype.
+        </p>
+
+        <div className="pc-version-grid">
+          <div>
+            <span className="pc-version-number">V9</span>
+            <h3>Working physical prototype</h3>
+
+            <p>
+              Arduino-controlled installation with two
+              capacitive sensors, hover attraction,
+              touch repulsion and simultaneous interaction.
+            </p>
+          </div>
+
+          <div>
+            <span className="pc-version-number">V15</span>
+            <h3>Refined digital prototype</h3>
+
+            <p>
+              Further visual and interaction development
+              using mouse-based controls to explore
+              improvements to the experience.
+            </p>
+          </div>
+        </div>
+
+        <p className="pc-caption">
+          The V15 refinements were demonstrated digitally
+          and were not presented as fully integrated
+          improvements to the physical installation.
+        </p>
+      </section>
+
+      {/* 06 Final Outcome */}
+      <section className="equia-sense-section pc-outcome">
+        <span className="project-section-label">
+          <span className="equia-heading-number">06</span> FINAL OUTCOME
+        </span>
+
+        <h2>An environment shaped by interaction.</h2>
+
+        <p>
+          The final project demonstrates how physical
+          computing and creative coding can work together
+          to create an exploratory interactive experience.
+          Through capacitive sensing, simulated movement
+          and responsive visuals, participants can
+          influence a shared environment without
+          determining its exact outcome.
+        </p>
+
+        <figure className="pc-feature-video">
+          <video
+            controls
+            playsInline
+            preload="none"
+            poster={`${import.meta.env.BASE_URL}images/physical-computing/pc-cover.png`}
+            aria-label="Final Physical Computing project video"
+          >
+            <source
+              src={`${import.meta.env.BASE_URL}videos/physical-computing/pc-final-video.mp4`}
+              type="video/mp4"
+            />
+          </video>
+
+          <figcaption>
+            Final submitted project video documenting
+            the concept, technical development, physical
+            demonstration and subsequent refinements.
+          </figcaption>
+        </figure>
+      </section>
+
+      {/* 07 Reflection */}
+      <section className="equia-sense-section pc-reflection">
+        <span className="project-section-label">
+          <span className="equia-heading-number">07</span> REFLECTION
+        </span>
+
+        <h2>Designing through code and experimentation.</h2>
+
+        <p>
+          This project strengthened my understanding of
+          the relationship between physical input,
+          digital behaviour and user experience.
+          Developing the hardware and software together
+          required an iterative approach to testing,
+          troubleshooting and interaction design.
+        </p>
+
+        <div className="pc-reflection-grid">
+          <div>
+            <h3>Technical development</h3>
+
+            <p>
+              I developed practical experience with
+              capacitive sensing, circuit construction,
+              serial communication and creative coding,
+              alongside the development of responsive
+              visual environments.
+            </p>
+          </div>
+
+          <div>
+            <h3>Future development</h3>
+
+            <p>
+              Further development would focus on
+              integrating the refined digital interactions
+              into the physical installation, improving
+              the sensing surfaces and exploring
+              the experience with a wider range
+              of participants.
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </section>
+  </>
+)}
+{project.id === "eve" && (
+  <div className="eve-case-study">
+
+    <div className="eve-metadata">
+      {[
+        ["My Role", "3D Designer & Creative Director"],
+        ["Project Type", "Individual Master's Project"],
+        ["Year", "2026"],
+        ["Duration", "Semester 1"],
+        ["Tools", "Autodesk Maya, Affinity & DaVinci Resolve"],
+        ["Deliverables", "3D Product Model & Animated Advertisement"],
+      ].map(([label, value]) => (
+        <div className="eve-meta-item" key={label}>
+          <span>{label}</span>
+          <p>{value}</p>
+        </div>
+      ))}
+    </div>
+
+    {/* 01 Creative Direction */}
+
+    <section className="eve-section">
+      <div className="eve-section-label">
+        01 CREATIVE DIRECTION
+      </div>
+
+      <h2>Colour after dark.</h2>
+
+      <p className="eve-intro">
+        EVE is a conceptual luxury cosmetics brand developed
+        through a 3D product advertisement. The project explores
+        how lighting, materials, movement and composition can
+        communicate a product's identity without relying on
+        traditional product photography.
+      </p>
+
+      <p>
+        The creative direction centres on a dark, sophisticated
+        visual identity, combining deep burgundy tones with
+        metallic gold detailing and carefully controlled lighting.
+        The intention was to create a gradual product reveal
+        that builds anticipation throughout the advertisement.
+      </p>
+
+      <div className="eve-palette">
+        {[
+          { name: "Deep Burgundy", colour: "#42151E" },
+          { name: "Crimson", colour: "#792535" },
+          { name: "Metallic Gold", colour: "#C9A35C" },
+          { name: "Midnight Black", colour: "#090708" },
+        ].map((item) => (
+          <div className="eve-palette-item" key={item.name}>
+            <div
+              className="eve-colour-swatch"
+              style={{ backgroundColor: item.colour }}
+            />
+            <span>{item.name}</span>
+          </div>
+        ))}
+      </div>
+
+      <figure className="eve-full-image">
+        <img
+          src={`${import.meta.env.BASE_URL}images/eve/eve-reference-artwork.png`}
+          alt="Original six-shot EVE advertisement storyboard"
+          loading="lazy"
+        />
+        <figcaption>
+          Original storyboard exploring product composition,
+          camera movement, lighting and the reveal sequence.
+        </figcaption>
+      </figure>
+    </section>
+
+    {/* 02 Digital Modelling */}
+
+    <section className="eve-section">
+      <div className="eve-section-label">
+        02 DIGITAL MODELLING
+      </div>
+
+      <h2>Building the product.</h2>
+
+      <p className="eve-intro">
+        The lipstick was developed as a digital product model
+        in Autodesk Maya. Its geometry was designed around
+        separate components, allowing the product to be
+        opened, revealed and repositioned throughout the
+        animation.
+      </p>
+
+      <div className="eve-three-column">
+        <div className="eve-text-item">
+          <h3>Product Geometry</h3>
+          <p>
+            Developing the cylindrical casing, rounded edges
+            and proportions of the lipstick.
+          </p>
+        </div>
+
+        <div className="eve-text-item">
+          <h3>Component Development</h3>
+          <p>
+            Modelling the cap, outer casing, internal gold
+            mechanism and lipstick as separate elements.
+          </p>
+        </div>
+
+        <div className="eve-text-item">
+          <h3>Brand Integration</h3>
+          <p>
+            Incorporating the EVE identity and Colour After
+            Dark typography into the product's appearance.
+          </p>
+        </div>
+      </div>
+
+      <div className="eve-image-grid">
+        <figure>
+          <img
+            src={`${import.meta.env.BASE_URL}images/eve/eve-render-0120.png`}
+            alt="Closed EVE lipstick model"
+            loading="lazy"
+          />
+          <figcaption>
+            Closed product form and proportions.
+          </figcaption>
+        </figure>
+
+        <figure>
+          <img
+            src={`${import.meta.env.BASE_URL}images/eve/eve-render-0360.png`}
+            alt="Separated lipstick cap and body"
+            loading="lazy"
+          />
+          <figcaption>
+            Separate components supporting the opening animation.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    {/* 03 Materials and Lighting */}
+
+    <section className="eve-section">
+      <div className="eve-section-label">
+        03 MATERIALS & LIGHTING
+      </div>
+
+      <h2>Creating a sense of luxury.</h2>
+
+      <p className="eve-intro">
+        Material development and lighting played a central
+        role in establishing the visual character of EVE.
+        The contrast between the burgundy casing, reflective
+        gold components and rich lipstick colour was used
+        to create depth and emphasise product details.
+      </p>
+
+      <div className="eve-image-grid">
+        <figure>
+          <img
+            src={`${import.meta.env.BASE_URL}images/eve/eve-render-0280.png`}
+            alt="Gold metallic component and burgundy casing"
+            loading="lazy"
+          />
+          <figcaption>
+            Metallic reflections and contrast between
+            product finishes.
+          </figcaption>
+        </figure>
+
+        <figure>
+          <img
+            src={`${import.meta.env.BASE_URL}images/eve/eve-render-0520.png`}
+            alt="Close-up of lipstick material and gold mechanism"
+            loading="lazy"
+          />
+          <figcaption>
+            Close-up visualisation of the lipstick
+            and internal gold casing.
+          </figcaption>
+        </figure>
+      </div>
+
+      <div className="eve-three-column">
+        <div className="eve-text-item">
+          <h3>Material Contrast</h3>
+          <p>
+            Combining understated burgundy surfaces with
+            reflective metallic detailing.
+          </p>
+        </div>
+
+        <div className="eve-text-item">
+          <h3>Controlled Lighting</h3>
+          <p>
+            Using highlights and shadows to reveal the
+            product gradually against a dark environment.
+          </p>
+        </div>
+
+        <div className="eve-text-item">
+          <h3>Visual Consistency</h3>
+          <p>
+            Maintaining a cohesive colour palette and
+            atmosphere throughout the advertisement.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    {/* 04 Animation */}
+
+    <section className="eve-section">
+      <div className="eve-section-label">
+        04 ANIMATION
+      </div>
+
+      <h2>Revealing the product through movement.</h2>
+
+      <p className="eve-intro">
+        The animation translates the original storyboard
+        into a sequence of product movements and camera
+        compositions. The lipstick gradually emerges from
+        darkness before opening, revealing its colour and
+        transitioning into the final product composition.
+      </p>
+
+      <div className="eve-shot-grid">
+        {[
+          {
+            number: "01",
+            title: "Introduction",
+            file: "eve-render-0120.png",
+          },
+          {
+            number: "02",
+            title: "Product Detail",
+            file: "eve-render-0200.png",
+          },
+          {
+            number: "03",
+            title: "Opening",
+            file: "eve-render-0360.png",
+          },
+          {
+            number: "04",
+            title: "Colour Reveal",
+            file: "eve-render-0440.png",
+          },
+          {
+            number: "05",
+            title: "Product Rotation",
+            file: "eve-render-0680.png",
+          },
+          {
+            number: "06",
+            title: "Hero Composition",
+            file: "eve-render-0840.png",
+          },
+        ].map((shot) => (
+          <figure key={shot.number}>
+            <img
+              src={`${import.meta.env.BASE_URL}images/eve/${shot.file}`}
+              alt={shot.title}
+              loading="lazy"
+            />
+
+            <figcaption>
+              <span className="eve-shot-number">
+                {shot.number}
+              </span>
+              {shot.title}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <details className="eve-expandable">
+        <summary>Explore the animation development</summary>
+
+        <div className="eve-expandable-content">
+          <p>
+            Playblast testing allowed me to review the
+            movement, timing, framing and transitions before
+            committing to the final rendering process.
+          </p>
+
+          <figure className="eve-video">
+            <video
+              controls
+              playsInline
+              preload="none"
+              poster={`${import.meta.env.BASE_URL}images/eve/eve-render-0360.png`}
+            >
+              <source
+                src={`${import.meta.env.BASE_URL}videos/eve/eve-animation-playblast.mp4`}
+                type="video/mp4"
+              />
+            </video>
+
+            <figcaption>
+              Animation development and playblast testing.
+            </figcaption>
+          </figure>
+        </div>
+      </details>
+    </section>
+
+    {/* 05 Final Advertisement */}
+
+    <section className="eve-section">
+      <div className="eve-section-label">
+        05 FINAL ADVERTISEMENT
+      </div>
+
+      <h2>EVE. Colour After Dark.</h2>
+
+      <p className="eve-intro">
+        The final advertisement brings together product
+        modelling, material development, lighting, animation
+        and post-production. The rendered sequence was edited
+        in DaVinci Resolve, combining visual pacing, branding
+        and sound to create a cohesive promotional film.
+      </p>
+
+      <figure className="eve-video eve-feature-video">
+        <video
+          controls
+          playsInline
+          preload="none"
+          poster={`${import.meta.env.BASE_URL}images/eve/eve-render-0840.png`}
+        >
+          <source
+            src={`${import.meta.env.BASE_URL}videos/eve/eve-final-advertisement.mp4`}
+            type="video/mp4"
+          />
+        </video>
+
+        <figcaption>
+          Final EVE Colour After Dark animated advertisement.
+          Best experienced with sound.
+        </figcaption>
+      </figure>
+    </section>
+
+    {/* 06 Final Visualisation */}
+
+    <section className="eve-section">
+      <div className="eve-section-label">
+        06 FINAL VISUALISATION
+      </div>
+
+      <h2>The finished product.</h2>
+
+      <p className="eve-intro">
+        Selected frames from the final animation showcase
+        the product's form, material finishes, branding
+        and visual identity.
+      </p>
+
+      <figure className="eve-full-image">
+        <img
+          src={`${import.meta.env.BASE_URL}images/eve/eve-render-0940.png`}
+          alt="Final EVE lipstick and cap composition"
+          loading="lazy"
+        />
+        <figcaption>
+          Final product composition.
+        </figcaption>
+      </figure>
+
+      <div className="eve-image-grid">
+        <figure>
+          <img
+            src={`${import.meta.env.BASE_URL}images/eve/eve-render-0200.png`}
+            alt="EVE gold branding detail"
+            loading="lazy"
+          />
+          <figcaption>
+            EVE brand detailing.
+          </figcaption>
+        </figure>
+
+        <figure>
+          <img
+            src={`${import.meta.env.BASE_URL}images/eve/eve-render-0600.png`}
+            alt="Final lipstick material and lighting"
+            loading="lazy"
+          />
+          <figcaption>
+            Product finish and material visualisation.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    {/* 07 Reflection */}
+
+    <section className="eve-section eve-reflection">
+      <div className="eve-section-label">
+        07 REFLECTION
+      </div>
+
+      <h2>From product design to digital storytelling.</h2>
+
+      <p className="eve-intro">
+        This project allowed me to extend my existing product
+        design experience into digital modelling, animation
+        and cinematic product visualisation. It strengthened
+        my understanding of how materials, lighting and
+        movement influence the perception of a product.
+      </p>
+
+      <div className="eve-two-column">
+        <div className="eve-text-item">
+          <h3>Technical Development</h3>
+          <p>
+            Developing confidence in Autodesk Maya through
+            modelling, material creation, lighting, camera
+            animation and rendering.
+          </p>
+        </div>
+
+        <div className="eve-text-item">
+          <h3>Future Development</h3>
+          <p>
+            Continuing to refine rendering workflows,
+            material realism and animation techniques
+            for future product visualisation projects.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </div>
 )}
 </main>
 

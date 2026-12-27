@@ -1990,47 +1990,266 @@ border-radius: 4px;
    Additional styling can be added here as the
    case study develops.
    ================================================== */
-/* Controls portrait cover images on individual project pages */
-.project-detail-image .project-detail-portrait {
-  display: block;
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  max-height: 550px;
-  object-fit: contain;
-  border-radius: 16px;
-  margin: 0 auto;
+
+/* ========================================
+   NUVAIR CASE STUDY
+======================================== */
+
+
+/* CONCEPT EXPLORATION */
+
+.nuvair-concept-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 40px 32px;
+  margin-top: 32px;
 }
 
-/* Removes the oversized background around portrait covers */
-.project-detail-image:has(.project-detail-portrait) {
-  background: transparent;
+.nuvair-concept-grid figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.nuvair-concept-grid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  object-position: center;
+  cursor: zoom-in;
+}
+
+.nuvair-concept-grid figcaption {
+  margin-top: 18px;
+}
+
+.nuvair-concept-grid figcaption > span {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #777;
+  margin-bottom: 8px;
+}
+
+.nuvair-concept-grid h3 {
+  margin: 0 0 8px;
+}
+
+.nuvair-concept-grid p {
+  margin: 0;
+  max-width: none;
+}
+
+
+/* INTERACTION DEVELOPMENT */
+
+.nuvair-concept-wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 40px;
+}
+
+.nuvair-concept-wide img {
+  width: 100%;
   height: auto;
   aspect-ratio: auto;
+  max-width: none;
+  margin: 0;
 }
 
-/* Adjusts portrait cover images for mobile screens */
+.nuvair-concept-wide figcaption {
+  margin: 0;
+}
+
+
+/* FINAL DESIGN */
+
+.nuvair-final-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: 48px;
+  margin-top: 32px;
+}
+
+.nuvair-design-board {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.nuvair-design-board img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  cursor: zoom-in;
+}
+
+.nuvair-design-board figcaption {
+  font-size: 0.85rem;
+  color: #777;
+  line-height: 1.6;
+  margin-top: 12px;
+  text-align: left;
+}
+
+
+/* KEY DESIGN FEATURES */
+
+.nuvair-final-features {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 32px 28px;
+}
+
+.nuvair-final-features h3 {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.nuvair-final-features > div {
+  min-width: 0;
+}
+
+.nuvair-final-features p {
+  margin: 8px 0 0;
+  max-width: none;
+  line-height: 1.7;
+}
+
+
+/* PROJECT TEXT AND REFLECTION */
+
+.equia-concept-exploration:has(.nuvair-concept-grid)
+.equia-concept-introduction {
+  max-width: none;
+}
+
+.equia-sense-section:has(.nuvair-final-layout)
+.equia-sense-introduction {
+  max-width: none;
+}
+
+.equia-sense-section:has(.nuvair-final-layout)
+p.nuvair-team-credit,
+.equia-sense-section:has(.nuvair-team-credit):not(:has(.nuvair-final-layout))
+p.nuvair-team-credit {
+  font-size: 0.85rem;
+  color: #777;
+  line-height: 1.7;
+  max-width: none;
+  margin-top: 24px;
+}
+
+.equia-sense-section:has(.nuvair-team-credit):not(:has(.nuvair-final-layout))
+> p {
+  max-width: none;
+  margin-bottom: 16px;
+  line-height: 1.7;
+}
+
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+
+  .nuvair-final-layout {
+    gap: 32px;
+  }
+
+  .nuvair-final-features {
+    gap: 24px;
+  }
+
+  .nuvair-concept-wide {
+    gap: 24px;
+  }
+
+}
+
+
+/* MOBILE */
+
 @media (max-width: 768px) {
-  .project-detail-image .project-detail-portrait {
-    max-height: 400px;
+
+  .nuvair-concept-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .nuvair-concept-grid img {
+    aspect-ratio: auto;
+    height: auto;
+  }
+
+  .nuvair-concept-wide {
+    grid-column: auto;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .nuvair-final-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .nuvair-final-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .nuvair-final-features {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+/* NUVAIR final design layout refinement */
+
+.nuvair-final-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 48px;
+}
+
+.nuvair-final-features {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 24px;
+}
+
+.nuvair-final-features h3 {
+  margin: 0 0 8px;
+}
+
+.nuvair-final-features > div {
+  width: 100%;
+}
+
+.nuvair-final-features p {
+  max-width: none;
+  margin: 8px 0 0;
+  line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+  .nuvair-final-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
   }
 }
 
-
-
-
-
-/* ==================================================
-   13 - NUVAIR PROJECT: CASE STUDY
-
-   Controls any styling unique to my NUVAIR project.
-
-   Shared project layouts and image styling are
-   already controlled by Sections 04 and 11.
-
-   Additional styling can be added here as the
-   case study develops.
-   ================================================== */
 
 
 
@@ -4482,13 +4701,1574 @@ border-radius: 4px;
 
 
 /* ==================================================
-   PROJECT NAME - CASE STUDY
+   nos nua - CASE STUDY
 
    Controls styling unique to this project.
    ================================================== */
+/* ========================================
+   NÓS-NUA CASE STUDY
+======================================== */
+
+/* Shared section styling */
+
+.nos-nua-process {
+  border-top: none;
+}
+
+.nos-nua-overview {
+  border-top: none;
+}
+
+.nos-nua-process .equia-sense-section > p {
+  max-width: none;
+  width: 100%;
+}
+
+.nos-nua-process figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.nos-nua-process figure img {
+  display: block;
+  width: 100%;
+}
+
+.nos-nua-process figcaption,
+.nos-nua-process .nos-nua-gallery-caption {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #777;
+  margin-top: 12px;
+  text-align: center;
+  max-width: none;
+}
 
 
+/* Shared two-column text layouts */
 
+.nos-nua-contribution-grid,
+.nos-nua-packaging-details,
+.nos-nua-website-details,
+.nos-nua-social-details,
+.nos-nua-reflection-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+  margin-top: 32px;
+}
+
+.nos-nua-contribution-grid h3,
+.nos-nua-packaging-details h3,
+.nos-nua-website-details h3,
+.nos-nua-social-details h3,
+.nos-nua-reflection-grid h3,
+.nos-nua-gallery-heading {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.nos-nua-packaging-details p,
+.nos-nua-website-details p,
+.nos-nua-social-details p,
+.nos-nua-reflection-grid p {
+  max-width: none;
+  margin: 0;
+  line-height: 1.7;
+}
+
+
+/* 01 Overview and contribution */
+
+.nos-nua-contribution-grid {
+  margin-top: 28px;
+}
+
+.nos-nua-contribution-grid h3 {
+  margin-bottom: 16px;
+}
+
+.nos-nua-contribution-grid .equia-contribution-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+
+/* 02 Packaging design */
+
+.nos-nua-packaging-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+  align-items: start;
+}
+
+.nos-nua-packaging-grid img {
+  height: 420px;
+  object-fit: contain;
+}
+
+
+/* 03 Website design */
+
+.nos-nua-website-grid {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 32px;
+  align-items: center;
+  margin-top: 32px;
+}
+
+.nos-nua-website-desktop img {
+  height: auto;
+  object-fit: contain;
+}
+
+.nos-nua-website-mobile {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.nos-nua-website-mobile img {
+  height: 420px;
+  object-fit: contain;
+}
+
+.nos-nua-website-mobile > figcaption {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+
+
+/* 04 Product photography */
+
+.nos-nua-product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.nos-nua-product-grid img {
+  height: 440px;
+  object-fit: contain;
+}
+
+
+/* Original studio photography */
+
+.nos-nua-gallery-heading {
+  margin-top: 40px;
+  margin-bottom: 20px;
+}
+
+.nos-nua-studio-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.nos-nua-studio-grid img {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+
+/* Lifestyle photography */
+
+.nos-nua-process .nos-nua-lifestyle {
+  margin-top: 40px;
+}
+
+.nos-nua-lifestyle img {
+  height: auto;
+  max-height: 580px;
+  object-fit: contain;
+}
+
+
+/* 05 Social media */
+
+.nos-nua-social-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.nos-nua-social-grid img {
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+
+/* 06 Reflection */
+
+.nos-nua-reflection-grid {
+  margin-top: 28px;
+}
+
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+
+  .nos-nua-packaging-grid img {
+    height: 340px;
+  }
+
+  .nos-nua-website-mobile img {
+    height: 340px;
+  }
+
+  .nos-nua-product-grid img {
+    height: 360px;
+  }
+
+  .nos-nua-studio-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+}
+
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+  .nos-nua-contribution-grid,
+  .nos-nua-packaging-details,
+  .nos-nua-website-details,
+  .nos-nua-social-details,
+  .nos-nua-reflection-grid,
+  .nos-nua-website-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .nos-nua-packaging-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .nos-nua-packaging-grid img {
+    height: auto;
+    max-height: 420px;
+  }
+
+  .nos-nua-website-mobile img {
+    height: auto;
+    max-height: 420px;
+  }
+
+  .nos-nua-product-grid {
+    gap: 16px;
+  }
+
+  .nos-nua-product-grid img {
+    height: auto;
+  }
+
+  .nos-nua-studio-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .nos-nua-social-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .nos-nua-lifestyle img {
+    max-height: none;
+  }
+
+}
+
+
+/* Small mobile screens */
+
+@media (max-width: 480px) {
+
+  .nos-nua-product-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .nos-nua-studio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nos-nua-website-mobile {
+    gap: 12px;
+  }
+
+}
+
+/* ========================================
+   NÓS-NUA FINAL VISUAL REFINEMENTS
+======================================== */
+
+@media (min-width: 1025px) {
+
+  .nos-nua-product-grid {
+    gap: 24px;
+  }
+
+  .nos-nua-product-grid img {
+    height: 360px;
+    object-fit: contain;
+  }
+
+  .nos-nua-social-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .nos-nua-social-grid img {
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+  }
+
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+
+  .nos-nua-social-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+}
+
+
+/* =========================================
+   ALIGN CASE STUDY
+========================================= */
+
+.align-process {
+  --align-green: #A7B8B1;
+  --align-iris: #7772C6;
+  --align-text: #171D1C;
+  --align-muted: #68716E;
+}
+
+.align-process section {
+  min-width: 0;
+}
+
+.align-process section > p {
+  max-width: 100%;
+}
+
+.align-process figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.align-process figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.align-process figcaption {
+  margin-top: 12px;
+  color: var(--align-muted);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.align-process figcaption h3 {
+  color: var(--align-text);
+  margin: 0 0 8px;
+}
+
+.align-process figcaption p {
+  margin: 0;
+}
+
+.align-subheading {
+  margin-top: 48px;
+  margin-bottom: 16px;
+  font-size: 1.5rem;
+}
+
+.align-caption {
+  margin-top: 14px;
+  font-size: 0.85rem;
+  color: var(--align-muted);
+  line-height: 1.6;
+}
+
+
+/* 01 Introduction */
+
+.align-intro-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 48px;
+  align-items: center;
+  margin-top: 24px;
+}
+
+.align-intro-grid p {
+  max-width: 100%;
+}
+
+.align-brand-intro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+
+.align-brand-intro img {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+}
+
+.align-system-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 36px;
+}
+
+.align-system-grid figure img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+}
+
+.align-system-grid figcaption {
+  margin-top: 18px;
+}
+
+.align-system-grid figcaption h3 {
+  font-size: 1.3rem;
+}
+
+.align-system-grid figcaption p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+
+/* Shared image galleries */
+
+.align-gallery-two,
+.align-gallery-three {
+  display: grid;
+  gap: 24px;
+  align-items: start;
+  margin-top: 28px;
+}
+
+.align-gallery-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.align-gallery-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.align-gallery-two img,
+.align-gallery-three img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.align-gallery-three figcaption {
+  text-transform: none;
+}
+
+
+/* Expandable supporting content */
+
+.align-expandable {
+  margin-top: 28px;
+  margin-bottom: 24px;
+}
+
+.align-expandable summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 22px;
+  border-radius: 10px;
+  background: var(--align-green);
+  color: var(--align-text);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  transition: background 0.2s ease;
+}
+
+.align-expandable summary::-webkit-details-marker {
+  display: none;
+}
+
+.align-expandable summary::after {
+  content: "+";
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.align-expandable[open] summary::after {
+  content: "−";
+}
+
+.align-expandable summary:hover {
+  background: #94A9A0;
+}
+
+.align-expandable summary:focus-visible {
+  outline: 2px solid var(--align-text);
+  outline-offset: 4px;
+}
+
+.align-expandable-content {
+  padding: 12px 0 20px;
+}
+
+.align-credit {
+  margin-top: 24px;
+  color: var(--align-muted);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+
+/* 03 Evaluation and redesign */
+
+.align-principles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 48px;
+  margin: 32px 0;
+}
+
+.align-principles-grid h3 {
+  margin: 8px 0;
+  font-size: 1.2rem;
+}
+
+.align-principles-grid p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.align-concept-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  margin: 36px 0;
+  padding: 28px 0;
+}
+
+.align-concept-score {
+  display: block;
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--align-iris);
+}
+
+.align-concept-comparison h3 {
+  margin: 14px 0 8px;
+  font-size: 1.3rem;
+}
+
+.align-concept-comparison p {
+  margin: 0;
+}
+
+
+/* 04 Physical product development */
+
+.align-feature-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+  gap: 40px;
+  margin: 40px 0;
+}
+
+.align-feature-list {
+  display: grid;
+  gap: 22px;
+}
+
+.align-feature-list p {
+  margin: 6px 0 0;
+  line-height: 1.7;
+}
+
+.align-physical .align-gallery-three figure img {
+  object-fit: contain;
+}
+
+.align-physical .align-expandable-content figcaption {
+  text-transform: capitalize;
+}
+
+
+/* 05 Digital experience */
+
+.align-digital-development {
+  align-items: center;
+}
+
+.align-video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 28px;
+  margin-top: 28px;
+}
+
+.align-video-item {
+  min-width: 0;
+}
+
+.align-video-item video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #272827;
+}
+
+.align-video-item h3 {
+  font-size: 1.2rem;
+  margin: 16px 0 8px;
+}
+
+.align-video-item p {
+  margin: 0;
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+
+/* 06 Testing and refinement */
+
+.align-testing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+  margin: 36px 0;
+}
+
+.align-version {
+  display: block;
+  font-size: 2.8rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--align-iris);
+}
+
+.align-testing-grid h3 {
+  margin: 14px 0 8px;
+}
+
+.align-version-date {
+  color: var(--align-muted);
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+}
+
+.align-testing-result {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  align-items: center;
+  gap: 36px;
+  padding: 32px 0;
+  margin: 24px 0;
+}
+
+.align-testing-number {
+  display: block;
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--align-iris);
+}
+
+.align-testing-result h3 {
+  margin: 12px 0 0;
+}
+
+.align-testing-result p {
+  margin: 0;
+  line-height: 1.8;
+}
+
+.align-evaluation-image {
+  max-width: 100%;
+  margin: 24px auto 0 !important;
+}
+
+
+/* 07 Final outcome */
+
+.align-final-hero {
+  margin-top: 32px !important;
+}
+
+.align-final-hero img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.align-final-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px 16px;
+}
+
+.align-final-brand img {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+}
+
+
+/* 08 Reflection */
+
+.align-reflection-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  margin-top: 28px;
+}
+
+.align-reflection-grid h3 {
+  margin: 0 0 12px;
+}
+
+.align-reflection-grid p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .align-intro-grid,
+  .align-feature-layout {
+    gap: 28px;
+  }
+
+  .align-gallery-three {
+    gap: 16px;
+  }
+
+  .align-principles-grid,
+  .align-testing-grid,
+  .align-reflection-grid {
+    gap: 28px;
+  }
+}
+
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .align-intro-grid,
+  .align-system-grid,
+  .align-gallery-two,
+  .align-gallery-three,
+  .align-principles-grid,
+  .align-concept-comparison,
+  .align-feature-layout,
+  .align-video-grid,
+  .align-testing-grid,
+  .align-testing-result,
+  .align-reflection-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .align-brand-intro {
+    padding: 24px 0;
+  }
+
+  .align-brand-intro img {
+    max-width: 180px;
+  }
+
+  .align-subheading {
+    margin-top: 32px;
+    font-size: 1.3rem;
+  }
+
+  .align-expandable summary {
+    padding: 16px;
+    font-size: 0.9rem;
+  }
+
+  .align-concept-comparison,
+  .align-testing-result {
+    padding: 16px 0;
+  }
+
+  .align-final-brand {
+    padding: 32px 16px 8px;
+  }
+
+  .align-final-brand img {
+    max-width: 160px;
+  }
+}
+
+
+/* =========================================
+   PHYSICAL COMPUTING CASE STUDY
+========================================= */
+
+.pc-process {
+  --pc-green: #A7B8B1;
+  --pc-sand: #9B805D;
+  --pc-text: #171D1C;
+  --pc-muted: #68716E;
+}
+
+.pc-process section {
+  min-width: 0;
+}
+
+.pc-process section > p {
+  max-width: 100%;
+}
+
+.pc-process figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.pc-process figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.pc-process figcaption {
+  margin-top: 12px;
+  color: var(--pc-muted);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.pc-caption {
+  margin-top: 16px;
+  color: var(--pc-muted);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.pc-subheading {
+  margin-top: 40px;
+  margin-bottom: 16px;
+  font-size: 1.5rem;
+}
+
+
+/* Shared image galleries */
+
+.pc-gallery-two,
+.pc-gallery-three {
+  display: grid;
+  align-items: start;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.pc-gallery-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.pc-gallery-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pc-gallery-two img,
+.pc-gallery-three img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+
+/* Shared video styling */
+
+.pc-process video {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #272827;
+}
+
+.pc-feature-video {
+  max-width: 1000px;
+  margin: 32px auto 0 !important;
+}
+
+.pc-feature-video video {
+  max-height: 650px;
+}
+
+.pc-video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 28px;
+  margin-top: 28px;
+}
+
+.pc-video-item {
+  min-width: 0;
+}
+
+.pc-video-item video {
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+}
+
+.pc-video-item h3 {
+  margin: 16px 0 8px;
+  font-size: 1.2rem;
+}
+
+.pc-video-item p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.pc-portrait-video {
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto !important;
+}
+
+.pc-portrait-video video {
+  max-height: 560px;
+  width: 100%;
+  object-fit: contain;
+}
+
+
+/* Expandable supporting content */
+
+.pc-expandable {
+  margin-top: 24px;
+  margin-bottom: 24px;
+}
+
+.pc-expandable summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 22px;
+  border-radius: 10px;
+  background: var(--pc-green);
+  color: var(--pc-text);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  transition: background 0.2s ease;
+}
+
+.pc-expandable summary::-webkit-details-marker {
+  display: none;
+}
+
+.pc-expandable summary::after {
+  content: "+";
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.pc-expandable[open] summary::after {
+  content: "−";
+}
+
+.pc-expandable summary:hover {
+  background: #94A9A0;
+}
+
+.pc-expandable summary:focus-visible {
+  outline: 2px solid var(--pc-text);
+  outline-offset: 4px;
+}
+
+.pc-expandable-content {
+  padding: 12px 0 20px;
+}
+
+.pc-concept .pc-gallery-three img {
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+}
+
+
+/* 02 Interaction design */
+
+.pc-interaction-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin: 36px 0;
+}
+
+.pc-interaction-number {
+  display: block;
+  color: var(--pc-sand);
+  font-size: 2.2rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.pc-interaction-grid h3 {
+  margin: 14px 0 10px;
+  font-size: 1.25rem;
+}
+
+.pc-interaction-grid p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.pc-interaction-media {
+  display: grid;
+  grid-template-columns: 0.8fr 1.4fr;
+  gap: 48px;
+  align-items: center;
+  margin-top: 40px;
+}
+
+.pc-interaction-media h3 {
+  margin: 0 0 16px;
+  font-size: 1.5rem;
+}
+
+.pc-interaction-media figure {
+  margin-top: 24px;
+}
+
+
+/* 03 Technical development */
+
+.pc-system-flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin: 36px 0;
+}
+
+.pc-system-flow span {
+  display: block;
+  color: var(--pc-sand);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.pc-system-flow h3 {
+  font-size: 1.1rem;
+  margin: 0 0 8px;
+}
+
+.pc-system-flow p {
+  color: var(--pc-muted);
+  font-size: 0.9rem;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.pc-hardware-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 48px;
+  align-items: center;
+  margin-top: 40px;
+}
+
+.pc-hardware-layout figure img {
+  max-height: 520px;
+  object-fit: contain;
+}
+
+.pc-hardware-layout h3 {
+  margin: 0 0 16px;
+  font-size: 1.5rem;
+}
+
+.pc-hardware-gallery {
+  margin-top: 36px;
+}
+
+.pc-hardware-gallery figure img {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.pc-diagram-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 28px;
+  align-items: start;
+}
+
+.pc-diagram-grid figure img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  border-radius: 0;
+}
+
+
+/* 04 Experimentation */
+
+.pc-documentation-layout {
+  display: grid;
+  grid-template-columns: 0.65fr 1.35fr;
+  gap: 32px;
+  align-items: start;
+  margin-top: 32px;
+}
+
+.pc-documentation-layout figure img {
+  max-height: 600px;
+  object-fit: contain;
+}
+
+
+/* 05 Physical installation */
+
+.pc-installation-layout {
+  display: grid;
+  grid-template-columns: 0.8fr 1.4fr;
+  align-items: center;
+  gap: 48px;
+  margin-top: 32px;
+}
+
+.pc-installation-layout h3 {
+  margin-bottom: 16px;
+}
+
+.pc-testing-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.pc-testing-list span {
+  color: var(--pc-text);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.pc-version-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  margin: 36px 0 24px;
+}
+
+.pc-version-number {
+  display: block;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--pc-sand);
+}
+
+.pc-version-grid h3 {
+  margin: 16px 0 10px;
+  font-size: 1.3rem;
+}
+
+.pc-version-grid p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+
+/* 06 Final outcome */
+
+.pc-outcome .pc-feature-video {
+  margin-top: 32px !important;
+}
+
+
+/* 07 Reflection */
+
+.pc-reflection-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  margin-top: 28px;
+}
+
+.pc-reflection-grid h3 {
+  margin: 0 0 12px;
+}
+
+.pc-reflection-grid p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .pc-interaction-media,
+  .pc-hardware-layout,
+  .pc-installation-layout {
+    gap: 28px;
+  }
+
+  .pc-system-flow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  .pc-gallery-three,
+  .pc-interaction-grid {
+    gap: 18px;
+  }
+}
+
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .pc-gallery-two,
+  .pc-gallery-three,
+  .pc-video-grid,
+  .pc-interaction-grid,
+  .pc-interaction-media,
+  .pc-hardware-layout,
+  .pc-diagram-grid,
+  .pc-documentation-layout,
+  .pc-installation-layout,
+  .pc-version-grid,
+  .pc-reflection-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .pc-system-flow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .pc-subheading {
+    margin-top: 32px;
+    font-size: 1.3rem;
+  }
+
+  .pc-expandable summary {
+    padding: 16px;
+    font-size: 0.9rem;
+  }
+
+  .pc-portrait-video {
+    max-width: 300px;
+  }
+
+  .pc-hardware-gallery figure img {
+    max-height: 440px;
+    object-fit: contain;
+  }
+
+  .pc-feature-video {
+    margin-top: 24px !important;
+  }
+}
+
+/* ==========================================
+   EVE COLOUR AFTER DARK
+   ========================================== */
+
+.eve-case-study {
+  width: 100%;
+  color: #171d1c;
+}
+
+.eve-case-study figure {
+  margin: 0;
+}
+
+.eve-case-study img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.eve-case-study figcaption {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #737b77;
+}
+
+.eve-metadata {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 40px;
+  padding: 32px 0 40px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(23, 29, 28, 0.12);
+}
+
+.eve-meta-item span {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #737b77;
+}
+
+.eve-meta-item p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.eve-section {
+  padding: 56px 0;
+  border-bottom: 1px solid rgba(23, 29, 28, 0.12);
+}
+
+.eve-section-label {
+  margin-bottom: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  color: #ed3d82;
+}
+
+.eve-section h2 {
+  margin: 0 0 20px;
+  font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.eve-section p {
+  margin: 0 0 16px;
+  font-size: 0.98rem;
+  line-height: 1.75;
+}
+
+.eve-section .eve-intro {
+  max-width: 100%;
+  margin-bottom: 20px;
+}
+
+.eve-palette {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 30px 0;
+}
+
+.eve-colour-swatch {
+  height: 85px;
+  border-radius: 5px;
+}
+
+.eve-palette-item span {
+  display: block;
+  margin-top: 9px;
+  font-size: 0.82rem;
+  color: #737b77;
+}
+
+.eve-full-image {
+  margin-top: 28px !important;
+}
+
+.eve-full-image img {
+  object-fit: contain;
+}
+
+.eve-image-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 28px;
+}
+
+.eve-image-grid img,
+.eve-shot-grid img {
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #090708;
+}
+
+.eve-three-column {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin: 28px 0;
+}
+
+.eve-two-column {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 28px;
+}
+
+.eve-text-item h3 {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.eve-text-item p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #555e59;
+}
+
+.eve-shot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 16px;
+  margin: 28px 0;
+}
+
+.eve-shot-grid figcaption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.eve-shot-number {
+  font-weight: 600;
+  color: #171d1c;
+}
+
+.eve-expandable {
+  margin-top: 28px;
+  border: 1px solid #a7b8b1;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.eve-expandable summary {
+  padding: 18px 22px;
+  cursor: pointer;
+  background: rgba(167, 184, 177, 0.18);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.eve-expandable-content {
+  padding: 24px;
+}
+
+.eve-video {
+  width: 100%;
+}
+
+.eve-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #090708;
+  border-radius: 6px;
+}
+
+.eve-feature-video {
+  margin-top: 28px !important;
+}
+
+.eve-reflection {
+  border-bottom: none;
+  padding-bottom: 24px;
+}
+
+@media (max-width: 768px) {
+  .eve-metadata {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .eve-section {
+    padding: 36px 0;
+  }
+
+  .eve-three-column {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .eve-shot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .eve-colour-swatch {
+    height: 65px;
+  }
+}
+
+@media (max-width: 480px) {
+  .eve-image-grid,
+  .eve-two-column {
+    grid-template-columns: 1fr;
+  }
+
+  .eve-palette {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .eve-expandable summary {
+    padding: 16px;
+  }
+
+  .eve-expandable-content {
+    padding: 16px;
+  }
+
+  .eve-section h2 {
+    font-size: 1.8rem;
+  }
+}
 
 
 /* ==================================================
