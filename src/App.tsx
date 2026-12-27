@@ -1,13 +1,55 @@
-import './App.css';
-import { Routes, Route } from "react-router";
-import About from './pages/About';
-import Home from './pages/Home'; // imports my new home page
-import Projects from './pages/Projects'; // imports my projects page
-import Contact from './pages/Contact'; // imports my contact page
-import ProjectDetail from './pages/ProjectDetail'; // imports my project detail page
-import ImageLightbox from './components/ImageLightbox'; // imports my global image lightbox
+
+import "./App.css";
+import { useLayoutEffect } from "react";
+import { Routes, Route, useLocation, matchPath } from "react-router";
+
+import About from "./pages/About";
+import Home from "./pages/Home";
+import Projects from "./pages/Projects";
+import Contact from "./pages/Contact";
+import ProjectDetail from "./pages/ProjectDetail";
+import ImageLightbox from "./components/ImageLightbox";
+
+import { getProjectById, personalTheme } from "./data/projects";
+
+/* =========================================
+   GLOBAL WEBSITE THEME
+   ========================================= */
 
 function App() {
+  const location = useLocation();
+
+  const projectMatch = matchPath(
+    "/projects/:id",
+    location.pathname
+  );
+
+  const projectId = projectMatch?.params.id;
+
+  const activeProject = projectId
+    ? getProjectById(projectId)
+    : undefined;
+
+  const theme = activeProject?.theme ?? personalTheme;
+
+  /* Automatically update the active colour palette */
+
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+
+    root.style.setProperty("--project-primary", theme.primary);
+    root.style.setProperty("--project-secondary", theme.secondary);
+    root.style.setProperty("--project-light", theme.light);
+    root.style.setProperty("--project-dark", theme.dark);
+    root.style.setProperty("--project-highlight", theme.highlight);
+
+    root.dataset.theme = activeProject?.id ?? "personal";
+  }, [theme, activeProject?.id]);
+
+  /* =========================================
+     WEBSITE ROUTES
+     ========================================= */
+
   return (
     <>
       <Routes>
@@ -18,7 +60,7 @@ function App() {
         <Route path="/projects/:id" element={<ProjectDetail />} />
       </Routes>
 
-      {/* Enables image enlargement across all pages */}
+      {/* Global image enlargement */}
       <ImageLightbox />
     </>
   );
