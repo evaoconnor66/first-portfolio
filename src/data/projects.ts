@@ -1,4 +1,3 @@
-
 /* =========================================
    PORTFOLIO PROJECT DATA
    ========================================= */
@@ -9,6 +8,8 @@ export const projects = [
     title: "Align",
     image: `${import.meta.env.BASE_URL}images/align/align-lifestyle-wide.png`,
     date: "2026-12-17",
+    period: "November–December 2026",
+    duration: "6 weeks",
     type: "Product Design | Interaction Design | UX/UI",
     categories: ["Product Design", "UX/UI & Interactive"],
     description:
@@ -27,6 +28,8 @@ export const projects = [
     title: "Interactive Art Installation",
     image: `${import.meta.env.BASE_URL}images/physical-computing/pc-cover.png`,
     date: "2026-12-13",
+    period: "November–December 2026",
+    duration: "4 weeks",
     type: "Physical Computing | Interaction Design | Creative Coding",
     categories: ["UX/UI & Interactive", "Visual & Creative"],
     description:
@@ -45,6 +48,8 @@ export const projects = [
     title: "EVE — Colour After Dark",
     image: `${import.meta.env.BASE_URL}images/eve/eve-render-0200.png`,
     date: "2026-12-11",
+    period: "October–December 2026",
+    duration: "3 months",
     type: "3D Modelling | Animation | Creative Direction",
     categories: ["Visual & Creative"],
     description:
@@ -63,6 +68,8 @@ export const projects = [
     title: "Click Into the Moment",
     image: `${import.meta.env.BASE_URL}images/click-into-the-moment/video-cover.jpeg`,
     date: "2026-11-13",
+    period: "November 2026",
+    duration: "2 weeks",
     type: "Video Production | Creative Direction | Visual Storytelling",
     categories: ["Visual & Creative"],
     description:
@@ -81,6 +88,8 @@ export const projects = [
     title: "Photographic Series",
     image: `${import.meta.env.BASE_URL}images/photography-series/photography-cover.jpg`,
     date: "2026-10-09",
+    period: "October 2026",
+    duration: "2 weeks",
     type: "Photography | Visual Storytelling",
     categories: ["Visual & Creative"],
     description:
@@ -99,6 +108,8 @@ export const projects = [
     title: "Equia",
     image: `${import.meta.env.BASE_URL}images/equia/equia-cover.png`,
     date: "2026-05-01",
+    period: "October 2025–May 2026",
+    duration: "6 months",
     type: "Product Design | UX/UI",
     categories: ["Product Design", "UX/UI & Interactive"],
     description:
@@ -113,28 +124,12 @@ export const projects = [
   },
 
   {
-    id: "nuvair",
-    title: "NUVAIR",
-    image: `${import.meta.env.BASE_URL}images/nuvair/nuvair-cover.jpeg`,
-    date: "2025-11-01",
-    type: "Product Design | Medical Device Design",
-    categories: ["Product Design"],
-    description:
-      "A sustainable dry powder inhaler concept for 2035, developed during a six-week collaborative design project in response to an industry brief issued by Dolmen.",
-    theme: {
-      primary: "#426579",
-      secondary: "#68B4BF",
-      light: "#E7EBEC",
-      dark: "#171D1C",
-      highlight: "#A3AFB2",
-    },
-  },
-
-  {
     id: "nos-nua",
     title: "Nós-Nua",
     image: `${import.meta.env.BASE_URL}images/nos nua/nos-nua-cover.png`,
-    date: "2025-09-01",
+    date: "2025-12-01",
+    period: "February–December 2025",
+    duration: "10 months",
     type: "Commercial Design | Packaging | E-commerce",
     categories: [
       "Product Design",
@@ -149,6 +144,26 @@ export const projects = [
       light: "#F2F2F2",
       dark: "#171D1C",
       highlight: "#E8E8E8",
+    },
+  },
+
+  {
+    id: "nuvair",
+    title: "NUVAIR",
+    image: `${import.meta.env.BASE_URL}images/nuvair/nuvair-cover.jpeg`,
+    date: "2025-11-01",
+    period: "2025",
+    duration: "6 weeks",
+    type: "Product Design | Medical Device Design",
+    categories: ["Product Design"],
+    description:
+      "A sustainable dry powder inhaler concept for 2035, developed during a six-week collaborative design project in response to an industry brief issued by Dolmen.",
+    theme: {
+      primary: "#426579",
+      secondary: "#68B4BF",
+      light: "#E7EBEC",
+      dark: "#171D1C",
+      highlight: "#A3AFB2",
     },
   },
 ];
@@ -175,7 +190,6 @@ export const personalTheme: ProjectTheme = {
 
 /* =========================================
    CHRONOLOGICAL PROJECT ORDER
-   Newest first for the Projects page
    ========================================= */
 
 export const sortedProjects = [...projects].sort((a, b) =>
@@ -184,7 +198,6 @@ export const sortedProjects = [...projects].sort((a, b) =>
 
 /* =========================================
    CURATED HOMEPAGE PROJECTS
-   Equia is the main featured project
    ========================================= */
 
 export const homepageProjectIds = [
@@ -205,3 +218,16 @@ export const homepageProjects = homepageProjectIds
 
 export const getProjectById = (id: string) =>
   projects.find((project) => project.id === id);
+
+/* =========================================
+   DISPLAY DATE
+   Converts stored dates to month and year.
+   ========================================= */
+
+export function formatProjectDate(date: string) {
+  return new Intl.DateTimeFormat("en-IE", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(`${date}T00:00:00Z`));
+}

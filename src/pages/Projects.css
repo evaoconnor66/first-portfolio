@@ -1,192 +1,513 @@
-/* ==================================================
-   08 - PROJECTS PAGE: ALL PROJECTS
+/* =========================================
+   PROJECTS PAGE
+   ========================================= */
 
-   Controls the separate Projects page.
+.projects-page {
+  width: 100%;
+  background: var(--color-background);
+}
 
-   Includes:
-   - Main heading and introduction
-   - Two-column project gallery
-   - Project titles, categories and descriptions
-   - Links to individual project pages
-
-   Works automatically with new projects.
-   ================================================== */
-
-/* Controls the width and spacing of the Projects page */
-:where(.projects-page) .projects-content {
-  width: 88%;
-  max-width: 1400px;
+.projects-page .projects-content {
+  width: 100%;
+  max-width: var(--layout-max-width);
   margin: 0 auto;
-  padding: 80px 0;
+  padding:
+    clamp(32px, 4vw, 56px)
+    var(--layout-gutter)
+    clamp(64px, 8vw, 112px);
+  box-sizing: border-box;
 }
 
-/* Styles the main Projects page heading */
-:where(.projects-page) .projects-intro h1 {
-  font-size: clamp(40px, 5vw, 64px);
+
+/* =========================================
+   01 PAGE INTRODUCTION
+   ========================================= */
+
+.projects-page .projects-intro {
+  margin-bottom: clamp(24px, 3vw, 40px);
+}
+
+.projects-page .projects-handwritten {
+  font-family: var(--font-handwritten);
+  font-size: clamp(26px, 3vw, 40px);
   font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 1.1;
-
-  color: var(--color-text);
-  margin-bottom: 40px;
+  line-height: 1.2;
+  color: var(--color-accent);
+  margin: 0 0 12px 4px;
+  transform: rotate(-3deg);
+  transform-origin: left center;
 }
-/* Highlights "Up To." in raspberry pink */
-:where(.projects-page) .projects-intro h1 span {
+
+.projects-page .projects-intro h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(44px, 6.5vw, 96px);
+  font-weight: 700;
+  letter-spacing: -0.065em;
+  line-height: 1.05;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.projects-page .projects-intro h1 span {
   color: var(--color-accent);
 }
 
-/* Arranges all projects into two columns */
-:where(.projects-page) .projects-list {
-  columns: 2;
-  column-gap: 24px;
-}
-/* ---------- PROJECT IMAGE SHAPES ---------- */
 
-/* Portrait images: shorter, with rounded corners */
-:where(.projects-page, .home-page) .projects-list .project-image-portrait {
-  width: 100%;
-  height: 550px;
-  border-radius: 16px;
-  overflow: hidden;
+/* =========================================
+   02 CATEGORY FILTERS
+   ========================================= */
+
+.projects-category-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 24px;
 }
 
-/* Shows the complete portrait photograph on desktop */
-:where(.projects-page, .home-page) .projects-list .project-image-portrait img {
-  width: auto;
-  max-width: 100%;
-  height: 100%;
-  object-fit: contain;
-  border-radius: 16px;
+.projects-filter {
+  position: relative;
+  isolation: isolate;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color var(--transition-fast);
 }
 
-/* Arranges each project card and prevents it splitting between columns */
-:where(.projects-page) .project-item {
+.projects-filter::before {
+  content: "";
+  position: absolute;
+  inset: 5px 0;
+  z-index: -1;
+  background: var(--color-secondary);
+  border-radius: 3px;
+  opacity: 0;
+  transform: rotate(-2deg) scale(0.95);
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.projects-filter:hover::before {
+  opacity: 0.4;
+  transform: rotate(-2deg) scale(1);
+}
+
+.projects-filter-active {
+  font-weight: 700;
+}
+
+.projects-filter-active::before,
+.projects-filter-active:hover::before {
+  opacity: 1;
+  transform: rotate(-2deg) scale(1);
+}
+
+.projects-filter:focus-visible {
+  outline: 2px solid var(--project-ink);
+  outline-offset: 4px;
+}
+
+
+/* =========================================
+   03 PROJECT LIST INFORMATION
+   ========================================= */
+
+.projects-list-information {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 16px;
+  margin-bottom: clamp(24px, 3vw, 40px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.projects-list-information p {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+
+/* =========================================
+   04 EDITORIAL PROJECT LIST
+   ========================================= */
+
+.projects-editorial-list {
   display: flex;
   flex-direction: column;
+  gap: clamp(48px, 7vw, 96px);
+}
+
+.projects-editorial-item {
+  width: 100%;
   min-width: 0;
-  break-inside: avoid;
-  margin-bottom: 32px;
 }
 
-/* Styles the project title */
-:where(.projects-page) .project-item h2 {
-  font-size: clamp(24px, 2.5vw, 30px);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-
+.projects-editorial-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
   color: var(--color-text);
-  margin: 20px 0 8px;
+  text-decoration: none;
 }
 
-/* Displays the project year and category */
-:where(.projects-page, .project-detail-page) .project-details {
+.projects-editorial-reverse .projects-editorial-link {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+}
+
+.projects-editorial-reverse .projects-editorial-image {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.projects-editorial-reverse .projects-editorial-info {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+
+/* =========================================
+   05 PROJECT IMAGERY
+   ========================================= */
+
+.projects-editorial-image {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 6px;
+  background: transparent;
+}
+
+.projects-editorial-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  transition: transform 450ms ease;
+}
+
+.projects-editorial-portrait img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (hover: hover) {
+  .projects-editorial-link:hover
+  .projects-editorial-image img {
+    transform: scale(1.025);
+  }
+}
+
+
+/* =========================================
+   06 PROJECT INFORMATION
+   ========================================= */
+
+.projects-editorial-info {
+  min-width: 0;
+  padding: 16px 0;
+}
+
+.projects-editorial-date {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--color-muted);
+  margin: 0 0 12px;
+}
+
+.projects-editorial-note {
+  font-family: var(--font-handwritten);
+  font-size: clamp(24px, 2.5vw, 32px);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--project-ink);
+  margin: 0 0 12px;
+  transform: rotate(-3deg);
+  transform-origin: left center;
+}
+
+.projects-editorial-info h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(32px, 4vw, 60px);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+  color: var(--color-text);
+  margin: 0 0 16px;
+  overflow-wrap: break-word;
+}
+
+.projects-editorial-info h2 span {
+  color: var(--card-accent);
+}
+
+.projects-editorial-type {
+  font-family: var(--font-body);
+  font-size: clamp(14px, 1.2vw, 16px);
+  font-weight: 500;
+  line-height: 1.7;
+  color: var(--color-muted);
+  margin: 0 0 24px;
+}
+
+
+/* =========================================
+   07 VIEW PROJECT BUTTON
+   ========================================= */
+
+.projects-view-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 12px 24px;
+  box-sizing: border-box;
+  border: 1px solid var(--color-charcoal);
+  border-radius: 5px;
+  background: var(--color-charcoal);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.projects-editorial-link:hover .projects-view-button,
+.projects-editorial-link:focus-visible .projects-view-button {
+  background: var(--card-light);
+  border-color: var(--color-charcoal);
+  color: var(--color-charcoal);
+}
+
+.projects-editorial-link:focus-visible {
+  outline: 2px solid var(--project-ink);
+  outline-offset: 8px;
+  border-radius: 6px;
+}
+
+.projects-empty {
+  padding: 40px 0;
+  color: var(--color-muted);
+}
+
+
+/* =========================================
+   08 TABLET
+   ========================================= */
+
+@media (max-width: 1000px) {
+
+  .projects-editorial-link {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .projects-editorial-reverse .projects-editorial-link {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  }
+
+  .projects-editorial-info h2 {
+    font-size: clamp(30px, 4vw, 44px);
+  }
+
+  .projects-category-filters {
+    gap: 8px;
+  }
+
+  .projects-filter {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+}
+
+
+/* =========================================
+   09 MOBILE
+   ========================================= */
+
+@media (max-width: 768px) {
+
+  .projects-page .projects-content {
+    padding-top: 32px;
+    padding-bottom: 64px;
+  }
+
+  .projects-page .projects-intro {
+    margin-bottom: 24px;
+  }
+
+  .projects-page .projects-intro h1 {
+    font-size: clamp(44px, 10vw, 72px);
+    line-height: 1.05;
+  }
+
+  .projects-page .projects-handwritten {
+    font-size: 28px;
+  }
+
+  .projects-category-filters {
+    gap: 4px 8px;
+    margin-bottom: 20px;
+  }
+
+  .projects-filter {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+
+  .projects-editorial-list {
+    gap: 48px;
+  }
+
+  .projects-editorial-link,
+  .projects-editorial-reverse .projects-editorial-link {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .projects-editorial-reverse .projects-editorial-image,
+  .projects-editorial-reverse .projects-editorial-info {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .projects-editorial-info {
+    padding: 0;
+  }
+
+  .projects-editorial-info h2 {
+    font-size: clamp(32px, 7vw, 44px);
+    margin-bottom: 12px;
+  }
+
+  .projects-editorial-date {
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+
+  .projects-editorial-type {
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+
+  .projects-editorial-note {
+    font-size: 26px;
+  }
+
+  .projects-editorial-image {
+    border-radius: 4px;
+  }
+
+}
+
+
+/* =========================================
+   10 REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .projects-editorial-image img,
+  .projects-filter,
+  .projects-filter::before,
+  .projects-view-button {
+    transition: none;
+  }
+
+  .projects-editorial-link:hover
+  .projects-editorial-image img {
+    transform: none;
+  }
+
+}
+
+
+/* =========================================
+   11 LEGACY SHARED CASE STUDY STYLES
+
+   Retained until the case study framework
+   is redesigned.
+   ========================================= */
+
+:where(.project-detail-page) .project-details {
   font-size: 14px;
   font-weight: 500;
   letter-spacing: 0.02em;
-
   color: var(--color-accent);
   margin: 0 0 12px;
 }
 
-/* Styles the short project description */
-:where(.projects-page, .project-detail-page) .project-item > p:not(.project-details) {
+:where(.project-detail-page) .project-item > p:not(.project-details) {
   font-size: 16px;
   line-height: 1.7;
-
   color: var(--color-text);
   margin: 0 0 20px;
 }
 
-/* Styles the View Project link as an outlined button */
-:where(.projects-page) .project-link {
-  display: inline-block;
-  align-self: flex-start;
-
-padding: 6px 12px;
-border: 1px solid var(--color-text);
-border-radius: 4px;
-
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--color-text);
-  text-decoration: none;
-
-  transition: all 0.2s ease;
-}
-
-/* Changes the project link to pink on hover */
-:where(.projects-page) .project-link:hover {
-  color: var(--color-accent);
-}
-/* Hides the Read more dropdown on desktop */
-:where(.projects-page) .project-description-mobile {
-  display: none;
-}
-/* Keeps desktop project links minimal */
-@media (min-width: 601px) {
-  :where(.projects-page) .projects-list .project-link {
-    padding: 0;
-    border: none;
-    border-radius: 0;
-  }
-  /* Adds a small arrow after View Project */
-:where(.projects-page) .projects-list .project-link::after {
-  content: "↗";
-  margin-left: 8px;
-  color: var(--color-accent);
-  display: inline-block;
-  transition: transform 0.2s ease;
-}
-
-/* Moves the arrow slightly when hovered */
-:where(.projects-page) .projects-list .project-link:hover::after {
-  transform: translate(3px, -3px);
-}
-}
-/* ---------- PROJECT CATEGORY FILTERS ---------- */
-
-/* Arranges the filter buttons in a row */
-:where(.projects-page) .project-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 28px;
-}
-
-/* Styles each filter button */
-:where(.projects-page) .filter-button {
-  padding: 9px 16px;
-  border: 1px solid var(--color-text);
-  border-radius: 30px;
-
-  background-color: transparent;
-  color: var(--color-text);
-
-  font-family: 'DM Sans', sans-serif;
-  font-size: 13px;
-  font-weight: 600;
-
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-/* Highlights the selected filter in raspberry pink */
-:where(.projects-page, .about-page, .project-detail-page) .filter-button.active {
+:where(.about-page, .project-detail-page) .filter-button.active {
   background-color: var(--color-accent);
   border-color: var(--color-accent);
   color: var(--color-white);
 }
 
-/* Adds a subtle hover effect */
-:where(.projects-page) .filter-button:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
-}
-
-/* Keeps the selected button text white when hovered */
-:where(.projects-page, .about-page, .project-detail-page) .filter-button.active:hover {
+:where(.about-page, .project-detail-page) .filter-button.active:hover {
   color: var(--color-white);
 }
+/* =========================================
+   PORTRAIT IMAGE REFINEMENT
+   ========================================= */
 
+.projects-editorial-portrait {
+  width: fit-content;
+  max-width: 100%;
+  justify-self: start;
+  overflow: hidden;
+  border-radius: 6px;
+  isolation: isolate;
+}
 
+.projects-editorial-reverse .projects-editorial-portrait {
+  justify-self: end;
+}
 
+.projects-editorial-portrait img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: clamp(300px, 32vw, 460px);
+  object-fit: contain;
+  border-radius: 0;
+}
+
+@media (max-width: 768px) {
+
+  .projects-editorial-portrait,
+  .projects-editorial-reverse .projects-editorial-portrait {
+    justify-self: start;
+    border-radius: 4px;
+  }
+
+  .projects-editorial-portrait img {
+    max-height: 360px;
+  }
+
+}

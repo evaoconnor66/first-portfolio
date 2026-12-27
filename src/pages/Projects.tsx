@@ -1,128 +1,179 @@
 import { Link } from "react-router";
 import { useState } from "react";
+import type { CSSProperties } from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import { sortedProjects } from "../data/projects";
+import {
+  sortedProjects,
+  formatProjectDate,
+} from "../data/projects";
 
+/* =========================================
+   PROJECT CATEGORIES
+   ========================================= */
 
+const categories = [
+  "All Projects",
+  "Product Design",
+  "UX/UI & Interactive",
+  "Visual & Creative",
+];
+
+/* =========================================
+   PROJECTS PAGE
+   ========================================= */
 
 function Projects() {
+  const [activeFilter, setActiveFilter] =
+    useState("All Projects");
 
-  // Remembers which project category the visitor selects
-  const [activeFilter, setActiveFilter] = useState("All Projects");
+  const visibleProjects = sortedProjects.filter(
+    (project) =>
+      activeFilter === "All Projects" ||
+      project.categories.includes(activeFilter)
+  );
 
   return (
-
     <div className="projects-page">
- {/* puts my reusable navbar on the projects page */}
-<Navbar />
+      <Navbar />
 
-{/* introduces the projects page */}
-<main className="projects-content">
-  <section className="projects-intro">
-    <p className="section-label">My Work</p>
-  <h1>
-    What I've Been <span>Up To.</span>
-  </h1>
-</section>
+      <main className="projects-content">
 
-{/* Lets visitors filter projects by design category */}
-<div className="project-filters">
+        {/* 01 PAGE INTRODUCTION */}
 
-  {[
-    "All Projects",
-    "Product Design",
-    "UX/UI & Interactive",
-    "Visual & Creative"
-  ].map((category) => (
+        <section className="projects-intro">
+          <p className="projects-handwritten">
+            A little bit of everything...
+          </p>
 
-    <button
-      key={category}
-      type="button"
-      className={
-        activeFilter === category
-          ? "filter-button active"
-          : "filter-button"
-      }
-      onClick={() => setActiveFilter(category)}
-    >
-      {category}
-    </button>
+          <h1>
+            What I've Been Up To<span>.</span>
+          </h1>
+        </section>
 
-  ))}
+        {/* 02 PROJECT FILTERS */}
 
-</div>
-  
-{/* holds all of the projects shown in my portfolio */}
-<section className="projects-list">
+        <div
+          className="projects-category-filters"
+          role="group"
+          aria-label="Filter projects by category"
+        >
+          {categories.map((category) => (
+            <button
+              key={category}
+              type="button"
+              className={`projects-filter ${
+                activeFilter === category
+                  ? "projects-filter-active"
+                  : ""
+              }`}
+              aria-pressed={activeFilter === category}
+              onClick={() => setActiveFilter(category)}
+            >
+              {category}
+            </button>
+          ))}
+        </div>
 
-{/* Creates a card for each project, newest first */}
-{sortedProjects
-  .filter((project) =>
-    activeFilter === "All Projects" ||
-    project.categories.includes(activeFilter)
-  )
-  .map((project) => (
-  <article className="project-item" key={project.id}>
+        <div className="projects-list-information">
+          <p aria-live="polite">
+            {visibleProjects.length}{" "}
+            {visibleProjects.length === 1
+              ? "project"
+              : "projects"}
+          </p>
 
-{/* Clicking the image opens the project page */}
-<Link to={`/projects/${project.id}`}>
-  <div
-  className={`project-image-placeholder ${
-    project.id === "photography-series" ||
-    project.id === "nos-nua"
-      ? "project-image-portrait"
-      : "project-image-landscape"
-  }`}
->
-    {project.image ? (
-      <img
-        src={project.image}
-        alt={`${project.title} project cover`}
-        className="project-cover-image"
-      />
-    ) : (
-      "Image Placeholder"
-    )}
-  </div>
-</Link>
+          <p>Newest first</p>
+        </div>
 
+        {/* 03 EDITORIAL PROJECT LIST */}
 
-    {/* Displays the project title */}
-    <h2>{project.title}</h2>
+        <section
+          className="projects-editorial-list"
+          aria-label="Portfolio projects"
+        >
+          {visibleProjects.map((project, index) => (
+            <article
+              key={project.id}
+              className={`projects-editorial-item ${
+                index % 2 !== 0
+                  ? "projects-editorial-reverse"
+                  : ""
+              }`}
+              style={
+                {
+                  "--card-accent": project.theme.primary,
+                  "--card-light": project.theme.light,
+                  "--card-highlight": project.theme.highlight,
+                } as CSSProperties
+              }
+            >
+              <Link
+                to={`/projects/${project.id}`}
+                className="projects-editorial-link"
+              >
 
-    {/* Displays the completion year and project type */}
-    <p className="project-details">
-      {project.date.slice(0, 4)} | {project.type}
-    </p>
+                {/* PROJECT IMAGE */}
 
-{/* Full description stays visible on desktop */}
-<p className="project-description-desktop">
-  {project.description}
-</p>
+                <div
+                  className={`projects-editorial-image ${
+                    project.id === "photography-series" ||
+                    project.id === "nos-nua"
+                      ? "projects-editorial-portrait"
+                      : "projects-editorial-landscape"
+                  }`}
+                >
+                  <img
+                    src={project.image}
+                    alt={`${project.title} project cover`}
+                    loading={index === 0 ? "eager" : "lazy"}
+                    decoding="async"
+                  />
+                </div>
 
-{/* Expandable description for mobile */}
-<details className="project-description-mobile">
-  <summary>Read more</summary>
-  <p>{project.description}</p>
-</details>
+                {/* PROJECT INFORMATION */}
 
-    {/* Link to the full project page */}
-    <Link
-      to={`/projects/${project.id}`}
-      className="project-link"
-    >
-      View Project
-    </Link>
+                <div className="projects-editorial-info">
+                  <p className="projects-editorial-date">
+                    {formatProjectDate(project.date)}
+                    {" · "}
+                    {project.duration}
+                  </p>
 
-  </article>
-))}
+                  {project.id === "equia" && (
+                    <p className="projects-editorial-note">
+                      Final year design project
+                    </p>
+                  )}
 
-</section>
-</main>
+                  <h2>
+                    {project.title}
+                    <span>.</span>
+                  </h2>
 
-{/* puts my reusable footer at the bottom of the projects page */}
-<Footer />
+                  <p className="projects-editorial-type">
+                    {project.type}
+                  </p>
+
+                  <span className="projects-view-button">
+                    View project
+                  </span>
+                </div>
+
+              </Link>
+            </article>
+          ))}
+        </section>
+
+        {visibleProjects.length === 0 && (
+          <p className="projects-empty">
+            No projects in this category yet.
+          </p>
+        )}
+
+      </main>
+
+      <Footer />
     </div>
   );
 }
