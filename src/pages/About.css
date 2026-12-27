@@ -1,0 +1,618 @@
+/* ==================================================
+   09 - ABOUT PAGE: MY BACKGROUND
+
+   Controls the separate About page.
+
+   Includes:
+   - Main page heading
+   - Personal introduction
+   - Background and experience
+   - Text spacing and typography
+   ================================================== */
+
+/* Controls the width and spacing of the About page */
+:where(.about-page) .about-content {
+  width: 88%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 0;
+
+}
+
+/* Styles the main About page heading */
+:where(.about-page) .about-intro h1 {
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+
+  color: var(--color-text);
+  margin-bottom: 32px;
+}
+
+/* Highlights my name in raspberry pink */
+:where(.about-page) .about-intro h1 span {
+  color: var(--color-accent);
+}
+
+/* Keeps my introduction at a comfortable reading width */
+:where(.about-page) .about-description {
+  max-width: 750px;
+
+  font-size: 18px;
+  line-height: 1.8;
+
+  color: var(--color-text);
+  margin-bottom: 24px;
+}
+
+/* Styles my About page portrait */
+:where(.about-page) .about-portrait {
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 20px;
+  justify-self: center;
+
+}
+
+/* Places my introduction and portrait side by side */
+:where(.about-page) .about-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+/* Stacks my About introduction on smaller screens */
+@media (max-width: 768px) {
+  :where(.about-page) .about-intro {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+/* Styles the skills icons */
+:where(.about-page) .skill-icon {
+  color: var(--color-accent);
+  font-size: 26px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+/* Minimal expandable skills section */
+:where(.about-page) .skill-accordion {
+  border-bottom: 1px solid #DADADA;
+  background: transparent;
+}
+
+/* Creates two columns for the skills dropdowns */
+:where(.about-page) .about-skills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 40px;
+}
+
+/* Software & Tools stretches across both columns */
+:where(.about-page) .about-software {
+  grid-column: 1 / -1;
+}
+
+/* Stacks the skills dropdowns on mobile */
+@media (max-width: 768px) {
+  :where(.about-page) .about-skills {
+    grid-template-columns: 1fr;
+  }
+
+  :where(.about-page) .about-skills > .skill-accordion:first-of-type,
+  :where(.about-page) .about-software {
+    grid-column: 1;
+  }
+}
+
+/* Product Design takes up the full width */
+:where(.about-page) .about-skills > .skill-accordion:first-of-type {
+  grid-column: 1 / -1;
+}
+
+/* Clickable skills heading */
+:where(.about-page) .skill-accordion-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 0;
+  cursor: pointer;
+  list-style: none;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* Hides the browser's default dropdown arrow */
+:where(.about-page) .skill-accordion-heading::-webkit-details-marker {
+  display: none;
+}
+
+/* Pushes our Bootstrap arrow to the right */
+:where(.about-page) .skill-chevron {
+  margin-left: auto;
+  font-size: 18px;
+  color: var(--color-text);
+}
+
+/* Smoothly animates the dropdown arrow */
+:where(.about-page) .skill-chevron {
+  transition: transform 0.25s ease;
+}
+
+/* Rotates the arrow when the dropdown is open */
+:where(.about-page) .skill-accordion[open] .skill-chevron {
+  transform: rotate(180deg);
+}
+
+/* Skills displayed in three flowing columns */
+:where(.about-page) .skill-accordion-list {
+  columns: 3;
+  column-gap: 24px;
+  list-style: none;
+  padding: 0 0 28px;
+  margin: 0;
+}
+
+/* Keep each skill together */
+:where(.about-page) .skill-accordion-list li {
+  break-inside: avoid;
+  margin-bottom: 16px;
+}
+
+/* Individual skills */
+:where(.about-page) .skill-accordion-list li {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+/* Skills displayed in one column on mobile */
+@media (max-width: 768px) {
+  :where(.about-page) .skill-accordion-list {
+    columns: 1;
+  }
+
+  :where(.about-page) .skill-accordion-list li {
+    margin-bottom: 12px;
+  }
+}
+
+/* Software and Tools section */
+:where(.about-page) .about-software {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 64px;
+}
+
+/* Software section heading */
+:where(.about-page) .about-software > h3 {
+  grid-column: 1 / -1;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Mobile software layout */
+@media (max-width: 768px) {
+  :where(.about-page) .about-software {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-top: 48px;
+  }
+}
+/* Software category headings */
+:where(.about-page) .software-category h4 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 24px;
+  color: var(--color-text);
+}
+
+/* Raspberry accent underneath software headings */
+:where(.about-page) .software-category h4::after {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 3px;
+  background-color: var(--color-accent);
+  border-radius: 3px;
+  margin-top: 12px;
+}
+
+/* Removes bullets and default spacing */
+:where(.about-page) .software-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Spacing between each software */
+:where(.about-page) .software-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 20px;
+  font-size: 16px;
+  color: var(--color-text);
+}
+
+/* Proficiency level */
+:where(.about-page) .software-level {
+  font-size: 13px;
+  color: #777777;
+}
+
+/* Software category numbers */
+:where(.about-page) .software-number {
+  display: block;
+  color: var(--color-accent);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+/* Stronger About page section headings */
+:where(.about-page) .about-skills > h2,
+:where(.about-page) .about-software > h3,
+:where(.about-page) .about-journey > h2 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(30px, 3.5vw, 42px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+/* Raspberry accent underneath main About headings */
+:where(.about-page) .about-skills > h2::after,
+:where(.about-page) .about-software > h3::after,
+:where(.about-page) .about-journey > h2::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 4px;
+  background-color: var(--color-accent);
+  border-radius: 4px;
+  margin-top: 16px;
+}
+
+/* Subtle sage background for Software & Tools */
+:where(.about-page) .about-software {
+  background-color: #E9EFEC;
+  border-radius: 20px;
+  padding: 40px;
+}
+
+
+/* =========================================
+   MY JOURNEY SO FAR — TIMELINE
+   ========================================= */
+
+/* Creates space around my journey section */
+:where(.about-page) .about-journey {
+  margin-top: 100px;
+  padding-bottom: 80px;
+}
+
+/* Holds all the timeline milestones */
+:where(.about-page) .journey-timeline {
+  position: relative;
+  margin-top: 50px;
+}
+
+/* Creates the vertical timeline line */
+:where(.about-page) .journey-timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background-color: var(--color-accent);
+  transform: translateX(-50%);
+}
+
+/* Each milestone takes up one row */
+:where(.about-page) .journey-item {
+  position: relative;
+  width: 50%;
+  box-sizing: border-box;
+  padding: 0 50px 45px 0;
+}
+
+/* Places odd milestones on the left */
+:where(.about-page) .journey-item:nth-child(odd) {
+  margin-left: 0;
+  text-align: right;
+}
+
+/* Places even milestones on the right */
+:where(.about-page) .journey-item:nth-child(even) {
+  margin-left: 50%;
+  padding: 0 0 45px 50px;
+  text-align: left;
+}
+
+/* Creates a raspberry dot for each milestone */
+:where(.about-page) .journey-item::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: -7px;
+  width: 14px;
+  height: 14px;
+  background-color: var(--color-accent);
+  border: 3px solid var(--color-background);
+  border-radius: 50%;
+  box-sizing: border-box;
+  z-index: 1;
+}
+
+/* Moves the dots to the left edge of right-hand milestones */
+:where(.about-page) .journey-item:nth-child(even)::before {
+  right: auto;
+  left: -7px;
+}
+
+/* Graduation cap icon for completed BSc degree */
+:where(.about-page) .journey-graduation::before {
+  content: "\F6FD";
+  font-family: "bootstrap-icons";
+  font-size: 23px;
+  color: var(--color-accent);
+  background-color: var(--color-background);
+  border: none;
+  border-radius: 0;
+  width: 28px;
+  height: 28px;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Centres the graduation cap on the timeline */
+:where(.about-page) .journey-graduation:nth-child(even)::before {
+  left: -14px;
+}
+
+/* Award ribbon for BD Medical Scholarship */
+:where(.about-page) .journey-award::before {
+  content: "\F153";
+  font-family: "bootstrap-icons";
+  font-size: 23px;
+  color: var(--color-accent);
+  background-color: var(--color-background);
+  border: none;
+  border-radius: 0;
+  width: 28px;
+  height: 28px;
+  top: 0;
+  right: -14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Briefcase icon for Nós-Nua industry placement */
+:where(.about-page) .journey-placement::before {
+  content: "\F1CC";
+  font-family: "bootstrap-icons";
+  font-size: 23px;
+  color: var(--color-accent);
+  background-color: var(--color-background);
+  border: none;
+  border-radius: 0;
+  width: 28px;
+  height: 28px;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Centres the briefcase on the timeline */
+:where(.about-page) .journey-placement:nth-child(even)::before {
+  left: -14px;
+}
+
+/* Timeline dates */
+:where(.about-page) .journey-year {
+  display: block;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-accent);
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+
+/* Timeline milestone headings */
+:where(.about-page) .journey-content h3 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--color-text);
+  margin: 0 0 8px;
+}
+
+/* University and organisation names */
+:where(.about-page) .journey-location {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-muted);
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+
+/* Timeline descriptions */
+:where(.about-page) .journey-description {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--color-text);
+  margin: 0;
+}
+
+/* Compact styling for shorter achievements */
+:where(.about-page) .journey-item-small {
+  padding-bottom: 25px;
+}
+
+/* Mobile timeline layout */
+@media (max-width: 768px) {
+  /* Keep every timeline milestone left-aligned on mobile */
+:where(.about-page) .journey-item:nth-child(odd),
+:where(.about-page) .journey-item:nth-child(even) {
+  text-align: left;
+}
+  :where(.about-page) .journey-timeline::before {
+    left: 7px;
+    transform: none;
+    
+  }
+
+  :where(.about-page) .journey-item,
+  :where(.about-page) .journey-item:nth-child(even) {
+    width: 100%;
+    margin-left: 0;
+    padding: 0 0 40px 35px;
+    text-align: left;
+  }
+
+  :where(.about-page) .journey-item::before,
+  :where(.about-page) .journey-item:nth-child(even)::before {
+    left: 1px;
+    right: auto;
+  }
+
+  :where(.about-page) .journey-item-small {
+    padding-bottom: 25px;
+  }
+}
+/* Extra space between portrait and skills on mobile */
+@media (max-width: 768px) {
+  :where(.about-page) .about-skills {
+    margin-top: 48px;
+  }
+}
+
+/* =========================================
+   ABOUT PAGE — EXPLORE MY WORK
+   ========================================= */
+
+/* Full-width charcoal section */
+:where(.about-page) .about-cta {
+  width: 100%;
+  background-color: var(--color-charcoal);
+  padding: 60px 0;
+}
+
+/* Aligns the content with the rest of the website */
+:where(.about-page) .about-cta-content {
+  width: 88%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Small raspberry label */
+:where(.about-page) .about-cta-label {
+  display: block;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--color-accent);
+  margin-bottom: 20px;
+}
+
+/* Main Explore My Work heading */
+:where(.about-page) .about-cta h2 {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  color: var(--color-white);
+  margin: 0 0 24px;
+}
+
+/* Short description underneath */
+:where(.about-page) .about-cta p {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #D5D5D5;
+  max-width: 600px;
+  margin: 0 0 32px;
+}
+
+/* Places the CTA buttons side by side */
+:where(.about-page) .about-cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* Shared button styling */
+:where(.about-page) .about-cta-buttons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+/* Raspberry View Projects button */
+:where(.about-page) .about-cta-primary {
+  background-color: var(--color-accent);
+  color: var(--color-white);
+}
+
+/* Outlined Contact Me button */
+:where(.about-page) .about-cta-secondary {
+  background-color: transparent;
+  color: var(--color-white);
+  border: 1px solid var(--color-white);
+}
+
+/* Raspberry button turns white on hover */
+:where(.about-page) .about-cta-primary:hover {
+  background-color: var(--color-white);
+  color: var(--color-charcoal);
+}
+
+/* White outlined button turns raspberry on hover */
+:where(.about-page) .about-cta-secondary:hover {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-white);
+}
+
+
+/* Makes keyboard navigation visible */
+:where(.about-page) .about-cta-buttons a:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+
+
+

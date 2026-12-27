@@ -1,0 +1,373 @@
+/* ---------- MOBILE HOMEPAGE HERO ---------- */
+
+/* Adjusts the homepage introduction for phones */
+@media (max-width: 600px) {
+
+  /* Reduces the space around the hero */
+  :where(.home-page, .project-detail-page) .hero {
+    padding: 60px 20px;
+  }
+
+  /* Makes the main name heading fit smaller screens */
+  :where(.home-page, .project-detail-page) .hero h1 {
+    font-size: clamp(48px, 12vw, 72px);
+    line-height: 1.05;
+  }
+
+  /* Prevents the introduction text becoming too wide */
+  :where(.home-page) .hero-text {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Keeps the description readable */
+  .hero-description {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+}
+
+/* ---------- MOBILE SELECTED WORK GALLERY ---------- */
+
+/* Adjusts project cards for smaller screens */
+@media (max-width: 600px) {
+
+  /* Reduces spacing around the Selected Work section */
+  :where(.home-page) .featured-projects {
+    padding: 60px 20px;
+  }
+
+  /* Changes the gallery from two columns to one */
+  :where(.home-page) .project-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+/* Removes the staggered layout used on desktop */
+:where(.home-page) .project-column-right {
+  padding-top: 0;
+}
+
+  /* Makes project cards fit the phone screen */
+  :where(.home-page) .featured-card {
+    width: 100%;
+  }
+
+  /* Keeps project images within their cards */
+  :where(.home-page, .projects-page, .project-detail-page) .project-cover-image {
+    width: 100%;
+    height: auto;
+  }
+
+  /* Reduces the space underneath project images */
+  :where(.home-page, .project-detail-page) .project-info {
+    padding-top: 12px;
+  }
+}
+
+/* ---------- MOBILE ABOUT PREVIEW ---------- */
+
+/* Adjusts the homepage About section for phones */
+@media (max-width: 600px) {
+
+  /* Reduces spacing and aligns content to the left */
+  :where(.home-page) .about-preview {
+  padding: 60px 20px;
+  text-align: left;
+  align-items: flex-start;
+  }
+
+  /* Makes the heading fit comfortably on mobile */
+  :where(.home-page) .about-preview h2 {
+    font-size: clamp(32px, 8vw, 48px);
+    line-height: 1.2;
+  }
+
+  /* Keeps the About link easy to read and tap */
+  :where(.home-page) .text-link {
+    font-size: 16px;
+  }
+}
+
+/* ---------- MOBILE HOMEPAGE CONTACT ---------- */
+
+/* Adjusts the homepage contact section for phones */
+@media (max-width: 600px) {
+
+  /* Reduces spacing around the contact section */
+  :where(.home-page) .contact-cta {
+    padding: 60px 20px;
+    text-align: center;
+  }
+
+  /* Makes the main heading fit smaller screens */
+  :where(.home-page) .contact-cta h2 {
+    font-size: clamp(32px, 8vw, 48px);
+    line-height: 1.2;
+  }
+
+  /* Adjusts the smaller contact heading */
+  :where(.home-page) .contact-cta h3 {
+    font-size: 20px;
+    line-height: 1.4;
+  }
+
+  /* Prevents long email addresses overflowing */
+  :where(.home-page) .contact-email {
+    display: inline-block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    font-size: clamp(16px, 4.5vw, 22px);
+  }
+
+  /* Keeps the contact button within the screen */
+  .contact-button {
+    max-width: 100%;
+    text-align: center;
+  }
+}
+
+/* ---------- MOBILE PROJECTS PAGE ---------- */
+
+/* Adjusts the main Projects page for phones */
+@media (max-width: 600px) {
+
+  /* Keeps the Projects page comfortable on phones */
+  :where(.projects-page) .projects-content {
+  width: 100%;
+  padding: 60px 20px;
+  }
+
+  /* Makes the page heading fit smaller screens */
+  :where(.projects-page) .projects-intro h1 {
+    font-size: clamp(36px, 9vw, 52px);
+    line-height: 1.1;
+  }
+
+/* Displays projects in one vertical column on mobile */
+:where(.projects-page) .projects-list {
+  columns: 1;
+}
+
+  /* Keeps each project within the screen */
+  :where(.projects-page) .project-item {
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 20px;
+  }
+
+/* Makes project titles more compact on phones */
+:where(.projects-page) .project-item h2 {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+/* Makes project categories smaller */
+:where(.projects-page, .project-detail-page) .project-details {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Makes project descriptions easier to read */
+:where(.projects-page, .project-detail-page) .project-item > p:not(.project-details) {
+  font-size: 14px;
+  line-height: 1.6;
+}
+/* Adds subtle movement when hovering over project images */
+:where(.home-page, .projects-page) .projects-list .project-image-placeholder {
+  transition: transform 0.3s ease;
+}
+
+/* Gently lifts the image when hovered */
+:where(.home-page, .projects-page) .projects-list .project-item a:hover .project-image-placeholder {
+  transform: translateY(-6px);
+}
+/* Makes project filters more compact on phones */
+:where(.projects-page) .project-filters {
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+/* Reduces the size of the filter buttons */
+:where(.projects-page) .filter-button {
+  padding: 8px 12px;
+  font-size: 11px;
+  }
+
+/* Makes portrait images fill their rounded containers on mobile */
+:where(.home-page, .projects-page) .projects-list .project-image-portrait img {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+  }
+  /* Hides the full project description on mobile */
+:where(.projects-page) .project-description-desktop {
+  display: none;
+}
+
+/* Shows the expandable description on mobile */
+:where(.projects-page) .project-description-mobile {
+  display: block;
+  margin-bottom: 20px;
+}
+
+/* Styles the Read more text in charcoal */
+:where(.projects-page) .project-description-mobile summary {
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Keeps the dropdown arrow raspberry pink */
+:where(.projects-page) .project-description-mobile summary::marker {
+  color: var(--color-accent);
+}
+
+/* Styles the description when expanded */
+:where(.projects-page) .project-description-mobile p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-top: 12px;
+  }
+}
+/* ---------- MOBILE ABOUT PAGE ---------- */
+
+/* Adjusts the About page for phones */
+@media (max-width: 600px) {
+
+  /* Keeps the About page comfortable on phones */
+  :where(.about-page) .about-content {
+  width: 100%;
+  padding: 60px 20px;
+  }
+
+  /* Makes the main About heading fit smaller screens */
+  :where(.about-page) .about-intro h1 {
+    font-size: clamp(36px, 9vw, 52px);
+    line-height: 1.1;
+  }
+
+  /* Keeps the About description comfortable to read */
+  :where(.about-page) .about-description {
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 100%;
+  }
+}
+
+/* ---------- MOBILE CONTACT PAGE ---------- */
+
+/* Adjusts the Contact page for phones */
+@media (max-width: 600px) {
+
+ /* Keeps the Contact page comfortable on phones */
+  :where(.contact-page) .contact-content {
+  width: 100%;
+  padding: 60px 20px;
+  }
+
+  /* Makes the main heading fit smaller screens */
+  :where(.contact-page) .contact-intro h1 {
+    font-size: clamp(36px, 9vw, 52px);
+    line-height: 1.1;
+  }
+
+  /* Keeps the introduction text readable */
+  :where(.contact-page) .contact-intro > p:last-child {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* Allows contact links to fit smaller screens */
+  .contact-links {
+    max-width: 100%;
+  }
+
+  /* Prevents long email addresses or links overflowing */
+  .contact-links a {
+    overflow-wrap: anywhere;
+  }
+}
+
+
+/* ---------- MOBILE FOOTER ---------- */
+
+/* Adjusts the footer for phones */
+@media (max-width: 600px) {
+
+  /* Stacks footer content vertically */
+  .footer {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 20px;
+    padding: 32px 20px;
+  }
+
+  /* Centres the footer links and allows wrapping */
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  /* Keeps the copyright text readable */
+  .footer p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+}
+
+
+/* ---------- MOBILE INDIVIDUAL PROJECT PAGES ---------- */
+
+/* Adjusts all project case studies for phones */
+@media (max-width: 600px) {
+
+  
+  /* Keeps all project case studies comfortable on phones */
+  :where(.project-detail-page) .project-detail-content {
+  width: 100%;
+  padding: 60px 20px;
+  }
+
+  /* Makes project titles fit smaller screens */
+  :where(.project-detail-page) .project-detail-intro h1 {
+    font-size: clamp(36px, 9vw, 52px);
+    line-height: 1.1;
+    overflow-wrap: break-word;
+  }
+
+  /* Keeps project introduction text readable */
+  :where(.project-detail-page) .project-detail-intro > p:last-child {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* Keeps main project images within the screen */
+  :where(.project-detail-page) .project-detail-image img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Reduces spacing between case-study sections */
+  :where(.project-detail-page) .project-overview,
+  :where(.project-detail-page) .project-process,
+  :where(.project-detail-page) .project-outcome {
+    margin-top: 48px;
+    margin-bottom: 48px;
+  }
+}
+/* Temporary message for unfinished project case studies */
+.project-coming-soon {
+  text-align: center;
+  font-size: 16px;
+  color: #777;
+  font-style: italic;
+  margin: 30px 0 50px;
+}
+

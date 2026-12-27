@@ -1,0 +1,218 @@
+/* ==================================================
+   10 - CONTACT PAGE: GET IN TOUCH
+
+   Includes:
+   - Full-height page layout
+   - Two-column introduction and contact card
+   - Location and availability
+   - Interactive contact links
+   - Closing design statement
+   - Mobile responsiveness
+   ================================================== */
+
+/* Keeps the footer at the bottom of the page */
+.contact-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Controls the overall content width and spacing */
+:where(.contact-page) .contact-content {
+  flex: 1;
+  width: 88%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 80px 0 50px;
+}
+
+/* Creates the two-column layout */
+:where(.contact-page) .contact-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+  gap: 60px;
+}
+
+/* Main Contact page heading */
+:where(.contact-page) .contact-intro h1 {
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  color: var(--color-text);
+  margin-bottom: 24px;
+}
+/* Highlights part of my Contact page heading in pink */
+:where(.contact-page) .contact-intro h1 span {
+  color: var(--color-accent);
+}
+
+/* Introduction paragraph */
+:where(.contact-page) .contact-description {
+  max-width: 550px;
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--color-text);
+  margin-bottom: 32px;
+}
+
+/* Location and availability information */
+:where(.contact-page) .contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--color-text);
+}
+
+:where(.contact-page) .contact-info p {
+  margin: 0;
+}
+
+/* Arranges the green dot beside the text */
+:where(.contact-page) .contact-availability {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Green availability indicator */
+:where(.contact-page) .availability-dot {
+  width: 9px;
+  height: 9px;
+  background-color: #6D9B7A;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* White contact card */
+:where(.contact-page) .contact-card {
+  background-color: var(--color-white);
+  padding: 28px;
+  border-radius: 16px;
+  border: 1px solid #e5e5e5;
+  min-width: 0;
+}
+
+/* Contact card heading */
+:where(.contact-page) .contact-card h2 {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0 0 16px;
+}
+
+/* Individual clickable contact rows */
+:where(.contact-page) .contact-method {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 0;
+  border-bottom: 1px solid #e5e5e5;
+  color: var(--color-text);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+/* Removes the final divider */
+:where(.contact-page) .contact-method:last-child {
+  border-bottom: none;
+  padding-bottom: 8px;
+}
+
+/* Contact method titles */
+:where(.contact-page) .contact-method h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+
+/* Contact method descriptions */
+:where(.contact-page) .contact-method p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #666666;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Contact icons matching my footer icons */
+:where(.contact-page) .contact-icon {
+  color: var(--color-charcoal);
+  flex-shrink: 0;
+  transition: color 0.2s ease;
+}
+
+/* Interactive hover effects */
+:where(.contact-page) .contact-method:hover {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+/* Changes the contact icon to pink on hover */
+:where(.contact-page) .contact-method:hover .contact-icon {
+  color: var(--color-accent);
+}
+
+/* Closing design statement */
+:where(.contact-page, .home-page) .contact-statement {
+  margin-top: 80px;
+  padding-top: 32px;
+  border-top: 1px solid #dddddd;
+  text-align: center;
+}
+
+:where(.contact-page, .home-page) .contact-statement p {
+  font-size: 18px;
+  font-style: italic;
+  color: #666666;
+}
+
+/* My personal handwritten signature */
+:where(.contact-page) .contact-signature {
+  display: block;
+  width: 300px;
+  max-width: 100%;
+  height: auto;
+  margin-top: 10px;
+}
+
+/* Mobile and tablet responsiveness */
+@media (max-width: 768px) {
+
+  :where(.contact-page) .contact-content {
+    padding: 50px 0 40px;
+  }
+
+  :where(.contact-page) .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  :where(.contact-page) .contact-intro h1 {
+    font-size: 40px;
+  }
+
+  :where(.contact-page) .contact-description {
+    font-size: 16px;
+  }
+
+  :where(.contact-page) .contact-card {
+    padding: 24px;
+  }
+
+  :where(.contact-page, .home-page) .contact-statement {
+    margin-top: 40px;
+    padding-top: 24px;
+  }
+
+  :where(.contact-page, .home-page) .contact-statement p {
+    font-size: 16px;
+  }
+}
+
+
+

@@ -1,0 +1,376 @@
+/* ==================================================
+   11 - INDIVIDUAL PROJECT PAGES: SHARED STYLES
+
+   Controls the layout of every project case study.
+
+   Includes:
+   - Project title and introduction
+   - Main project image or video
+   - Overview, process and outcome
+   - Back to Projects navigation
+
+   Individual projects have their own CSS sections.
+   ================================================== */
+
+/* Controls the width and spacing of project pages */
+:where(.project-detail-page) .project-detail-content {
+  width: 88%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 80px 0;
+}
+
+/* Styles the main project title */
+:where(.project-detail-page) .project-detail-intro h1 {
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+
+  color: var(--color-text);
+  margin-bottom: 24px;
+}
+
+/* Styles the introduction underneath the title */
+:where(.project-detail-page) .project-detail-intro > p:last-child {
+  max-width: 750px;
+  font-size: 18px;
+  line-height: 1.7;
+
+  color: var(--color-text);
+  margin-bottom: 48px;
+}
+
+/* Creates the main image or video area */
+:where(.project-detail-page) .project-detail-image {
+  width: 100%;
+  height: auto;
+  margin-bottom: 64px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: var(--color-white);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Keeps images within the main project area */
+:where(.project-detail-page) .project-detail-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Adds spacing between the main case study sections */
+:where(.project-detail-page) .project-overview,
+:where(.project-detail-page) .project-process,
+:where(.project-detail-page) .project-outcome {
+  margin-bottom: 48px;
+}
+
+/* Styles the headings in each case study section */
+:where(.project-detail-page) .project-overview h2,
+:where(.project-detail-page) .project-process h2,
+:where(.project-detail-page) .project-outcome h2 {
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+
+  color: var(--color-text);
+  margin-bottom: 16px;
+}
+
+/* Styles the paragraphs in each case study section */
+:where(.project-detail-page) .project-overview p,
+:where(.project-detail-page) .project-process p,
+:where(.project-detail-page) .project-outcome p {
+  max-width: 750px;
+  font-size: 17px;
+  line-height: 1.7;
+
+  color: var(--color-text);
+  margin: 0;
+}
+
+/* Styles the link back to the Projects page */
+:where(.project-detail-page) .back-to-projects {
+  display: inline-block;
+  margin-bottom: 40px;
+
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-text);
+
+  transition: color 0.2s ease;
+}
+
+/* Changes the back link to pink when hovered over */
+:where(.project-detail-page) .back-to-projects:hover {
+  color: var(--project-ink);
+}
+/* ---------- REUSABLE PROJECT SUMMARY ---------- */
+
+/* Arranges project information into four equal columns */
+:where(.project-detail-page) .project-quick-info {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 30px;
+  padding: 30px 0;
+  margin: 40px 0;
+  border-top: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Styles the small raspberry category labels */
+:where(.project-detail-page) .project-info-item span {
+  color: var(--project-ink);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Styles the information underneath each label */
+:where(.project-detail-page) .project-info-item p {
+  color: var(--color-text);
+  font-size: 16px;
+  font-weight: 500;
+  margin: 8px 0 0;
+  line-height: 1.5;
+}
+
+/* Changes the summary to two columns on mobile */
+@media (max-width: 768px) {
+  :where(.project-detail-page) .project-quick-info {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin: 25px 0;
+    padding: 24px 0;
+  }
+
+  :where(.project-detail-page) .project-info-item p {
+    font-size: 14px;
+  }
+}
+/* ---------- REUSABLE PROJECT OVERVIEW ---------- */
+
+/* Creates two equal columns for the project overview */
+:where(.project-detail-page) .project-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 80px;
+  margin: 50px 0;
+}
+
+/* Small pink section labels */
+:where(.project-detail-page) .project-section-label {
+  color: var(--project-ink);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Overview headings */
+:where(.project-detail-page) .project-overview-item h2 {
+  font-size: 28px;
+  margin: 12px 0 20px;
+}
+
+/* Overview paragraphs */
+:where(.project-detail-page) .project-overview-item p {
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+/* Removes the default bullet points */
+:where(.project-detail-page) .project-contribution-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Styles each contribution */
+:where(.project-detail-page) .project-contribution-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: 16px;
+}
+
+/* Adds pink checkmarks */
+:where(.project-detail-page) .project-contribution-list li::before {
+  content: "✓";
+  color: var(--project-ink);
+  font-weight: 600;
+}
+
+/* Stacks the sections on mobile */
+@media (max-width: 768px) {
+  :where(.project-detail-page) .project-overview-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    margin: 30px 0;
+  }
+
+  :where(.project-detail-page) .project-overview-item h2 {
+    font-size: 24px;
+  }
+}
+/* ---------- REUSABLE PROJECT OUTCOME ---------- */
+
+/* Creates spacing around the featured outcome */
+:where(.project-detail-page) .project-featured-outcome {
+  margin: 50px 0;
+  padding: 40px 0;
+  border-top: 1px solid #ddd;
+}
+
+/* Matches the other project headings */
+:where(.project-detail-page) .project-featured-outcome h2 {
+  font-size: 28px;
+  margin: 12px 0 20px;
+}
+
+/* Keeps the outcome description readable */
+:where(.project-detail-page) .project-featured-outcome > p {
+  max-width: 800px;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* Styles the photograph caption */
+:where(.project-detail-page) .project-featured-outcome .project-outcome-caption {
+  max-width: 100%;
+  text-align: center;
+  font-size: 13px;
+  color: #666;
+}
+
+/* Adjusts spacing and headings on mobile */
+@media (max-width: 768px) {
+  :where(.project-detail-page) .project-featured-outcome {
+    margin: 30px 0;
+    padding: 25px 0;
+  }
+
+  :where(.project-detail-page) .project-featured-outcome h2 {
+    font-size: 24px;
+  }
+}
+/* ---------- REUSABLE PROJECT DOCUMENTATION INTRO ---------- */
+
+/* Creates a clear transition into the project documentation */
+:where(.project-detail-page) .project-documentation-intro {
+  border-top: 1px solid #ddd;
+  padding-top: 30px;
+  margin-top: -20px;
+  margin-bottom: 30px;
+}
+
+/* Matches the other project section headings */
+:where(.project-detail-page) .project-documentation-intro h2 {
+  font-size: 28px;
+  margin: 12px 0 20px;
+}
+
+/* Keeps the introduction readable */
+:where(.project-detail-page) .project-documentation-intro p {
+  max-width: 750px;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* Adjusts the documentation introduction on mobile */
+@media (max-width: 768px) {
+  :where(.project-detail-page) .project-documentation-intro {
+    padding-top: 25px;
+  }
+
+  :where(.project-detail-page) .project-documentation-intro h2 {
+    font-size: 24px;
+  }
+}
+/* ---------- REUSABLE PROJECT BLOG DROPDOWNS ---------- */
+
+/* Creates a subtle divider between expandable sections */
+:where(.project-detail-page) .project-blog {
+  border-bottom: 1px solid #ddd;
+}
+
+/* Arranges the clickable heading and arrow */
+:where(.project-detail-page) .project-blog-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+/* Removes the browser's default dropdown arrow */
+:where(.project-detail-page) .project-blog-heading::-webkit-details-marker {
+  display: none;
+}
+
+/* Styles the blog title */
+:where(.project-detail-page) .project-blog .project-blog-heading h3 {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+
+/* Styles the short blog description */
+:where(.project-detail-page) .project-blog .project-blog-heading p {
+  font-size: 14px;
+  color: #666;
+  margin: 0;
+}
+
+/* Styles the custom dropdown arrow */
+:where(.project-detail-page) .project-blog-chevron {
+  color: var(--project-ink);
+  font-size: 20px;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+/* Rotates the arrow when the blog is expanded */
+:where(.project-detail-page) .project-blog[open] .project-blog-chevron {
+  transform: rotate(180deg);
+}
+
+/* Adds spacing around the expanded blog content */
+:where(.project-detail-page) .project-blog-content {
+  padding: 16px 0 40px;
+}
+
+/* Adjusts the blog headings for mobile */
+@media (max-width: 768px) {
+  :where(.project-detail-page) .project-blog .project-blog-heading h3 {
+    font-size: 18px;
+  }
+}
+
+
+/* ==================================================
+   12 - NÓS-NUA PROJECT: CASE STUDY
+
+   Controls any styling unique to my Nós-Nua project.
+
+   Shared project layouts are already controlled
+   by Section 11.
+
+   Additional styling can be added here as the
+   case study develops.
+   ================================================== */
+
+
+

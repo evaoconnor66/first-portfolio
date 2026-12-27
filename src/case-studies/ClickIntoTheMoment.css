@@ -1,0 +1,149 @@
+/* ==================================================
+   16 - CLICK INTO THE MOMENT: CASE STUDY
+
+   Controls styling unique to my video production project.
+
+   Includes:
+   - Main promotional video
+   - Storyboard and production images
+   - Developed film photographs
+   - Featured outcome gallery
+   - Academic blog entries
+   - Responsive and mobile styling
+
+   Shared project styling is in Section 11.
+   ================================================== */
+
+
+/* ---------- VIDEO DISPLAY ---------- */
+
+/* Keeps the project video centred and within the page */
+:where(.project-detail-page) .project-video {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  margin: 24px auto;
+  border-radius: 12px;
+}
+
+/* Removes extra margins inside the main video container */
+:where(.project-detail-page) .project-detail-image .project-video {
+  margin: 0 auto;
+}
+
+/* Removes the white background behind the video */
+:where(.project-detail-page) .project-detail-image:has(.project-video) {
+  background-color: transparent;
+}
+
+
+/* ---------- VIDEO PROCESS IMAGES ---------- */
+
+/* Keeps planning images smaller and centred */
+:where([data-project="click-into-the-moment"]) .video-process-image {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  margin: 24px auto 48px;
+  border-radius: 12px;
+}
+
+/* Keeps the portrait storyboard compact */
+:where([data-project="click-into-the-moment"]) .video-storyboard-image {
+  max-width: 500px;
+}
+
+/* Styles the credit underneath the storyboard */
+:where([data-project="click-into-the-moment"]) .video-image-caption {
+  max-width: 500px;
+  margin: -24px auto 48px;
+  font-size: 13px;
+  color: #666;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* Keeps behind-the-scenes photographs compact */
+:where([data-project="click-into-the-moment"]) .video-behind-scenes-image {
+  max-width: 500px;
+}
+
+
+/* ---------- BLOG FILM PHOTO GALLERY ---------- */
+
+/* Arranges the blog photographs into two columns */
+:where([data-project="click-into-the-moment"]) .video-film-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 900px;
+  margin: 32px auto 48px;
+}
+
+/* Keeps the film photographs consistently sized */
+:where([data-project="click-into-the-moment"]) .video-film-grid img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+
+
+/* ---------- FEATURED OUTCOME GALLERY ---------- */
+
+/* Displays the featured photographs in one compact row */
+:where([data-project="click-into-the-moment"]) .project-featured-outcome .video-film-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 100%;
+  margin: 30px auto;
+}
+
+
+/* ---------- ACADEMIC BLOG STYLING ---------- */
+
+/* Separates the two video production blog entries */
+:where(.project-detail-page) .video-blog-divider {
+  border: none;
+  border-top: 1px solid #dedbd7;
+  margin: 64px 0 48px;
+}
+
+/* Adds spacing between blog headings */
+:where([data-project="click-into-the-moment"]) .video-project h3 {
+  margin-top: 36px;
+  margin-bottom: 16px;
+}
+
+/* Makes longer paragraphs easier to read */
+:where([data-project="click-into-the-moment"]) .video-project p {
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+
+/* ---------- VIDEO PROJECT MOBILE STYLES ---------- */
+
+@media (max-width: 768px) {
+
+/* Keeps the video within the screen */
+:where(.project-detail-page) .project-video,
+:where(.project-detail-page) .project-detail-image .project-video {
+  max-width: 100%;
+  height: auto;
+}
+
+  /* Displays featured photographs in two columns */
+  :where([data-project="click-into-the-moment"]) .project-featured-outcome .video-film-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+}
+
+
+
+

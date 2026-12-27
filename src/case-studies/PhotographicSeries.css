@@ -1,0 +1,173 @@
+/* ==================================================
+   15 - PHOTOGRAPHY PROJECT: CASE STUDY
+
+   Controls the layout of my photography project.
+
+   Includes:
+   - Individual photographs
+   - Numbered photography stages
+   - Camera settings and editing headings
+   - Pink accent lines
+
+   All photography-specific styling stays here.
+   ================================================== */
+
+/* ---------- PHOTOGRAPHY DOCUMENTATION ---------- */
+
+/* Arranges the documentation into three columns */
+:where([data-project="photography-series"]) .photography-detail-columns {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr 1.2fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* Styles all three documentation headings */
+:where([data-project="photography-series"]) .photography-creative h4,
+:where([data-project="photography-series"]) .photography-settings h4,
+:where([data-project="photography-series"]) .photography-editing h4 {
+  position: relative;
+  font-size: 18px;
+  padding-bottom: 14px;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+/* Creates a short pink line underneath each heading */
+:where([data-project="photography-series"]) .photography-creative h4::after,
+:where([data-project="photography-series"]) .photography-settings h4::after,
+:where([data-project="photography-series"]) .photography-editing h4::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 90px;
+  height: 3px;
+  background-color: var(--color-accent);
+  border-radius: 2px;
+}
+
+/* Keeps the documentation text readable */
+:where([data-project="photography-series"]) .photography-detail-columns p {
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Stacks the documentation columns on mobile */
+@media (max-width: 768px) {
+  :where([data-project="photography-series"]) .photography-detail-columns {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+}
+/* ---------- PHOTOGRAPHY COLLECTION GALLERY ---------- */
+
+/* Displays the three photographs in equal columns */
+:where([data-project="photography-series"]) .photography-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+  margin: 40px 0 60px;
+}
+
+/* Keeps each photograph and its information together */
+:where([data-project="photography-series"]) .photography-card {
+  min-width: 0;
+}
+
+/* Gives the photographs consistent proportions */
+:where([data-project="photography-series"]) .photography-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+
+/* Styles the photograph titles */
+:where([data-project="photography-series"]) .photography-card h3 {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 8px 0;
+}
+
+/* Styles the short photography descriptions */
+:where([data-project="photography-series"]) .photography-card p {
+  font-size: 15px;
+  color: #666;
+  margin: 0;
+}
+
+/* Stacks the photographs vertically on mobile */
+@media (max-width: 768px) {
+  :where([data-project="photography-series"]) .photography-gallery {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin: 30px 0;
+  }
+}
+/* ---------- PHOTOGRAPHY DROPDOWN BUTTONS ---------- */
+
+/* Creates a rounded button with a pink outline */
+:where([data-project="photography-series"]) .photography-explore-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 10px 20px;
+  background: transparent;
+  border: 1px solid var(--color-accent);
+  border-radius: 30px;
+  color: var(--project-ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Fills the button pink when hovered or opened */
+:where([data-project="photography-series"]) .photography-explore-button:hover,
+:where([data-project="photography-series"]) .photography-explore-button[aria-expanded="true"] {
+  background-color: var(--color-accent);
+  color: var(--project-on-accent);
+}
+/* ---------- RESPONSIVE PHOTOGRAPHY LAYOUT ---------- */
+
+/* Keeps all three photographs in the first row on desktop */
+:where([data-project="photography-series"]) .photography-gallery > .photography-card {
+  grid-row: 1;
+}
+
+:where([data-project="photography-series"]) .photography-card-1 {
+  grid-column: 1;
+}
+
+:where([data-project="photography-series"]) .photography-card-2 {
+  grid-column: 2;
+}
+
+:where([data-project="photography-series"]) .photography-card-3 {
+  grid-column: 3;
+}
+
+/* Displays the selected documentation across the full second row */
+:where([data-project="photography-series"]) .photography-gallery > .photography-stage {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  min-width: 0;
+  margin: 0;
+}
+
+/* Places documentation directly below its photograph on mobile */
+@media (max-width: 768px) {
+  :where([data-project="photography-series"]) .photography-gallery > .photography-card,
+  :where([data-project="photography-series"]) .photography-gallery > .photography-stage {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+

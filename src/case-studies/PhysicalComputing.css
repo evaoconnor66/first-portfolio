@@ -1,0 +1,475 @@
+/* =========================================
+   PHYSICAL COMPUTING CASE STUDY
+========================================= */
+
+:where([data-project="physical-computing"]) .pc-process {
+  --pc-green: var(--project-secondary);
+  --pc-sand: #9B805D;
+  --pc-text: #171D1C;
+  --pc-muted: #68716E;
+}
+
+:where([data-project="physical-computing"]) .pc-process section {
+  min-width: 0;
+}
+
+:where([data-project="physical-computing"]) .pc-process section > p {
+  max-width: 100%;
+}
+
+:where([data-project="physical-computing"]) .pc-process figure {
+  margin: 0;
+  min-width: 0;
+}
+
+:where([data-project="physical-computing"]) .pc-process figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+:where([data-project="physical-computing"]) .pc-process figcaption {
+  margin-top: 12px;
+  color: var(--pc-muted);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+:where([data-project="physical-computing"]) .pc-caption {
+  margin-top: 16px;
+  color: var(--pc-muted);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+:where([data-project="physical-computing"]) .pc-subheading {
+  margin-top: 40px;
+  margin-bottom: 16px;
+  font-size: 1.5rem;
+}
+
+
+/* Shared image galleries */
+
+:where([data-project="physical-computing"]) .pc-gallery-two,
+:where([data-project="physical-computing"]) .pc-gallery-three {
+  display: grid;
+  align-items: start;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+:where([data-project="physical-computing"]) .pc-gallery-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+:where([data-project="physical-computing"]) .pc-gallery-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+:where([data-project="physical-computing"]) .pc-gallery-two img,
+:where([data-project="physical-computing"]) .pc-gallery-three img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+
+/* Shared video styling */
+
+:where([data-project="physical-computing"]) .pc-process video {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #272827;
+}
+
+:where([data-project="physical-computing"]) .pc-feature-video {
+  max-width: 1000px;
+  margin: 32px auto 0 !important;
+}
+
+:where([data-project="physical-computing"]) .pc-feature-video video {
+  max-height: 650px;
+}
+
+:where([data-project="physical-computing"]) .pc-video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 28px;
+  margin-top: 28px;
+}
+
+:where([data-project="physical-computing"]) .pc-video-item {
+  min-width: 0;
+}
+
+:where([data-project="physical-computing"]) .pc-video-item video {
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+}
+
+:where([data-project="physical-computing"]) .pc-video-item h3 {
+  margin: 16px 0 8px;
+  font-size: 1.2rem;
+}
+
+:where([data-project="physical-computing"]) .pc-video-item p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+:where([data-project="physical-computing"]) .pc-portrait-video {
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto !important;
+}
+
+:where([data-project="physical-computing"]) .pc-portrait-video video {
+  max-height: 560px;
+  width: 100%;
+  object-fit: contain;
+}
+
+
+/* Expandable supporting content */
+
+:where([data-project="physical-computing"]) .pc-expandable {
+  margin-top: 24px;
+  margin-bottom: 24px;
+}
+
+:where([data-project="physical-computing"]) .pc-expandable summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 22px;
+  border-radius: 10px;
+  background: var(--pc-green);
+  color: var(--pc-text);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  transition: background 0.2s ease;
+}
+
+:where([data-project="physical-computing"]) .pc-expandable summary::-webkit-details-marker {
+  display: none;
+}
+
+:where([data-project="physical-computing"]) .pc-expandable summary::after {
+  content: "+";
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+:where([data-project="physical-computing"]) .pc-expandable[open] summary::after {
+  content: "−";
+}
+
+:where([data-project="physical-computing"]) .pc-expandable summary:hover {
+  background: #94A9A0;
+}
+
+:where([data-project="physical-computing"]) .pc-expandable summary:focus-visible {
+  outline: 2px solid var(--pc-text);
+  outline-offset: 4px;
+}
+
+:where([data-project="physical-computing"]) .pc-expandable-content {
+  padding: 12px 0 20px;
+}
+
+:where([data-project="physical-computing"]) .pc-concept .pc-gallery-three img {
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+}
+
+
+/* 02 Interaction design */
+
+:where([data-project="physical-computing"]) .pc-interaction-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin: 36px 0;
+}
+
+:where([data-project="physical-computing"]) .pc-interaction-number {
+  display: block;
+  color: var(--pc-sand);
+  font-size: 2.2rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+:where([data-project="physical-computing"]) .pc-interaction-grid h3 {
+  margin: 14px 0 10px;
+  font-size: 1.25rem;
+}
+
+:where([data-project="physical-computing"]) .pc-interaction-grid p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+:where([data-project="physical-computing"]) .pc-interaction-media {
+  display: grid;
+  grid-template-columns: 0.8fr 1.4fr;
+  gap: 48px;
+  align-items: center;
+  margin-top: 40px;
+}
+
+:where([data-project="physical-computing"]) .pc-interaction-media h3 {
+  margin: 0 0 16px;
+  font-size: 1.5rem;
+}
+
+:where([data-project="physical-computing"]) .pc-interaction-media figure {
+  margin-top: 24px;
+}
+
+
+/* 03 Technical development */
+
+:where([data-project="physical-computing"]) .pc-system-flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin: 36px 0;
+}
+
+:where([data-project="physical-computing"]) .pc-system-flow span {
+  display: block;
+  color: var(--pc-sand);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+:where([data-project="physical-computing"]) .pc-system-flow h3 {
+  font-size: 1.1rem;
+  margin: 0 0 8px;
+}
+
+:where([data-project="physical-computing"]) .pc-system-flow p {
+  color: var(--pc-muted);
+  font-size: 0.9rem;
+  margin: 0;
+  line-height: 1.6;
+}
+
+:where([data-project="physical-computing"]) .pc-hardware-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 48px;
+  align-items: center;
+  margin-top: 40px;
+}
+
+:where([data-project="physical-computing"]) .pc-hardware-layout figure img {
+  max-height: 520px;
+  object-fit: contain;
+}
+
+:where([data-project="physical-computing"]) .pc-hardware-layout h3 {
+  margin: 0 0 16px;
+  font-size: 1.5rem;
+}
+
+:where([data-project="physical-computing"]) .pc-hardware-gallery {
+  margin-top: 36px;
+}
+
+:where([data-project="physical-computing"]) .pc-hardware-gallery figure img {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+:where([data-project="physical-computing"]) .pc-diagram-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 28px;
+  align-items: start;
+}
+
+:where([data-project="physical-computing"]) .pc-diagram-grid figure img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  border-radius: 0;
+}
+
+
+/* 04 Experimentation */
+
+:where([data-project="physical-computing"]) .pc-documentation-layout {
+  display: grid;
+  grid-template-columns: 0.65fr 1.35fr;
+  gap: 32px;
+  align-items: start;
+  margin-top: 32px;
+}
+
+:where([data-project="physical-computing"]) .pc-documentation-layout figure img {
+  max-height: 600px;
+  object-fit: contain;
+}
+
+
+/* 05 Physical installation */
+
+:where([data-project="physical-computing"]) .pc-installation-layout {
+  display: grid;
+  grid-template-columns: 0.8fr 1.4fr;
+  align-items: center;
+  gap: 48px;
+  margin-top: 32px;
+}
+
+:where([data-project="physical-computing"]) .pc-installation-layout h3 {
+  margin-bottom: 16px;
+}
+
+:where([data-project="physical-computing"]) .pc-testing-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+:where([data-project="physical-computing"]) .pc-testing-list span {
+  color: var(--pc-text);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+:where([data-project="physical-computing"]) .pc-version-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  margin: 36px 0 24px;
+}
+
+:where([data-project="physical-computing"]) .pc-version-number {
+  display: block;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--pc-sand);
+}
+
+:where([data-project="physical-computing"]) .pc-version-grid h3 {
+  margin: 16px 0 10px;
+  font-size: 1.3rem;
+}
+
+:where([data-project="physical-computing"]) .pc-version-grid p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+
+/* 06 Final outcome */
+
+:where([data-project="physical-computing"]) .pc-outcome .pc-feature-video {
+  margin-top: 32px !important;
+}
+
+
+/* 07 Reflection */
+
+:where([data-project="physical-computing"]) .pc-reflection-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  margin-top: 28px;
+}
+
+:where([data-project="physical-computing"]) .pc-reflection-grid h3 {
+  margin: 0 0 12px;
+}
+
+:where([data-project="physical-computing"]) .pc-reflection-grid p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  :where([data-project="physical-computing"]) .pc-interaction-media,
+  :where([data-project="physical-computing"]) .pc-hardware-layout,
+  :where([data-project="physical-computing"]) .pc-installation-layout {
+    gap: 28px;
+  }
+
+  :where([data-project="physical-computing"]) .pc-system-flow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  :where([data-project="physical-computing"]) .pc-gallery-three,
+  :where([data-project="physical-computing"]) .pc-interaction-grid {
+    gap: 18px;
+  }
+}
+
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  :where([data-project="physical-computing"]) .pc-gallery-two,
+  :where([data-project="physical-computing"]) .pc-gallery-three,
+  :where([data-project="physical-computing"]) .pc-video-grid,
+  :where([data-project="physical-computing"]) .pc-interaction-grid,
+  :where([data-project="physical-computing"]) .pc-interaction-media,
+  :where([data-project="physical-computing"]) .pc-hardware-layout,
+  :where([data-project="physical-computing"]) .pc-diagram-grid,
+  :where([data-project="physical-computing"]) .pc-documentation-layout,
+  :where([data-project="physical-computing"]) .pc-installation-layout,
+  :where([data-project="physical-computing"]) .pc-version-grid,
+  :where([data-project="physical-computing"]) .pc-reflection-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  :where([data-project="physical-computing"]) .pc-system-flow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  :where([data-project="physical-computing"]) .pc-subheading {
+    margin-top: 32px;
+    font-size: 1.3rem;
+  }
+
+  :where([data-project="physical-computing"]) .pc-expandable summary {
+    padding: 16px;
+    font-size: 0.9rem;
+  }
+
+  :where([data-project="physical-computing"]) .pc-portrait-video {
+    max-width: 300px;
+  }
+
+  :where([data-project="physical-computing"]) .pc-hardware-gallery figure img {
+    max-height: 440px;
+    object-fit: contain;
+  }
+
+  :where([data-project="physical-computing"]) .pc-feature-video {
+    margin-top: 24px !important;
+  }
+}
+
+

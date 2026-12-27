@@ -1,0 +1,47 @@
+/* =========================================
+   GLOBAL PROJECT THEME SYSTEM
+   ========================================= */
+
+/* Default personal website theme */
+
+/* Reusable project colour utilities */
+
+.theme-text {
+  color: var(--project-ink);
+}
+
+.theme-background {
+  background-color: var(--project-light);
+}
+
+.theme-highlight {
+  background-color: var(--project-highlight);
+  color: var(--color-text);
+}
+
+.theme-border {
+  border-color: var(--project-primary);
+}
+
+.theme-dark {
+  background-color: var(--project-dark);
+  color: var(--color-white);
+}
+
+/* Project-specific handwritten details */
+
+.theme-annotation {
+  font-family: var(--font-handwritten);
+  color: var(--project-ink);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* Project-specific text selection */
+
+html:not([data-theme="personal"]) ::selection {
+  background-color: var(--project-highlight);
+  color: var(--color-text);
+}
+
+

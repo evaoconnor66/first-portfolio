@@ -1,0 +1,192 @@
+/* ==================================================
+   08 - PROJECTS PAGE: ALL PROJECTS
+
+   Controls the separate Projects page.
+
+   Includes:
+   - Main heading and introduction
+   - Two-column project gallery
+   - Project titles, categories and descriptions
+   - Links to individual project pages
+
+   Works automatically with new projects.
+   ================================================== */
+
+/* Controls the width and spacing of the Projects page */
+:where(.projects-page) .projects-content {
+  width: 88%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 80px 0;
+}
+
+/* Styles the main Projects page heading */
+:where(.projects-page) .projects-intro h1 {
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+
+  color: var(--color-text);
+  margin-bottom: 40px;
+}
+/* Highlights "Up To." in raspberry pink */
+:where(.projects-page) .projects-intro h1 span {
+  color: var(--color-accent);
+}
+
+/* Arranges all projects into two columns */
+:where(.projects-page) .projects-list {
+  columns: 2;
+  column-gap: 24px;
+}
+/* ---------- PROJECT IMAGE SHAPES ---------- */
+
+/* Portrait images: shorter, with rounded corners */
+:where(.projects-page, .home-page) .projects-list .project-image-portrait {
+  width: 100%;
+  height: 550px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* Shows the complete portrait photograph on desktop */
+:where(.projects-page, .home-page) .projects-list .project-image-portrait img {
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 16px;
+}
+
+/* Arranges each project card and prevents it splitting between columns */
+:where(.projects-page) .project-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  break-inside: avoid;
+  margin-bottom: 32px;
+}
+
+/* Styles the project title */
+:where(.projects-page) .project-item h2 {
+  font-size: clamp(24px, 2.5vw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+
+  color: var(--color-text);
+  margin: 20px 0 8px;
+}
+
+/* Displays the project year and category */
+:where(.projects-page, .project-detail-page) .project-details {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+
+  color: var(--color-accent);
+  margin: 0 0 12px;
+}
+
+/* Styles the short project description */
+:where(.projects-page, .project-detail-page) .project-item > p:not(.project-details) {
+  font-size: 16px;
+  line-height: 1.7;
+
+  color: var(--color-text);
+  margin: 0 0 20px;
+}
+
+/* Styles the View Project link as an outlined button */
+:where(.projects-page) .project-link {
+  display: inline-block;
+  align-self: flex-start;
+
+padding: 6px 12px;
+border: 1px solid var(--color-text);
+border-radius: 4px;
+
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+
+  transition: all 0.2s ease;
+}
+
+/* Changes the project link to pink on hover */
+:where(.projects-page) .project-link:hover {
+  color: var(--color-accent);
+}
+/* Hides the Read more dropdown on desktop */
+:where(.projects-page) .project-description-mobile {
+  display: none;
+}
+/* Keeps desktop project links minimal */
+@media (min-width: 601px) {
+  :where(.projects-page) .projects-list .project-link {
+    padding: 0;
+    border: none;
+    border-radius: 0;
+  }
+  /* Adds a small arrow after View Project */
+:where(.projects-page) .projects-list .project-link::after {
+  content: "↗";
+  margin-left: 8px;
+  color: var(--color-accent);
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+/* Moves the arrow slightly when hovered */
+:where(.projects-page) .projects-list .project-link:hover::after {
+  transform: translate(3px, -3px);
+}
+}
+/* ---------- PROJECT CATEGORY FILTERS ---------- */
+
+/* Arranges the filter buttons in a row */
+:where(.projects-page) .project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+/* Styles each filter button */
+:where(.projects-page) .filter-button {
+  padding: 9px 16px;
+  border: 1px solid var(--color-text);
+  border-radius: 30px;
+
+  background-color: transparent;
+  color: var(--color-text);
+
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Highlights the selected filter in raspberry pink */
+:where(.projects-page, .about-page, .project-detail-page) .filter-button.active {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-white);
+}
+
+/* Adds a subtle hover effect */
+:where(.projects-page) .filter-button:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* Keeps the selected button text white when hovered */
+:where(.projects-page, .about-page, .project-detail-page) .filter-button.active:hover {
+  color: var(--color-white);
+}
+
+
+

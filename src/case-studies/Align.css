@@ -1,0 +1,494 @@
+/* =========================================
+   ALIGN CASE STUDY
+========================================= */
+
+:where([data-project="align"]) .align-process {
+  --align-green: var(--project-secondary);
+  --align-iris: #7772C6;
+  --align-text: #171D1C;
+  --align-muted: #68716E;
+}
+
+:where([data-project="align"]) .align-process section {
+  min-width: 0;
+}
+
+:where([data-project="align"]) .align-process section > p {
+  max-width: 100%;
+}
+
+:where([data-project="align"]) .align-process figure {
+  margin: 0;
+  min-width: 0;
+}
+
+:where([data-project="align"]) .align-process figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+:where([data-project="align"]) .align-process figcaption {
+  margin-top: 12px;
+  color: var(--align-muted);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+:where([data-project="align"]) .align-process figcaption h3 {
+  color: var(--align-text);
+  margin: 0 0 8px;
+}
+
+:where([data-project="align"]) .align-process figcaption p {
+  margin: 0;
+}
+
+:where([data-project="align"]) .align-subheading {
+  margin-top: 48px;
+  margin-bottom: 16px;
+  font-size: 1.5rem;
+}
+
+:where([data-project="align"]) .align-caption {
+  margin-top: 14px;
+  font-size: 0.85rem;
+  color: var(--align-muted);
+  line-height: 1.6;
+}
+
+
+/* 01 Introduction */
+
+:where([data-project="align"]) .align-intro-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 48px;
+  align-items: center;
+  margin-top: 24px;
+}
+
+:where([data-project="align"]) .align-intro-grid p {
+  max-width: 100%;
+}
+
+:where([data-project="align"]) .align-brand-intro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+
+:where([data-project="align"]) .align-brand-intro img {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+}
+
+:where([data-project="align"]) .align-system-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 36px;
+}
+
+:where([data-project="align"]) .align-system-grid figure img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+}
+
+:where([data-project="align"]) .align-system-grid figcaption {
+  margin-top: 18px;
+}
+
+:where([data-project="align"]) .align-system-grid figcaption h3 {
+  font-size: 1.3rem;
+}
+
+:where([data-project="align"]) .align-system-grid figcaption p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+
+/* Shared image galleries */
+
+:where([data-project="align"]) .align-gallery-two,
+:where([data-project="align"]) .align-gallery-three {
+  display: grid;
+  gap: 24px;
+  align-items: start;
+  margin-top: 28px;
+}
+
+:where([data-project="align"]) .align-gallery-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+:where([data-project="align"]) .align-gallery-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+:where([data-project="align"]) .align-gallery-two img,
+:where([data-project="align"]) .align-gallery-three img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+:where([data-project="align"]) .align-gallery-three figcaption {
+  text-transform: none;
+}
+
+
+/* Expandable supporting content */
+
+:where([data-project="align"]) .align-expandable {
+  margin-top: 28px;
+  margin-bottom: 24px;
+}
+
+:where([data-project="align"]) .align-expandable summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 22px;
+  border-radius: 10px;
+  background: var(--align-green);
+  color: var(--align-text);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  transition: background 0.2s ease;
+}
+
+:where([data-project="align"]) .align-expandable summary::-webkit-details-marker {
+  display: none;
+}
+
+:where([data-project="align"]) .align-expandable summary::after {
+  content: "+";
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+:where([data-project="align"]) .align-expandable[open] summary::after {
+  content: "−";
+}
+
+:where([data-project="align"]) .align-expandable summary:hover {
+  background: #94A9A0;
+}
+
+:where([data-project="align"]) .align-expandable summary:focus-visible {
+  outline: 2px solid var(--align-text);
+  outline-offset: 4px;
+}
+
+:where([data-project="align"]) .align-expandable-content {
+  padding: 12px 0 20px;
+}
+
+:where([data-project="align"]) .align-credit {
+  margin-top: 24px;
+  color: var(--align-muted);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+
+/* 03 Evaluation and redesign */
+
+:where([data-project="align"]) .align-principles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 48px;
+  margin: 32px 0;
+}
+
+:where([data-project="align"]) .align-principles-grid h3 {
+  margin: 8px 0;
+  font-size: 1.2rem;
+}
+
+:where([data-project="align"]) .align-principles-grid p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+:where([data-project="align"]) .align-concept-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  margin: 36px 0;
+  padding: 28px 0;
+}
+
+:where([data-project="align"]) .align-concept-score {
+  display: block;
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--align-iris);
+}
+
+:where([data-project="align"]) .align-concept-comparison h3 {
+  margin: 14px 0 8px;
+  font-size: 1.3rem;
+}
+
+:where([data-project="align"]) .align-concept-comparison p {
+  margin: 0;
+}
+
+
+/* 04 Physical product development */
+
+:where([data-project="align"]) .align-feature-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  align-items: center;
+  gap: 40px;
+  margin: 40px 0;
+}
+
+:where([data-project="align"]) .align-feature-list {
+  display: grid;
+  gap: 22px;
+}
+
+:where([data-project="align"]) .align-feature-list p {
+  margin: 6px 0 0;
+  line-height: 1.7;
+}
+
+:where([data-project="align"]) .align-physical .align-gallery-three figure img {
+  object-fit: contain;
+}
+
+:where([data-project="align"]) .align-physical .align-expandable-content figcaption {
+  text-transform: capitalize;
+}
+
+
+/* 05 Digital experience */
+
+:where([data-project="align"]) .align-digital-development {
+  align-items: center;
+}
+
+:where([data-project="align"]) .align-video-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 28px;
+  margin-top: 28px;
+}
+
+:where([data-project="align"]) .align-video-item {
+  min-width: 0;
+}
+
+:where([data-project="align"]) .align-video-item video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #272827;
+}
+
+:where([data-project="align"]) .align-video-item h3 {
+  font-size: 1.2rem;
+  margin: 16px 0 8px;
+}
+
+:where([data-project="align"]) .align-video-item p {
+  margin: 0;
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+
+/* 06 Testing and refinement */
+
+:where([data-project="align"]) .align-testing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+  margin: 36px 0;
+}
+
+:where([data-project="align"]) .align-version {
+  display: block;
+  font-size: 2.8rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--align-iris);
+}
+
+:where([data-project="align"]) .align-testing-grid h3 {
+  margin: 14px 0 8px;
+}
+
+:where([data-project="align"]) .align-version-date {
+  color: var(--align-muted);
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+}
+
+:where([data-project="align"]) .align-testing-result {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  align-items: center;
+  gap: 36px;
+  padding: 32px 0;
+  margin: 24px 0;
+}
+
+:where([data-project="align"]) .align-testing-number {
+  display: block;
+  font-size: clamp(3rem, 6vw, 5rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--align-iris);
+}
+
+:where([data-project="align"]) .align-testing-result h3 {
+  margin: 12px 0 0;
+}
+
+:where([data-project="align"]) .align-testing-result p {
+  margin: 0;
+  line-height: 1.8;
+}
+
+:where([data-project="align"]) .align-evaluation-image {
+  max-width: 100%;
+  margin: 24px auto 0 !important;
+}
+
+
+/* 07 Final outcome */
+
+:where([data-project="align"]) .align-final-hero {
+  margin-top: 32px !important;
+}
+
+:where([data-project="align"]) .align-final-hero img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+:where([data-project="align"]) .align-final-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px 16px;
+}
+
+:where([data-project="align"]) .align-final-brand img {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+}
+
+
+/* 08 Reflection */
+
+:where([data-project="align"]) .align-reflection-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  margin-top: 28px;
+}
+
+:where([data-project="align"]) .align-reflection-grid h3 {
+  margin: 0 0 12px;
+}
+
+:where([data-project="align"]) .align-reflection-grid p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  :where([data-project="align"]) .align-intro-grid,
+  :where([data-project="align"]) .align-feature-layout {
+    gap: 28px;
+  }
+
+  :where([data-project="align"]) .align-gallery-three {
+    gap: 16px;
+  }
+
+  :where([data-project="align"]) .align-principles-grid,
+  :where([data-project="align"]) .align-testing-grid,
+  :where([data-project="align"]) .align-reflection-grid {
+    gap: 28px;
+  }
+}
+
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  :where([data-project="align"]) .align-intro-grid,
+  :where([data-project="align"]) .align-system-grid,
+  :where([data-project="align"]) .align-gallery-two,
+  :where([data-project="align"]) .align-gallery-three,
+  :where([data-project="align"]) .align-principles-grid,
+  :where([data-project="align"]) .align-concept-comparison,
+  :where([data-project="align"]) .align-feature-layout,
+  :where([data-project="align"]) .align-video-grid,
+  :where([data-project="align"]) .align-testing-grid,
+  :where([data-project="align"]) .align-testing-result,
+  :where([data-project="align"]) .align-reflection-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  :where([data-project="align"]) .align-brand-intro {
+    padding: 24px 0;
+  }
+
+  :where([data-project="align"]) .align-brand-intro img {
+    max-width: 180px;
+  }
+
+  :where([data-project="align"]) .align-subheading {
+    margin-top: 32px;
+    font-size: 1.3rem;
+  }
+
+  :where([data-project="align"]) .align-expandable summary {
+    padding: 16px;
+    font-size: 0.9rem;
+  }
+
+  :where([data-project="align"]) .align-concept-comparison,
+  :where([data-project="align"]) .align-testing-result {
+    padding: 16px 0;
+  }
+
+  :where([data-project="align"]) .align-final-brand {
+    padding: 32px 16px 8px;
+  }
+
+  :where([data-project="align"]) .align-final-brand img {
+    max-width: 160px;
+  }
+}
+
+
+

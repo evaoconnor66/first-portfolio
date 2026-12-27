@@ -1,0 +1,416 @@
+/* ==================================================
+   03 - HOMEPAGE: HERO SECTION
+
+   Controls the first section of my homepage.
+   Includes my name, introduction and pink dot.
+   ================================================== */
+
+/* Creates the main introduction area */
+:where(.home-page, .project-detail-page) .hero {
+  width: 100%;
+  min-height: 440px;
+  padding: 48px 6% 64px;
+
+  display: flex;
+  align-items: center;
+
+  background-color: var(--color-background);
+}
+
+/* Controls the width of the text inside the hero */
+:where(.home-page) .hero-text {
+  width: 100%;
+  max-width: 1000px;
+}
+
+/* Small pink introduction above my name */
+:where(.home-page) .hero-intro {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--color-accent);
+  margin-bottom: 16px;
+}
+
+/* Main EVA O'CONNOR heading */
+:where(.home-page, .project-detail-page) .hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+
+  /* Adjusts the heading size to fit different screens */
+  font-size: clamp(3rem, 8vw, 8rem);
+
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+
+  color: var(--color-text);
+  margin-bottom: 28px;
+}
+
+/* Keeps the first name and surname on separate lines */
+:where(.home-page) .hero-first-name,
+:where(.home-page) .hero-last-name {
+  display: block;
+}
+
+/* Pink full stop after my name */
+:where(.home-page) .hero-dot {
+  color: var(--color-accent);
+  font-size: 1.6em;
+  margin-left: 0.08em;
+}
+
+/* Short description underneath my name */
+:where(.home-page) .hero-description {
+  max-width: 620px;
+  font-size: 19px;
+  line-height: 1.7;
+  color: var(--color-text);
+  margin: 0;
+}
+
+
+/* ==================================================
+   04 - HOMEPAGE: SELECTED WORK
+
+   Displays my most recent portfolio projects.
+
+   Includes:
+   - Two-column staggered gallery
+   - Project image containers
+   - Project titles and categories
+   - Hover effects
+
+   Designed to work with any portfolio project.
+   ================================================== */
+
+/* Adds spacing around the Selected Work section */
+:where(.home-page) .featured-projects {
+  padding: 64px 6% 80px;
+}
+
+/* Styles the Selected Work heading */
+:where(.home-page) .featured-projects h2 {
+  font-size: clamp(32px, 4vw, 42px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+  margin-bottom: 40px;
+}
+
+/* Arranges the projects into two columns */
+:where(.home-page) .project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 32px;
+  row-gap: 32px;
+}
+
+/* Stacks projects vertically within each column */
+:where(.home-page) .project-column {
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+  min-width: 0;
+}
+
+/* Moves the right column down for a staggered layout */
+:where(.home-page) .project-column-right {
+  padding-top: 100px;
+}
+
+/* Keeps featured cards within one grid column */
+:where(.home-page) .featured-card {
+  grid-column: span 1;
+}
+
+/* Controls the container around each project image */
+:where(.home-page, .projects-page) .project-image-placeholder {
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: transparent;
+  border-radius: 16px;
+}
+
+/* Displays images at their original proportions */
+:where(.home-page, .projects-page, .project-detail-page) .project-cover-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+/* Controls the container around each featured project image */
+:where(.home-page, .projects-page) .featured-projects .project-image-placeholder {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: transparent;
+  border-radius: 16px;
+}
+
+/* Displays landscape images at their original proportions */
+:where(.home-page, .projects-page) .featured-projects .project-image-landscape {
+  height: auto;
+  aspect-ratio: auto;
+}
+
+/* Limits the height of portrait images */
+:where(.home-page, .projects-page) .featured-projects .project-image-portrait {
+  height: 550px;
+  aspect-ratio: auto;
+}
+
+/* Displays landscape images at full column width */
+:where(.home-page, .projects-page, .project-detail-page) .featured-projects .project-cover-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 16px;
+}
+
+/* Preserves the original proportions of portrait images */
+:where(.home-page, .projects-page) .featured-projects .project-image-portrait img {
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 16px;
+}
+
+/* Adds a smooth animation to project cards */
+:where(.home-page) .project-card {
+  transition: transform 0.3s ease;
+}
+
+/* Slightly lifts project cards when hovered over */
+:where(.home-page) .project-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Adds spacing between project images and information */
+:where(.home-page, .project-detail-page) .project-info {
+  padding-top: 16px;
+}
+
+/* Small label showing the project category */
+:where(.home-page) .project-type {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--color-accent);
+  margin: 0 0 8px;
+}
+
+/* Styles the title underneath each project image */
+:where(.home-page, .project-detail-page) .project-info h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(24px, 2.5vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+  margin: 0 0 8px;
+}
+
+/* Small status text underneath the project title */
+:where(.home-page) .project-status {
+  font-size: 14px;
+  color: var(--color-text);
+  opacity: 0.65;
+  margin: 0;
+}
+/* Homepage portrait images on mobile */
+@media (max-width: 768px) {
+  :where(.home-page, .projects-page) .featured-projects .project-image-portrait {
+    height: auto;
+  }
+
+  :where(.home-page, .projects-page) .featured-projects .project-image-portrait img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 400px;
+    object-fit: contain;
+    border-radius: 16px;
+  }
+}
+
+/* ==================================================
+   05 - HOMEPAGE: ABOUT PREVIEW
+
+   Controls the "Beyond the portfolio" section.
+
+   Includes:
+   - Dark background
+   - Pink accent line
+   - Introduction heading
+   - Link to my About page
+   ================================================== */
+
+/* Creates the dark introduction section */
+:where(.home-page) .about-preview {
+  width: 100%;
+  padding: 64px 8% 80px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+
+  background-color: var(--color-charcoal);
+  color: var(--color-white);
+}
+
+/* Creates the short pink line above the introduction */
+:where(.home-page) .about-preview::before {
+  content: "";
+  display: block;
+
+  width: 80px;
+  height: 3px;
+
+  background-color: var(--color-accent);
+  border-radius: 2px;
+  margin-bottom: 32px;
+}
+
+/* Small pink label introducing the section */
+:where(.home-page, .projects-page, .contact-page, .project-detail-page) .section-label {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--color-accent);
+  margin: 0 0 16px;
+}
+
+/* Main heading in the About Preview */
+:where(.home-page) .about-preview h2 {
+  max-width: 750px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(32px, 3.5vw, 52px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+
+  color: var(--color-white);
+  margin-bottom: 28px;
+}
+
+/* Highlights selected words in pink */
+:where(.home-page) .about-highlight {
+  color: var(--color-accent);
+}
+
+/* Styles the link to my full About page */
+:where(.home-page) .text-link {
+  display: inline-block;
+
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-white);
+
+  transition: color 0.2s ease;
+}
+
+/* Changes the link to pink when hovered over */
+:where(.home-page) .text-link:hover {
+  color: var(--color-accent);
+}
+
+/* ==================================================
+   06 - HOMEPAGE: CONTACT SECTION
+
+   Controls the "Get In Touch" section.
+
+   Includes:
+   - Dark background
+   - Large pink heading
+   - Clickable email address
+   - Contact button
+   ================================================== */
+
+/* Creates the dark contact section */
+:where(.home-page) .contact-cta {
+  width: 100%;
+  padding: 80px 8%;
+
+  background-color: var(--color-charcoal);
+  color: var(--color-white);
+}
+
+/* Small introductory heading */
+:where(.home-page) .contact-cta h2 {
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 500;
+  line-height: 1.2;
+
+  color: var(--color-white);
+  margin-bottom: 16px;
+}
+
+/* Large pink contact heading */
+:where(.home-page) .contact-cta h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(48px, 6vw, 88px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+
+  color: var(--color-accent);
+  margin-bottom: 32px;
+}
+
+/* Styles the clickable email address */
+:where(.home-page) .contact-email {
+  display: inline-block;
+
+  font-size: clamp(20px, 2.5vw, 30px);
+  font-weight: 400;
+
+  color: var(--color-white);
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 6px;
+
+  transition: color 0.3s ease;
+}
+
+/* Changes the email to pink when hovered over */
+:where(.home-page) .contact-email:hover {
+  color: var(--color-accent);
+}
+
+/* Styles the button linking to my Contact page */
+:where(.home-page) .contact-button {
+  display: inline-block;
+  padding: 14px 24px;
+
+  background-color: var(--color-accent);
+  color: var(--color-white);
+
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+
+  transition: background-color 0.2s ease,
+              transform 0.2s ease;
+}
+
+/* Darkens and slightly lifts the button on hover */
+:where(.home-page) .contact-button:hover {
+  background-color: #D52D70;
+  transform: translateY(-2px);
+}
+
+

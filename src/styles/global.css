@@ -1,0 +1,157 @@
+
+/* ==================================================
+   01 - GLOBAL STYLES & COLOURS
+
+   Sets the fonts, colours and default styling
+   used throughout my entire website.
+   ================================================== */
+
+
+/* Website typography */
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+
+
+/* Global brand colours and design variables */
+:root {
+  /* Primary brand colours */
+  --color-background: #FFFFFF;
+  --color-text: #171D1C;
+  --color-accent: #ED3D82;
+  --color-secondary: #B5D9EF;
+  --color-white: #FFFFFF;
+  --color-charcoal: #171D1C;
+
+  /* Supporting neutral colours */
+  --color-muted: #626B67;
+  --color-surface: #F5F5F5;
+  --color-border: #E5E7E8;
+
+
+
+
+  /* Typography */
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-handwritten: 'Caveat', cursive;
+
+  /* Spacing */
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 40px;
+  --space-xl: 64px;
+  --space-2xl: 96px;
+
+  /* Page layout */
+  --page-gutter: 6%;
+  --content-max-width: 1440px;
+
+  /* Animation */
+  --transition-fast: 180ms ease;
+  --transition-standard: 300ms ease;
+  --transition-slow: 500ms ease;
+  --project-primary: #ED3D82;
+  --project-secondary: #B5D9EF;
+  --project-light: #FFFFFF;
+  --project-dark: #171D1C;
+  --project-highlight: #B5D9EF;
+  --layout-gutter: clamp(20px, 5vw, 80px);
+  --layout-max-width: 1440px;
+  --layout-text-width: 760px;
+
+  --section-spacing: clamp(48px, 7vw, 112px);
+  --section-gap: clamp(24px, 4vw, 56px);
+  --grid-gap: clamp(20px, 3vw, 40px);
+
+  --type-display: clamp(64px, 10vw, 160px);
+  --type-page-title: clamp(44px, 7vw, 96px);
+  --type-section-title: clamp(32px, 4vw, 56px);
+  --type-subheading: clamp(22px, 2.5vw, 32px);
+  --type-body: clamp(16px, 1.2vw, 18px);
+  --type-caption: 14px;
+  --project-ink: #B92360;
+  --project-on-accent: #171D1C;
+}
+
+
+/* Makes element widths include their padding and borders */
+* {
+  box-sizing: border-box;
+}
+
+/* Default website typography and appearance */
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Consistent heading typography */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  margin-top: 0;
+  line-height: 1.15;
+}
+
+/* Handwritten annotations and personal details */
+.handwritten {
+  font-family: var(--font-handwritten);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-body);
+}
+
+::selection {
+  background-color: var(--color-secondary);
+  color: var(--color-text);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Removes default blue text and underlines from links */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Keeps images within their containers */
+img {
+  max-width: 100%;
+}
+
+/* Prevents horizontal scrolling on smaller screens */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+

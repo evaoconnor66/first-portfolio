@@ -1,0 +1,56 @@
+/* ==================================================
+   07 - FOOTER: ALL PAGES
+
+   Controls the footer at the bottom of my website.
+
+   Includes:
+   - Copyright information
+   - Social media and contact links
+   - Hover effects
+
+   Shared across every page.
+   ================================================== */
+
+/* Arranges the footer content horizontally */
+.footer {
+  width: 100%;
+  padding: 32px 8%;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+
+  background-color: var(--color-charcoal);
+  color: var(--color-white);
+
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Arranges the social media and contact links in a row */
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Sets the default colour of footer links and icons */
+.footer-links a {
+  color: var(--color-white);
+  transition: color 0.2s ease;
+}
+
+/* Changes footer links and icons to pink on hover */
+.footer-links a:hover {
+  color: var(--color-accent);
+}
+
+/* Styles the copyright information */
+.footer p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-white);
+  opacity: 0.7;
+}
+

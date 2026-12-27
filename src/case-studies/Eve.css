@@ -1,0 +1,258 @@
+/* ==========================================
+   EVE COLOUR AFTER DARK
+   ========================================== */
+
+:where([data-project="eve"]) .eve-case-study {
+  width: 100%;
+  color: #171d1c;
+}
+
+:where([data-project="eve"]) .eve-case-study figure {
+  margin: 0;
+}
+
+:where([data-project="eve"]) .eve-case-study img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+:where([data-project="eve"]) .eve-case-study figcaption {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #737b77;
+}
+
+:where([data-project="eve"]) .eve-metadata {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 40px;
+  padding: 32px 0 40px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(23, 29, 28, 0.12);
+}
+
+:where([data-project="eve"]) .eve-meta-item span {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #737b77;
+}
+
+:where([data-project="eve"]) .eve-meta-item p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+:where([data-project="eve"]) .eve-section {
+  padding: 56px 0;
+  border-bottom: 1px solid rgba(23, 29, 28, 0.12);
+}
+
+:where([data-project="eve"]) .eve-section-label {
+  margin-bottom: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  color: var(--project-ink);
+}
+
+:where([data-project="eve"]) .eve-section h2 {
+  margin: 0 0 20px;
+  font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+:where([data-project="eve"]) .eve-section p {
+  margin: 0 0 16px;
+  font-size: 0.98rem;
+  line-height: 1.75;
+}
+
+:where([data-project="eve"]) .eve-section .eve-intro {
+  max-width: 100%;
+  margin-bottom: 20px;
+}
+
+:where([data-project="eve"]) .eve-palette {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 30px 0;
+}
+
+:where([data-project="eve"]) .eve-colour-swatch {
+  height: 85px;
+  border-radius: 5px;
+}
+
+:where([data-project="eve"]) .eve-palette-item span {
+  display: block;
+  margin-top: 9px;
+  font-size: 0.82rem;
+  color: #737b77;
+}
+
+:where([data-project="eve"]) .eve-full-image {
+  margin-top: 28px !important;
+}
+
+:where([data-project="eve"]) .eve-full-image img {
+  object-fit: contain;
+}
+
+:where([data-project="eve"]) .eve-image-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 28px;
+}
+
+:where([data-project="eve"]) .eve-image-grid img,
+:where([data-project="eve"]) .eve-shot-grid img {
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #090708;
+}
+
+:where([data-project="eve"]) .eve-three-column {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin: 28px 0;
+}
+
+:where([data-project="eve"]) .eve-two-column {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 28px;
+}
+
+:where([data-project="eve"]) .eve-text-item h3 {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+:where([data-project="eve"]) .eve-text-item p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #555e59;
+}
+
+:where([data-project="eve"]) .eve-shot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 16px;
+  margin: 28px 0;
+}
+
+:where([data-project="eve"]) .eve-shot-grid figcaption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+:where([data-project="eve"]) .eve-shot-number {
+  font-weight: 600;
+  color: #171d1c;
+}
+
+:where([data-project="eve"]) .eve-expandable {
+  margin-top: 28px;
+  border: 1px solid var(--project-secondary);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+:where([data-project="eve"]) .eve-expandable summary {
+  padding: 18px 22px;
+  cursor: pointer;
+  background: rgba(167, 184, 177, 0.18);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+:where([data-project="eve"]) .eve-expandable-content {
+  padding: 24px;
+}
+
+:where([data-project="eve"]) .eve-video {
+  width: 100%;
+}
+
+:where([data-project="eve"]) .eve-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #090708;
+  border-radius: 6px;
+}
+
+:where([data-project="eve"]) .eve-feature-video {
+  margin-top: 28px !important;
+}
+
+:where([data-project="eve"]) .eve-reflection {
+  border-bottom: none;
+  padding-bottom: 24px;
+}
+
+@media (max-width: 768px) {
+  :where([data-project="eve"]) .eve-metadata {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  :where([data-project="eve"]) .eve-section {
+    padding: 36px 0;
+  }
+
+  :where([data-project="eve"]) .eve-three-column {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  :where([data-project="eve"]) .eve-shot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :where([data-project="eve"]) .eve-colour-swatch {
+    height: 65px;
+  }
+}
+
+@media (max-width: 480px) {
+  :where([data-project="eve"]) .eve-image-grid,
+  :where([data-project="eve"]) .eve-two-column {
+    grid-template-columns: 1fr;
+  }
+
+  :where([data-project="eve"]) .eve-palette {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :where([data-project="eve"]) .eve-expandable summary {
+    padding: 16px;
+  }
+
+  :where([data-project="eve"]) .eve-expandable-content {
+    padding: 16px;
+  }
+
+  :where([data-project="eve"]) .eve-section h2 {
+    font-size: 1.8rem;
+  }
+}
+
+
+

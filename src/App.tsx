@@ -13,6 +13,34 @@ import ImageLightbox from "./components/ImageLightbox";
 import { getProjectById, personalTheme } from "./data/projects";
 
 /* =========================================
+   ACCESSIBLE PROJECT ACCENT COLOURS
+   ========================================= */
+
+const projectInkColours: Record<string, string> = {
+  personal: "#B92360",
+  equia: "#176F72",
+  align: "#6759B8",
+  "physical-computing": "#715B3E",
+  eve: "#591D35",
+  "click-into-the-moment": "#171D1C",
+  "photography-series": "#626262",
+  nuvair: "#426579",
+  "nos-nua": "#171D1C",
+};
+
+const projectOnAccentColours: Record<string, string> = {
+  personal: "#171D1C",
+  equia: "#171D1C",
+  align: "#FFFFFF",
+  "physical-computing": "#171D1C",
+  eve: "#FFFFFF",
+  "click-into-the-moment": "#171D1C",
+  "photography-series": "#171D1C",
+  nuvair: "#FFFFFF",
+  "nos-nua": "#FFFFFF",
+};
+
+/* =========================================
    GLOBAL WEBSITE THEME
    ========================================= */
 
@@ -31,8 +59,7 @@ function App() {
     : undefined;
 
   const theme = activeProject?.theme ?? personalTheme;
-
-  /* Automatically update the active colour palette */
+  const themeId = activeProject?.id ?? "personal";
 
   useLayoutEffect(() => {
     const root = document.documentElement;
@@ -43,8 +70,28 @@ function App() {
     root.style.setProperty("--project-dark", theme.dark);
     root.style.setProperty("--project-highlight", theme.highlight);
 
-    root.dataset.theme = activeProject?.id ?? "personal";
-  }, [theme, activeProject?.id]);
+    root.style.setProperty(
+      "--project-ink",
+      projectInkColours[themeId] ?? "#171D1C"
+    );
+
+    root.style.setProperty(
+      "--project-on-accent",
+      projectOnAccentColours[themeId] ?? "#171D1C"
+    );
+
+    /* Compatibility with existing component styles */
+
+    root.style.setProperty("--color-accent", theme.primary);
+
+    root.dataset.theme = themeId;
+  }, [theme, themeId]);
+
+  /* Reset scrolling when changing pages */
+
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
 
   /* =========================================
      WEBSITE ROUTES
@@ -60,7 +107,6 @@ function App() {
         <Route path="/projects/:id" element={<ProjectDetail />} />
       </Routes>
 
-      {/* Global image enlargement */}
       <ImageLightbox />
     </>
   );
