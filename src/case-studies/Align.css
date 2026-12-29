@@ -490,5 +490,160 @@
   }
 }
 
+/* Align refinement */
+:where([data-project="align"]) .align-process { --align-iris: #6759B8; --align-muted: #626B67; }
+:where([data-project="align"]) .align-process p + p { margin-top: 16px; }
+:where([data-project="align"]) .align-process .align-system-grid figure img { aspect-ratio: 16 / 10; object-fit: contain; }
+:where([data-project="align"]) .align-process .align-origins .align-gallery-two img { height: clamp(180px, 23vw, 290px); object-fit: contain; }
+:where([data-project="align"]) .align-process .align-selected-concepts img { aspect-ratio: 1.414; object-fit: contain; }
+:where([data-project="align"]) .align-process .align-cad-gallery img, :where([data-project="align"]) .align-process .align-interaction-gallery img { aspect-ratio: 4 / 3; object-fit: contain; }
+:where([data-project="align"]) .align-process .align-construction-gallery img { height: clamp(180px, 25vw, 300px); object-fit: contain; }
+:where([data-project="align"]) .align-process .align-expandable summary { background: #E5DFF8; color: #453A89; }
+:where([data-project="align"]) .align-process .align-expandable summary:hover { background: #D8D0F2; }
+:where([data-project="align"]) .align-process .align-expandable summary::after { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid currentColor; border-radius: 50%; }
+:where([data-project="align"]) .align-process .align-expandable summary:focus-visible { outline: 2px solid #6759B8; outline-offset: 3px; }
+:where([data-project="align"]) .align-process .align-findings { margin: 24px 0; padding: 24px; background: #F5F2FC; border-radius: 10px; }
+:where([data-project="align"]) .align-process .align-findings h3 { margin: 0 0 12px; }
+:where([data-project="align"]) .align-process .align-finding { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid #DDD6EF; }
+:where([data-project="align"]) .align-process .align-finding:last-child { border-bottom: 0; }
+:where([data-project="align"]) .align-process .align-finding strong { color: #6759B8; white-space: nowrap; }
+:where([data-project="align"]) .align-process .align-requirements { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin: 24px 0; }
+:where([data-project="align"]) .align-process .align-requirements > div { background: #E5DFF8; padding: 20px; border-radius: 10px; }
+:where([data-project="align"]) .align-process .align-requirements > div:nth-child(3n+1) { background: #D7E8DE; }
+:where([data-project="align"]) .align-process .align-requirements > div:nth-child(3n+2) { background: #F3D9C6; }
+:where([data-project="align"]) .align-process .align-requirements h3 { margin: 8px 0; font-size: 1.15rem; }
+:where([data-project="align"]) .align-process .align-requirements p { margin: 0; }
+:where([data-project="align"]) .align-process .align-main-video { margin: 24px 0; }
+:where([data-project="align"]) .align-process .align-main-video video { display: block; width: 100%; max-height: 65vh; background: #171D1C; border-radius: 10px; }
+:where([data-project="align"]) .align-process .align-physical .align-expandable-content figcaption { text-transform: none; }
+:where([data-project="align"]) .align-process .align-digital > figure { margin-top: 24px; }
+@media (max-width: 650px) { :where([data-project="align"]) .align-process .align-requirements { grid-template-columns: 1fr; } :where([data-project="align"]) .align-process .align-findings { padding: 16px; } }
 
+
+/* Final Align refinements */
+
+:where([data-project="align"]) .align-process .align-credit {
+  margin: 32px 0 8px;
+  padding-top: 16px;
+  line-height: 1.8;
+}
+
+:where([data-project="align"]) .align-process .align-main-video video {
+  aspect-ratio: 16 / 9;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+}
+
+:where([data-project="align"]) .align-process .align-testing-grid {
+  align-items: start;
+  margin: 32px 0;
+  gap: 32px;
+}
+
+:where([data-project="align"]) .align-process .align-testing-grid h3 {
+  margin: 16px 0 8px;
+}
+
+:where([data-project="align"]) .align-process .align-version-date {
+  margin: 0 0 16px;
+}
+
+:where([data-project="align"]) .align-process .align-testing-result {
+  background: #F5F2FC;
+  border-radius: 12px;
+  padding: 32px;
+  margin: 32px 0 0;
+  align-items: start;
+}
+
+@media (max-width: 650px) {
+  :where([data-project="align"]) .align-process .align-testing-result {
+    padding: 24px;
+  }
+}
+
+/* Consistent gallery image corners */
+[data-project="align"] .align-process figure img {
+  border-radius: 8px;
+}
+
+
+/* Floating focus widget states */
+[data-project="align"] .align-widget-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.4fr;
+  gap: 24px;
+  align-items: start;
+  margin: 28px 0 16px;
+}
+
+[data-project="align"] .align-widget-gallery figure {
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+[data-project="align"] .align-widget-gallery figure img {
+  display: block;
+  width: 100%;
+  height: 280px;
+  object-fit: contain;
+  object-position: center top;
+  border-radius: 8px;
+  background: transparent;
+}
+
+[data-project="align"] .align-widget-gallery figcaption {
+  margin-top: 12px;
+  text-align: center;
+}
+
+@media (max-width: 650px) {
+  [data-project="align"] .align-widget-gallery {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  [data-project="align"] .align-widget-gallery figure img {
+    height: auto;
+    max-height: 320px;
+  }
+}
+
+
+/* Application interaction gallery */
+[data-project="align"] .align-digital .align-expandable-content > .align-gallery-two {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* Floating widget alignment */
+[data-project="align"] .align-widget-gallery {
+  grid-template-columns: 1fr 1fr 1.4fr;
+  align-items: center;
+  gap: 32px;
+  margin: 28px 0 16px;
+}
+
+[data-project="align"] .align-widget-gallery figure img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+[data-project="align"] .align-widget-gallery figcaption {
+  margin-top: 12px;
+  text-align: left;
+}
+
+@media (max-width: 650px) {
+  [data-project="align"] .align-digital .align-expandable-content > .align-gallery-two,
+  [data-project="align"] .align-widget-gallery {
+    grid-template-columns: 1fr;
+  }
+}
 

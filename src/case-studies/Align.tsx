@@ -1,41 +1,7 @@
-
 export default function Align() {
 
 return (
   <>
-    {/* Project information */}
-    <div className="project-quick-info equia-project-info">
-      <div className="project-info-item">
-        <span>My Role</span>
-        <p>Product &amp; Interaction Designer</p>
-      </div>
-
-      <div className="project-info-item">
-        <span>Project Type</span>
-        <p>MSc Interaction &amp; Experience Design</p>
-      </div>
-
-      <div className="project-info-item">
-        <span>Year</span>
-        <p>2026</p>
-      </div>
-
-      <div className="project-info-item">
-        <span>Duration</span>
-        <p>Autumn Semester</p>
-      </div>
-
-      <div className="project-info-item">
-        <span>Project Development</span>
-        <p>Collaborative concept &amp; individual redesign</p>
-      </div>
-
-      <div className="project-info-item">
-        <span>Deliverables</span>
-        <p>Physical prototype, functional application &amp; product visualisation</p>
-      </div>
-    </div>
-
     <section className="project-process align-process">
 
       {/* 01 Design Challenge */}
@@ -98,7 +64,7 @@ return (
 
           <figure>
             <img
-              src={`${import.meta.env.BASE_URL}images/align/align-dashboard-preview.png`}
+              src={`${import.meta.env.BASE_URL}images/align/align-dashboard-preview-clean.png`}
               alt="Align desktop application dashboard"
               loading="lazy"
             />
@@ -216,78 +182,9 @@ return (
           alternative directions for development.
         </p>
 
-        <div className="align-principles-grid">
-          <div>
-            <span className="equia-research-key">01</span>
-            <h3>Reduce complexity</h3>
-            <p>
-              Simplify interactions and avoid introducing
-              unnecessary steps into everyday task management.
-            </p>
-          </div>
-
-          <div>
-            <span className="equia-research-key">02</span>
-            <h3>Support prioritisation</h3>
-            <p>
-              Help users identify what requires their attention
-              without presenting every task at once.
-            </p>
-          </div>
-
-          <div>
-            <span className="equia-research-key">03</span>
-            <h3>Encourage focused working</h3>
-            <p>
-              Create a clearer transition between planning
-              activities and completing individual tasks.
-            </p>
-          </div>
-
-          <div>
-            <span className="equia-research-key">04</span>
-            <h3>Connect the experience</h3>
-            <p>
-              Establish complementary roles for the physical
-              device and desktop application.
-            </p>
-          </div>
-        </div>
-
-        <details className="align-expandable">
-          <summary>
-            Explore the evaluation and design requirements
-          </summary>
-
-          <div className="align-expandable-content">
-            <div className="align-gallery-two">
-              <figure>
-                <img
-                  src={`${import.meta.env.BASE_URL}images/align/align-critical-evaluation.png`}
-                  alt="Critical evaluation of the original design"
-                  loading="lazy"
-                />
-                <figcaption>
-                  Critical evaluation of the original concept.
-                </figcaption>
-              </figure>
-
-              <figure>
-                <img
-                  src={`${import.meta.env.BASE_URL}images/align/align-design-requirements.png`}
-                  alt="Design requirements established through evaluation"
-                  loading="lazy"
-                />
-                <figcaption>
-                  Design requirements informing the redesign.
-                </figcaption>
-              </figure>
-            </div>
-          </div>
-        </details>
-
+<p>I evaluated the original concept with five participants and compared recurring issues across sessions. Participants valued tangible interaction and visible tasks, but the findings highlighted problems with stability, navigation and feedback.</p><div className="align-findings"><h3>Recurring usability problems</h3><div className="align-finding"><span>Rotating panel stability</span><strong>3/5</strong></div><div className="align-finding"><span>Unclear onboarding and setup</span><strong>3/5</strong></div><div className="align-finding"><span>Insufficient system feedback</span><strong>3/5</strong></div><div className="align-finding"><span>Unclear task management controls</span><strong>3/5</strong></div><div className="align-finding"><span>Unclear physical and digital relationship</span><strong>3/5</strong></div><div className="align-finding"><span>Limited completion feedback</span><strong>3/5</strong></div></div><h3 className="align-subheading">Prioritised redesign requirements</h3><div className="align-requirements"><div><span className="equia-research-key">01</span><h3>Physical interaction &amp; safety</h3><p>Make physical controls safer and more controlled.</p></div><div><span className="equia-research-key">02</span><h3>App usability &amp; system feedback</h3><p>Clarify navigation and confirmation of actions.</p></div><div><span className="equia-research-key">03</span><h3>Task completion feedback</h3><p>Make completion clearer and more satisfying.</p></div><div><span className="equia-research-key">04</span><h3>Physical &amp; digital integration</h3><p>Give each interface a distinct purpose.</p></div><div><span className="equia-research-key">05</span><h3>Task management &amp; prioritisation</h3><p>Make tasks easier to select, organise and prioritise.</p></div></div><details className="align-expandable"><summary>Explore the original user evaluation</summary><div className="align-expandable-content"><figure><img src={`${import.meta.env.BASE_URL}images/align/align-evaluation-results-clean.png`} alt="Cross-participant analysis of the original Flip Task Board." loading="lazy" /><figcaption>Cross-participant analysis of the original Flip Task Board.</figcaption></figure></div></details>
         <h3 className="align-subheading">
-          Exploring alternative directions.
+          Exploring alternative directions
         </h3>
 
         <p>
@@ -298,19 +195,7 @@ return (
           task management.
         </p>
 
-        <div className="align-gallery-two">
-          {["01", "02", "03", "04"].map((number) => (
-            <figure key={number}>
-              <img
-                src={`${import.meta.env.BASE_URL}images/align/align-concept-${number}.jpg`}
-                alt={`Align concept exploration sketch ${number}`}
-                loading="lazy"
-              />
-            </figure>
-          ))}
-        </div>
-
-        <div className="align-concept-comparison">
+<div className="align-gallery-two align-selected-concepts"><figure><img src={`${import.meta.env.BASE_URL}images/align/align-concept-04.jpg`} alt="Selected Focus Hub concept." loading="lazy" /><figcaption>Selected Focus Hub concept.</figcaption></figure><figure><img src={`${import.meta.env.BASE_URL}images/align/align-development-01.jpg`} alt="Desktop workspace and focus widget concept." loading="lazy" /><figcaption>Desktop workspace and focus widget concept.</figcaption></figure></div><details className="align-expandable"><summary>Explore alternative concepts</summary><div className="align-expandable-content"><div className="align-gallery-two"><figure><img src={`${import.meta.env.BASE_URL}images/align/align-concept-01.jpg`} alt="Alternative physical concept 1." loading="lazy" /><figcaption>Alternative physical concept 1.</figcaption></figure><figure><img src={`${import.meta.env.BASE_URL}images/align/align-concept-02.jpg`} alt="Alternative physical concept 2." loading="lazy" /><figcaption>Alternative physical concept 2.</figcaption></figure><figure><img src={`${import.meta.env.BASE_URL}images/align/align-concept-03.jpg`} alt="Alternative physical concept 3." loading="lazy" /><figcaption>Alternative physical concept 3.</figcaption></figure><figure><img src={`${import.meta.env.BASE_URL}images/align/align-app-sketch.jpg`} alt="Earlier mobile application direction." loading="lazy" /><figcaption>Earlier mobile application direction.</figcaption></figure><figure><img src={`${import.meta.env.BASE_URL}images/align/align-development-03.jpg`} alt="Alternative lamp concept sketch." loading="lazy" /><figcaption>Alternative lamp concept.</figcaption></figure></div></div></details>        <div className="align-concept-comparison">
           <div>
             <span className="align-concept-score">88/100</span>
             <h3>Focus Hub</h3>
@@ -352,27 +237,6 @@ return (
           were designed around quick, deliberate interactions
           without requiring continuous engagement with a
           computer screen.
-        </p>
-
-        <h3 className="align-subheading">
-          Form and interaction development.
-        </h3>
-
-        <div className="align-gallery-three">
-          {["01", "02", "03"].map((number) => (
-            <figure key={number}>
-              <img
-                src={`${import.meta.env.BASE_URL}images/align/align-development-${number}.jpg`}
-                alt={`Align physical product development sketch ${number}`}
-                loading="lazy"
-              />
-            </figure>
-          ))}
-        </div>
-
-        <p className="align-caption">
-          Exploring product form, screen positioning,
-          physical controls and interaction sequences.
         </p>
 
         <div className="align-feature-layout">
@@ -428,7 +292,7 @@ return (
         </div>
 
         <h3 className="align-subheading">
-          From CAD to physical prototype.
+          From CAD to physical prototype
         </h3>
 
         <p>
@@ -439,7 +303,7 @@ return (
           of the proposed device.
         </p>
 
-        <div className="align-gallery-three">
+        <div className="align-gallery-three align-cad-gallery">
           {["01", "02", "final"].map((number) => (
             <figure key={number}>
               <img
@@ -461,7 +325,7 @@ return (
           </summary>
 
           <div className="align-expandable-content">
-            <div className="align-gallery-three">
+            <div className="align-gallery-two align-construction-gallery">
               {[
                 {
                   file: "align-construction-dial.jpeg",
@@ -475,17 +339,10 @@ return (
                   file: "align-construction-assembly.jpeg",
                   caption: "Physical enclosure assembly."
                 },
-                {
-                  file: "align-button-development.png",
-                  caption: "Button development."
-                },
+
                 {
                   file: "align-model-development.png",
                   caption: "Physical model development."
-                },
-                {
-                  file: "align-model-final.png",
-                  caption: "Completed physical model."
                 }
               ].map((item) => (
                 <figure key={item.file}>
@@ -502,10 +359,10 @@ return (
         </details>
 
         <h3 className="align-subheading">
-          Exploring physical interaction.
+          Exploring physical interaction
         </h3>
 
-        <div className="align-gallery-three">
+        <div className="align-gallery-three align-interaction-gallery">
           {[
             {
               file: "align-prototype-button.png",
@@ -537,6 +394,7 @@ return (
           and screen states.
         </p>
 
+<figure className="align-main-video"><video controls playsInline preload="none" poster={`${import.meta.env.BASE_URL}images/align/align-model-final.png`} aria-label="Physical prototype walkthrough."><source src={`${import.meta.env.BASE_URL}videos/align/align-physical-walkthrough.mp4`} type="video/mp4" /></video><figcaption>Physical prototype walkthrough.</figcaption></figure>
         <details className="align-expandable">
           <summary>
             Explore the physical device interfaces
@@ -562,7 +420,7 @@ return (
                     loading="lazy"
                   />
                   <figcaption>
-                    {screen.replace(/-/g, " ")}
+                    {screen.charAt(0).toUpperCase() + screen.slice(1).replace(/-/g, " ")}
                   </figcaption>
                 </figure>
               ))}
@@ -579,151 +437,25 @@ return (
 
         <h2>Connecting planning with focused working.</h2>
 
-        <p>
-          Alongside the physical product, I designed and
-          developed a functional desktop application.
-          The digital experience supports task organisation,
-          prioritisation, planning and focus sessions,
-          establishing a complementary role to the
-          proposed physical device.
-        </p>
+<p>I developed a functional desktop application to support planning, task organisation and focused working. Moving away from the original mobile companion concept allowed the digital experience to sit within the environment where students already work.</p><figure><img src={`${import.meta.env.BASE_URL}images/align/align-dashboard-preview-clean.png`} alt="The developed desktop application and task management interface." loading="lazy" /><figcaption>The developed desktop application and task management interface.</figcaption></figure><div className="align-principles-grid"><div><h3>Planning &amp; prioritisation</h3><p>Organise scheduled and unscheduled tasks in one workspace.</p></div><div><h3>Task breakdown</h3><p>Explore AI-assisted suggestions for breaking larger tasks into manageable steps.</p></div><div><h3>Focus widget</h3><p>Keep task information and a focus timer accessible while working.</p></div><div><h3>Device handoff</h3><p>Demonstrate the intended transition between desktop planning and the physical device.</p></div></div><h3 className="align-subheading">See Align in action</h3><figure className="align-main-video"><video controls playsInline preload="none" poster={`${import.meta.env.BASE_URL}images/align/align-lifestyle-wide.png`} aria-label="Final project presentation and application demonstration."><source src={`${import.meta.env.BASE_URL}videos/align/align-final-presentation.mp4`} type="video/mp4" /></video><figcaption>Final project presentation and application demonstration.</figcaption></figure><details className="align-expandable"><summary>Explore individual application interactions</summary><div className="align-expandable-content"><div className="align-gallery-two"><figure><img src={`${import.meta.env.BASE_URL}images/align/align-calendar-preview-clean.png`} alt="Calendar planning." loading="lazy" /><figcaption>Calendar planning.</figcaption></figure><figure><img src={`${import.meta.env.BASE_URL}images/align/align-task-breakdown-preview-clean.png`} alt="Task breakdown." loading="lazy" /><figcaption>Task breakdown.</figcaption></figure><figure><img src={`${import.meta.env.BASE_URL}images/align/align-device-handoff-preview-clean.png`} alt="Proposed device handoff." loading="lazy" /><figcaption>Proposed device handoff.</figcaption></figure></div>
+<h3 className="align-subheading">Floating focus widget</h3>
+<p>Three adaptable widget states keep focus controls accessible while working in other applications.</p>
 
-        <div className="align-gallery-two align-digital-development">
-          <figure>
-            <img
-              src={`${import.meta.env.BASE_URL}images/align/align-app-sketch.jpg`}
-              alt="Early Align application interaction sketches"
-              loading="lazy"
-            />
-            <figcaption>
-              Early digital interaction exploration.
-            </figcaption>
-          </figure>
-
-          <figure>
-            <img
-              src={`${import.meta.env.BASE_URL}images/align/align-dashboard-preview.png`}
-              alt="Developed Align desktop application interface"
-              loading="lazy"
-            />
-            <figcaption>
-              Developed desktop application.
-            </figcaption>
-          </figure>
-        </div>
-
-        <h3 className="align-subheading">
-          Designing the core interactions.
-        </h3>
-
-        <div className="align-video-grid">
-          {[
-            {
-              file: "dashboard",
-              title: "Dashboard & prioritisation",
-              description:
-                "A central workspace for reviewing tasks, identifying priorities and deciding what to work on next."
-            },
-            {
-              file: "task-breakdown",
-              title: "AI-assisted task breakdown",
-              description:
-                "An interaction designed to help users approach larger tasks through smaller, more manageable steps."
-            },
-            {
-              file: "device-handoff",
-              title: "Focus & device handoff",
-              description:
-                "Exploring the transition from desktop task management to a dedicated physical focus experience."
-            },
-            {
-              file: "focus-widget",
-              title: "Floating focus widget",
-              description:
-                "A compact interface designed to keep relevant task and session information visible while working."
-            }
-          ].map((item) => (
-            <article className="align-video-item" key={item.file}>
-              <video
-                controls
-                playsInline
-                preload="none"
-                poster={`${import.meta.env.BASE_URL}images/align/align-${item.file}-preview.png`}
-                aria-label={item.title}
-              >
-                <source
-                  src={`${import.meta.env.BASE_URL}videos/align/align-${item.file}.mp4`}
-                  type="video/mp4"
-                />
-              </video>
-
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-            </article>
-          ))}
-        </div>
-
-        <details className="align-expandable">
-          <summary>
-            Explore more application interactions
-          </summary>
-
-          <div className="align-expandable-content">
-            <div className="align-video-grid">
-              {[
-                {
-                  file: "onboarding",
-                  title: "Onboarding",
-                  description:
-                    "Introducing users to the Align experience."
-                },
-                {
-                  file: "synchronisation",
-                  title: "Synchronisation",
-                  description:
-                    "Demonstrating the proposed relationship between the desktop application and physical device."
-                },
-                {
-                  file: "supporting-information",
-                  title: "Supporting information",
-                  description:
-                    "Keeping additional information accessible within the task management experience."
-                },
-                {
-                  file: "calendar",
-                  title: "Calendar planning",
-                  description:
-                    "Organising tasks within a broader planning and scheduling experience."
-                }
-              ].map((item) => (
-                <article className="align-video-item" key={item.file}>
-                  <video
-                    controls
-                    playsInline
-                    preload="none"
-                    poster={`${import.meta.env.BASE_URL}images/align/align-${item.file}-preview.png`}
-                    aria-label={item.title}
-                  >
-                    <source
-                      src={`${import.meta.env.BASE_URL}videos/align/align-${item.file}.mp4`}
-                      type="video/mp4"
-                    />
-                  </video>
-
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </details>
-
-        <p className="align-caption">
-          Screen recordings of the developed desktop application.
-          Physical device connectivity is presented as a
-          proposed interaction rather than a fully implemented
-          hardware integration.
-        </p>
+<div className="align-widget-gallery">
+  <figure>
+    <img src={`${import.meta.env.BASE_URL}images/align/align-widget-standard.png`} alt="Standard floating focus widget" loading="lazy" />
+    <figcaption>Standard view.</figcaption>
+  </figure>
+  <figure>
+    <img src={`${import.meta.env.BASE_URL}images/align/align-widget-expanded.png`} alt="Expanded floating focus widget" loading="lazy" />
+    <figcaption>Expanded view.</figcaption>
+  </figure>
+  <figure>
+    <img src={`${import.meta.env.BASE_URL}images/align/align-widget-minimised.png`} alt="Minimised floating focus widget" loading="lazy" />
+    <figcaption>Minimised view.</figcaption>
+  </figure>
+</div>
+</div></details><p className="align-caption">Physical device connectivity is proposed rather than a fully implemented hardware integration.</p>
       </section>
 
       {/* 06 Testing and Refinement */}
@@ -786,24 +518,6 @@ return (
           </p>
         </div>
 
-        <details className="align-expandable">
-          <summary>
-            Explore evaluation results
-          </summary>
-
-          <div className="align-expandable-content">
-            <figure className="align-evaluation-image">
-              <img
-                src={`${import.meta.env.BASE_URL}images/align/align-evaluation-results.png`}
-                alt="Align project evaluation results"
-                loading="lazy"
-              />
-              <figcaption>
-                Supporting evaluation documentation.
-              </figcaption>
-            </figure>
-          </div>
-        </details>
       </section>
 
       {/* 07 Final Outcome */}
