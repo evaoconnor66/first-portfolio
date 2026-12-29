@@ -1,266 +1,279 @@
-/* ========================================
-   NUVAIR CASE STUDY
-======================================== */
+/* NUVAIR CASE STUDY */
 
+/* Challenge and contribution */
 
-/* CONCEPT EXPLORATION */
+[data-project="nuvair"] .equia-project-overview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 40px;
+  align-items: start;
+}
 
-:where([data-project="nuvair"]) .nuvair-concept-grid {
+[data-project="nuvair"] .nuvair-overview-heading {
+  grid-column: 1 / -1;
+}
+
+[data-project="nuvair"] .nuvair-overview-heading h2 {
+  margin-bottom: 0;
+}
+
+[data-project="nuvair"] .equia-project-overview h3 {
+  font-size: 20px;
+  margin: 0 0 16px;
+}
+
+[data-project="nuvair"] .equia-contribution-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px;
+}
+
+/* Heading accents */
+
+[data-project="nuvair"] .nuvair-overview-heading h2 > span,
+[data-project="nuvair"] .project-process h2 > span {
+  color: var(--project-ink, #426579);
+}
+
+/* Concept exploration */
+
+[data-project="nuvair"] .nuvair-concept-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
-  gap: 40px 32px;
-  margin-top: 32px;
+  gap: 28px 24px;
+  margin-top: 24px;
 }
 
-:where([data-project="nuvair"]) .nuvair-concept-grid figure {
+[data-project="nuvair"] .nuvair-concept-grid figure {
   margin: 0;
   min-width: 0;
 }
 
-:where([data-project="nuvair"]) .nuvair-concept-grid img {
+[data-project="nuvair"] .nuvair-concept-grid img {
   display: block;
   width: 100%;
   aspect-ratio: 3 / 2;
   object-fit: contain;
-  object-position: center;
+  border-radius: 8px;
   cursor: zoom-in;
 }
 
-:where([data-project="nuvair"]) .nuvair-concept-grid figcaption {
-  margin-top: 18px;
-}
-
-:where([data-project="nuvair"]) .nuvair-concept-grid figcaption > span {
-  display: block;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: #777;
-  margin-bottom: 8px;
-}
-
-:where([data-project="nuvair"]) .nuvair-concept-grid h3 {
-  margin: 0 0 8px;
-}
-
-:where([data-project="nuvair"]) .nuvair-concept-grid p {
-  margin: 0;
-  max-width: none;
-}
-
-
-/* INTERACTION DEVELOPMENT */
-
-:where([data-project="nuvair"]) .nuvair-concept-wide {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 40px;
-}
-
-:where([data-project="nuvair"]) .nuvair-concept-wide img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: auto;
-  max-width: none;
-  margin: 0;
-}
-
-:where([data-project="nuvair"]) .nuvair-concept-wide figcaption {
-  margin: 0;
-}
-
-
-/* FINAL DESIGN */
-
-:where([data-project="nuvair"]) .nuvair-final-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  align-items: center;
-  gap: 48px;
-  margin-top: 32px;
-}
-
-:where([data-project="nuvair"]) .nuvair-design-board {
-  width: 100%;
-  min-width: 0;
-  margin: 0;
-}
-
-:where([data-project="nuvair"]) .nuvair-design-board img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  cursor: zoom-in;
-}
-
-:where([data-project="nuvair"]) .nuvair-design-board figcaption {
-  font-size: 0.85rem;
-  color: #777;
-  line-height: 1.6;
+[data-project="nuvair"] .nuvair-concept-grid figcaption {
   margin-top: 12px;
   text-align: left;
 }
 
-
-/* KEY DESIGN FEATURES */
-
-:where([data-project="nuvair"]) .nuvair-final-features {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: 32px 28px;
+[data-project="nuvair"] .nuvair-concept-grid figcaption > span {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #707070;
+  margin-bottom: 8px;
 }
 
-:where([data-project="nuvair"]) .nuvair-final-features h3 {
+[data-project="nuvair"] .nuvair-concept-grid h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+[data-project="nuvair"] .nuvair-concept-grid p {
+  margin: 0;
+  max-width: none;
+  line-height: 1.65;
+}
+
+/* Interaction development */
+
+[data-project="nuvair"] .nuvair-concept-wide {
   grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+}
+
+[data-project="nuvair"] .nuvair-concept-wide img {
+  height: auto;
+  aspect-ratio: auto;
   margin: 0;
 }
 
-:where([data-project="nuvair"]) .nuvair-final-features > div {
+[data-project="nuvair"] .nuvair-concept-wide figcaption {
+  margin: 0;
+}
+
+/* Final design */
+
+[data-project="nuvair"] .nuvair-final-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 32px;
+  margin-top: 24px;
+}
+
+[data-project="nuvair"] .nuvair-design-board {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+[data-project="nuvair"] .nuvair-design-board img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  cursor: zoom-in;
+}
+
+[data-project="nuvair"] .nuvair-design-board figcaption {
+  font-size: 13px;
+  color: #707070;
+  line-height: 1.5;
+  margin-top: 12px;
+  text-align: left;
+}
+
+/* Design features */
+
+[data-project="nuvair"] .nuvair-final-features {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+}
+
+[data-project="nuvair"] .nuvair-final-features h3 {
+  font-size: 20px;
+  margin: 0 0 4px;
+}
+
+[data-project="nuvair"] .nuvair-final-features > div {
   min-width: 0;
 }
 
-:where([data-project="nuvair"]) .nuvair-final-features p {
-  margin: 8px 0 0;
+[data-project="nuvair"] .nuvair-final-features p {
+  margin: 6px 0 0;
   max-width: none;
-  line-height: 1.7;
+  line-height: 1.65;
 }
 
+/* Text and credits */
 
-/* PROJECT TEXT AND REFLECTION */
-
-:where([data-project="nuvair"]) .equia-concept-exploration:has(.nuvair-concept-grid)
-.equia-concept-introduction {
-  max-width: none;
+[data-project="nuvair"] .equia-concept-introduction,
+[data-project="nuvair"] .equia-sense-introduction {
+  max-width: 90ch;
 }
 
-:where([data-project="nuvair"]) .equia-sense-section:has(.nuvair-final-layout)
-.equia-sense-introduction {
-  max-width: none;
-}
-
-:where([data-project="nuvair"]) .equia-sense-section:has(.nuvair-final-layout)
-p.nuvair-team-credit,
-:where([data-project="nuvair"]) .equia-sense-section:has(.nuvair-team-credit):not(:has(.nuvair-final-layout))
-p.nuvair-team-credit {
-  font-size: 0.85rem;
-  color: #777;
-  line-height: 1.7;
+[data-project="nuvair"] p.nuvair-team-credit {
+  font-size: 13px;
+  color: #707070;
+  line-height: 1.65;
   max-width: none;
   margin-top: 24px;
 }
 
-:where([data-project="nuvair"]) .equia-sense-section:has(.nuvair-team-credit):not(:has(.nuvair-final-layout))
-> p {
-  max-width: none;
-  margin-bottom: 16px;
-  line-height: 1.7;
-}
-
-
-/* TABLET */
-
-@media (max-width: 1024px) {
-
-  :where([data-project="nuvair"]) .nuvair-final-layout {
-    gap: 32px;
-  }
-
-  :where([data-project="nuvair"]) .nuvair-final-features {
-    gap: 24px;
-  }
-
-  :where([data-project="nuvair"]) .nuvair-concept-wide {
-    gap: 24px;
-  }
-
-}
-
-
-/* MOBILE */
+/* Responsive layouts */
 
 @media (max-width: 768px) {
-
-  :where([data-project="nuvair"]) .nuvair-concept-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-
-  :where([data-project="nuvair"]) .nuvair-concept-grid img {
-    aspect-ratio: auto;
-    height: auto;
-  }
-
-  :where([data-project="nuvair"]) .nuvair-concept-wide {
-    grid-column: auto;
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  :where([data-project="nuvair"]) .nuvair-final-layout {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-
-  :where([data-project="nuvair"]) .nuvair-final-features {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  [data-project="nuvair"] .equia-project-overview,
+  [data-project="nuvair"] .nuvair-concept-grid,
+  [data-project="nuvair"] .nuvair-final-layout,
+  [data-project="nuvair"] .nuvair-concept-wide {
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
   }
 
+  [data-project="nuvair"] .nuvair-concept-grid img {
+    height: auto;
+    aspect-ratio: auto;
+  }
+
+  [data-project="nuvair"] .nuvair-final-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  [data-project="nuvair"] .nuvair-final-features h3 {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 480px) {
-
-  :where([data-project="nuvair"]) .nuvair-final-features {
-    grid-template-columns: 1fr;
+  [data-project="nuvair"] .equia-contribution-list,
+  [data-project="nuvair"] .nuvair-final-features {
+    grid-template-columns: minmax(0, 1fr);
   }
-
 }
 
-/* NUVAIR final design layout refinement */
+/* NUVAIR — industry collaboration */
 
-:where([data-project="nuvair"]) .nuvair-final-layout {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: start;
-  gap: 48px;
+[data-project="nuvair"] .nuvair-collaboration {
+  margin-top: 16px;
 }
 
-:where([data-project="nuvair"]) .nuvair-final-features {
+[data-project="nuvair"] .nuvair-collaboration > p {
+  font-size: 13px;
+  font-weight: 600;
+  color: #426579;
+  margin: 0 0 14px;
+}
+
+[data-project="nuvair"] .nuvair-partner-logos {
   display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  gap: 24px;
+  align-items: center;
+  gap: 8px;
 }
 
-:where([data-project="nuvair"]) .nuvair-final-features h3 {
-  margin: 0 0 8px;
+[data-project="nuvair"] .nuvair-partner-logos img {
+  display: block;
+  width: 148px;
+  height: 80px;
+  object-fit: contain;
+  border-radius: 0;
 }
 
-:where([data-project="nuvair"]) .nuvair-final-features > div {
-  width: 100%;
+[data-project="nuvair"] .nuvair-logo-divider {
+  width: 1px;
+  height: 36px;
+  background: #d7d7d7;
+  flex-shrink: 0;
 }
 
-:where([data-project="nuvair"]) .nuvair-final-features p {
-  max-width: none;
-  margin: 8px 0 0;
-  line-height: 1.7;
-}
+@media (min-width: 901px) {
+  [data-project="nuvair"] .case-study-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 30%);
+    column-gap: 48px;
+    align-items: start;
+    width: 100%;
+    max-width: none;
+  }
 
-@media (max-width: 768px) {
-  :where([data-project="nuvair"]) .nuvair-final-layout {
-    grid-template-columns: 1fr;
-    gap: 32px;
+  [data-project="nuvair"] .case-study-intro
+  > :not(.nuvair-collaboration) {
+    grid-column: 1;
+  }
+
+  [data-project="nuvair"] .nuvair-collaboration {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    justify-self: end;
+    align-self: start;
+    text-align: center;
   }
 }
 
+@media (max-width: 480px) {
+  [data-project="nuvair"] .nuvair-partner-logos {
+    gap: 12px;
+  }
 
-
-
-
-
-
-
+  [data-project="nuvair"] .nuvair-partner-logos img {
+    width: 100px;
+    height: 52px;
+  }
+}

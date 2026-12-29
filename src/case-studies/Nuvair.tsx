@@ -3,67 +3,35 @@ export default function Nuvair() {
 
 return (
   <>
-    {/* Project information */}
-    <div className="project-quick-info equia-project-info">
-      <div className="project-info-item">
-        <span>My Role</span>
-        <p>Product Designer</p>
-      </div>
-
-      <div className="project-info-item">
-        <span>Project Type</span>
-        <p>Industry-led Group Project</p>
-      </div>
-
-      <div className="project-info-item">
-        <span>Year</span>
-        <p>2025</p>
-      </div>
-
-      <div className="project-info-item">
-        <span>Duration</span>
-        <p>6 weeks</p>
-      </div>
-
-      <div className="project-info-item">
-        <span>Industry Collaboration</span>
-        <p>Dolmen</p>
-      </div>
-
-      <div className="project-info-item">
-        <span>Deliverables</span>
-        <p>Concept development, product design &amp; visual communication</p>
-      </div>
-    </div>
-
-    {/* 01 The Challenge and 02 My Contribution */}
+    {/* 01 Challenge and Contribution */}
     <div className="project-overview-grid equia-project-overview">
-      <div className="project-overview-item">
+
+      <div className="project-overview-item nuvair-overview-heading">
         <span className="project-section-label">
-          <span className="equia-heading-number">01</span> The Challenge
+          <span className="equia-heading-number">01</span> CHALLENGE &amp; CONTRIBUTION
         </span>
 
-        <h2>Rethinking respiratory care.</h2>
+        <h2>Rethinking respiratory care<span>.</span></h2>
+      </div>
+
+      <div className="project-overview-item">
+        <h3>The brief</h3>
 
         <p>
-          Working in response to an industry brief issued by Dolmen,
-          our team explored what a more sustainable dry powder inhaler
-          could look like in 2035.
+          In response to an industry brief set by Dolmen, our
+          University of Limerick design team explored what a more
+          sustainable dry powder inhaler could look like in 2035.
         </p>
 
         <p>
-          The challenge was to consider product longevity, material
-          selection and everyday usability while maintaining a
-          compact and approachable product experience.
+          We considered product longevity, material selection
+          and everyday usability within a compact and approachable
+          medical device concept.
         </p>
       </div>
 
       <div className="project-overview-item">
-        <span className="project-section-label">
-          <span className="equia-heading-number">02</span> My Contribution
-        </span>
-
-        <h2>Designing within a team.</h2>
+        <h3>My contribution</h3>
 
         <div className="equia-contribution-list">
           <span>Research &amp; collaborative ideation</span>
@@ -74,6 +42,7 @@ return (
           <span>Final presentation board design</span>
         </div>
       </div>
+
     </div>
 
     <section className="project-process">
@@ -81,10 +50,10 @@ return (
       {/* 03 Concept Exploration */}
       <section className="equia-concept-exploration">
         <span className="project-section-label">
-          <span className="equia-heading-number">03</span> CONCEPT EXPLORATION
+          <span className="equia-heading-number">02</span> CONCEPT EXPLORATION
         </span>
 
-        <h2>Exploring alternative interactions.</h2>
+        <h2>Exploring alternative interactions<span>.</span></h2>
 
         <p className="equia-concept-introduction">
           My concept development explored different approaches to
@@ -132,7 +101,7 @@ return (
             />
             <figcaption>
               <span>INTERACTION DEVELOPMENT</span>
-              <h3>Exploring the user journey.</h3>
+              <h3>Exploring the user journey</h3>
               <p>
                 Developing the relationship between physical
                 movement, dose preparation and visual feedback
@@ -146,10 +115,10 @@ return (
       {/* 04 Final Design */}
       <section className="equia-sense-section">
         <span className="project-section-label">
-          <span className="equia-heading-number">04</span> FINAL DESIGN
+          <span className="equia-heading-number">03</span> FINAL DESIGN
         </span>
 
-        <h2>Designed around reuse.</h2>
+        <h2>Designed around reuse<span>.</span></h2>
 
         <p className="equia-sense-introduction">
           The team's final concept brought together a reusable
@@ -172,7 +141,7 @@ return (
           </figure>
 
           <div className="nuvair-final-features">
-            <h3>Key design features.</h3>
+            <h3>Key design features</h3>
 
             <div>
               <span className="equia-research-key">
@@ -248,10 +217,10 @@ return (
       {/* 05 Reflection */}
       <section className="equia-sense-section">
         <span className="project-section-label">
-          <span className="equia-heading-number">05</span> REFLECTION
+          <span className="equia-heading-number">04</span> REFLECTION
         </span>
 
-        <h2>Designing for a more sustainable future.</h2>
+        <h2>Designing for a more sustainable future<span>.</span></h2>
 
         <p>
           Working within a multidisciplinary design challenge

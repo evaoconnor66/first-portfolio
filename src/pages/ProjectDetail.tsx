@@ -67,7 +67,10 @@ export default function ProjectDetail() {
   const introduction =
     project.id === "equia"
       ? "Early insight for better equine care."
-      : project.description;
+      
+      : project.id === "nuvair"
+        ? "A sustainable dry powder inhaler concept for 2035, developed through a six-week collaborative design project at the University of Limerick in response to an industry brief set by Dolmen."
+        : project.description;
 
   const hasContents =
     (projectSections[project.id]?.length ?? 0) > 0;
@@ -117,6 +120,30 @@ export default function ProjectDetail() {
               <p className="case-study-description">
                 {introduction}
               </p>
+
+              {project.id === "nuvair" && (
+                <div className="nuvair-collaboration">
+                  <p>Industry collaboration</p>
+
+                  <div className="nuvair-partner-logos">
+                    <img
+                      src={`${import.meta.env.BASE_URL}images/nuvair/ul-logo.jpg`}
+                      alt="University of Limerick"
+                    />
+
+                    <span
+                      className="nuvair-logo-divider"
+                      aria-hidden="true"
+                    />
+
+                    <img
+                      src={`${import.meta.env.BASE_URL}images/nuvair/dolmen-logo.jpg`}
+                      alt="Dolmen"
+                    />
+                  </div>
+                </div>
+              )}
+
 
             </div>
 
