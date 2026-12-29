@@ -95,11 +95,11 @@ export const projects = [
     description:
       "A three-part photographic series exploring identity, personal interests and visual storytelling.",
     theme: {
-      primary: "#969696",
-      secondary: "#E8E8E8",
-      light: "#F5F5F5",
+      primary: "#C75038",
+      secondary: "#F7E5DF",
+      light: "#FAF8F5",
       dark: "#171D1C",
-      highlight: "#E8E8E8",
+      highlight: "#E99782",
     },
   },
 

@@ -1,173 +1,314 @@
-/* ==================================================
-   15 - PHOTOGRAPHY PROJECT: CASE STUDY
+/* Photography: an editorial, image-led case study. */
+[data-project="photography-series"] {
+  --photo-accent: #C75038;
+  --photo-ink: #8D352B;
+  --photo-tint: #F7E5DF;
+  --photo-radius: 8px;
+}
 
-   Controls the layout of my photography project.
+[data-project="photography-series"] .project-detail-image img,
+[data-project="photography-series"] .photography-project img {
+  border-radius: var(--photo-radius);
+}
 
-   Includes:
-   - Individual photographs
-   - Numbered photography stages
-   - Camera settings and editing headings
-   - Pink accent lines
+[data-project="photography-series"] .photography-project {
+  width: 100%;
+  min-width: 0;
+}
 
-   All photography-specific styling stays here.
-   ================================================== */
-
-/* ---------- PHOTOGRAPHY DOCUMENTATION ---------- */
-
-/* Arranges the documentation into three columns */
-:where([data-project="photography-series"]) .photography-detail-columns {
+[data-project="photography-series"] .photo-intro,
+[data-project="photography-series"] .photo-story {
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr 1.2fr;
-  gap: 40px;
+  align-items: start;
+  gap: clamp(32px, 5vw, 80px);
+  padding: clamp(36px, 4vw, 64px) 0;
+  border-top: 1px solid #dededb;
+}
+
+[data-project="photography-series"] .photo-intro {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+}
+
+[data-project="photography-series"] .photo-intro h2,
+[data-project="photography-series"] .photo-story h2 {
+  margin: 14px 0 24px;
+  line-height: 1.1;
+}
+
+[data-project="photography-series"] .photo-dot {
+  color: var(--photo-accent);
+}
+
+[data-project="photography-series"] .photo-intro p,
+[data-project="photography-series"] .photo-story p {
+  margin: 0;
+  line-height: 1.7;
+  max-width: 62ch;
+}
+
+[data-project="photography-series"] .photo-focus {
+  padding: 0;
+}
+
+[data-project="photography-series"] .photo-focus h3 {
+  margin: 0 0 16px;
+  font-size: 19px;
+  color: var(--photo-ink);
+}
+
+[data-project="photography-series"] .photo-focus ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+[data-project="photography-series"] .photo-focus li {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  line-height: 1.5;
+}
+
+[data-project="photography-series"] .photo-focus li::before {
+  content: none;
+}
+
+[data-project="photography-series"] .photo-story {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   align-items: start;
 }
 
-/* Styles all three documentation headings */
-:where([data-project="photography-series"]) .photography-creative h4,
-:where([data-project="photography-series"]) .photography-settings h4,
-:where([data-project="photography-series"]) .photography-editing h4 {
-  position: relative;
-  font-size: 18px;
-  padding-bottom: 14px;
-  margin-top: 0;
-  margin-bottom: 20px;
+[data-project="photography-series"] .photo-story-reverse {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
 }
 
-/* Creates a short pink line underneath each heading */
-:where([data-project="photography-series"]) .photography-creative h4::after,
-:where([data-project="photography-series"]) .photography-settings h4::after,
-:where([data-project="photography-series"]) .photography-editing h4::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 90px;
-  height: 3px;
-  background-color: var(--color-accent);
-  border-radius: 2px;
-}
-
-/* Keeps the documentation text readable */
-:where([data-project="photography-series"]) .photography-detail-columns p {
-  font-size: 15px;
-  line-height: 1.7;
-}
-
-/* Stacks the documentation columns on mobile */
-@media (max-width: 768px) {
-  :where([data-project="photography-series"]) .photography-detail-columns {
-    grid-template-columns: 1fr;
-    gap: 25px;
-  }
-}
-/* ---------- PHOTOGRAPHY COLLECTION GALLERY ---------- */
-
-/* Displays the three photographs in equal columns */
-:where([data-project="photography-series"]) .photography-gallery {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 30px;
-  margin: 40px 0 60px;
-}
-
-/* Keeps each photograph and its information together */
-:where([data-project="photography-series"]) .photography-card {
-  min-width: 0;
-}
-
-/* Gives the photographs consistent proportions */
-:where([data-project="photography-series"]) .photography-card img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  border-radius: 12px;
-  margin-bottom: 24px;
-}
-
-/* Styles the photograph titles */
-:where([data-project="photography-series"]) .photography-card h3 {
-  font-size: 22px;
-  font-weight: 600;
-  margin: 8px 0;
-}
-
-/* Styles the short photography descriptions */
-:where([data-project="photography-series"]) .photography-card p {
-  font-size: 15px;
-  color: #666;
-  margin: 0;
-}
-
-/* Stacks the photographs vertically on mobile */
-@media (max-width: 768px) {
-  :where([data-project="photography-series"]) .photography-gallery {
-    grid-template-columns: 1fr;
-    gap: 40px;
-    margin: 30px 0;
-  }
-}
-/* ---------- PHOTOGRAPHY DROPDOWN BUTTONS ---------- */
-
-/* Creates a rounded button with a pink outline */
-:where([data-project="photography-series"]) .photography-explore-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 18px;
-  padding: 10px 20px;
-  background: transparent;
-  border: 1px solid var(--color-accent);
-  border-radius: 30px;
-  color: var(--project-ink);
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-/* Fills the button pink when hovered or opened */
-:where([data-project="photography-series"]) .photography-explore-button:hover,
-:where([data-project="photography-series"]) .photography-explore-button[aria-expanded="true"] {
-  background-color: var(--color-accent);
-  color: var(--project-on-accent);
-}
-/* ---------- RESPONSIVE PHOTOGRAPHY LAYOUT ---------- */
-
-/* Keeps all three photographs in the first row on desktop */
-:where([data-project="photography-series"]) .photography-gallery > .photography-card {
+[data-project="photography-series"] .photo-story-reverse .photo-story-image {
+  grid-column: 1;
   grid-row: 1;
 }
 
-:where([data-project="photography-series"]) .photography-card-1 {
-  grid-column: 1;
-}
-
-:where([data-project="photography-series"]) .photography-card-2 {
+[data-project="photography-series"] .photo-story-reverse .photo-story-copy {
   grid-column: 2;
+  grid-row: 1;
 }
 
-:where([data-project="photography-series"]) .photography-card-3 {
-  grid-column: 3;
-}
-
-/* Displays the selected documentation across the full second row */
-:where([data-project="photography-series"]) .photography-gallery > .photography-stage {
-  grid-column: 1 / -1;
-  grid-row: 2;
+[data-project="photography-series"] .photo-story-copy {
   min-width: 0;
-  margin: 0;
 }
 
-/* Places documentation directly below its photograph on mobile */
+[data-project="photography-series"] .photo-kicker {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--photo-ink);
+}
+
+[data-project="photography-series"] .photo-index {
+  font-size: clamp(25px, 3vw, 36px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--photo-accent);
+}
+
+[data-project="photography-series"] .photo-story-image {
+  margin: 0;
+  min-width: 0;
+  width: min(100%, 560px);
+  justify-self: center;
+}
+
+[data-project="photography-series"] .photo-story-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* Native aspect ratio: no letterboxing or cropping. */
+}
+
+
+
+[data-project="photography-series"] .photo-details {
+  margin-top: 28px;
+  min-width: 0;
+}
+
+[data-project="photography-series"] .photo-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  width: 100%;
+  padding: 14px 18px;
+  background: var(--photo-tint);
+  color: var(--photo-ink);
+  border: 1px solid transparent;
+  border-radius: var(--photo-radius);
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  list-style: none;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+
+[data-project="photography-series"] .photo-details summary::-webkit-details-marker {
+  display: none;
+}
+
+[data-project="photography-series"] .photo-details summary::marker {
+  content: "";
+}
+
+[data-project="photography-series"] .photo-details summary:hover,
+[data-project="photography-series"] .photo-details[open] summary {
+  border-color: var(--photo-accent);
+}
+
+[data-project="photography-series"] .photo-details summary:focus-visible {
+  outline: 2px solid var(--photo-ink);
+  outline-offset: 4px;
+}
+
+[data-project="photography-series"] .photo-toggle {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+[data-project="photography-series"] .photo-toggle::before,
+[data-project="photography-series"] .photo-toggle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 1.5px;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+}
+
+[data-project="photography-series"] .photo-toggle::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+[data-project="photography-series"] .photo-details[open] .photo-toggle::after {
+  display: none;
+}
+
+[data-project="photography-series"] .photo-details-content {
+  padding-top: 24px;
+}
+
+[data-project="photography-series"] .photo-details-content h3 {
+  font-size: 18px;
+  margin: 0 0 12px;
+}
+
+[data-project="photography-series"] .photo-details-content h3:not(:first-child) {
+  margin-top: 28px;
+}
+
+[data-project="photography-series"] .photo-details-content p {
+  font-size: 15px;
+  margin-bottom: 16px;
+}
+
+[data-project="photography-series"] .photo-data-list {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 20px;
+}
+
+[data-project="photography-series"] .photo-data-list > div {
+  padding: 10px 0;
+  border-bottom: 1px solid #d8d2cf;
+  min-width: 0;
+}
+
+[data-project="photography-series"] .photo-data-list dt {
+  font-size: 12px;
+  font-weight: 600;
+  color: #595959;
+  margin-bottom: 4px;
+}
+
+[data-project="photography-series"] .photo-data-list dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1000px) {
+  [data-project="photography-series"] .photo-focus ul {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 768px) {
-  :where([data-project="photography-series"]) .photography-gallery > .photography-card,
-  :where([data-project="photography-series"]) .photography-gallery > .photography-stage {
+  [data-project="photography-series"] .photo-intro,
+  [data-project="photography-series"] .photo-story,
+  [data-project="photography-series"] .photo-story-reverse {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 36px 0;
+  }
+
+  [data-project="photography-series"] .photo-story .photo-story-image {
     grid-column: 1;
-    grid-row: auto;
+    grid-row: 1;
+  }
+
+  [data-project="photography-series"] .photo-story:has(.photo-story-image) .photo-story-copy {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+
+}
+
+@media (max-width: 400px) {
+  [data-project="photography-series"] .photo-data-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-project="photography-series"] .photo-details summary {
+    transition: none;
   }
 }
 
 
+/* Photography text-only opening */
+
+[data-project="photography-series"] .case-study-opening--text-only {
+  display: block;
+  min-height: 0;
+  padding-top: clamp(12px, 2vw, 24px);
+  padding-bottom: clamp(28px, 4vw, 48px);
+}
+
+[data-project="photography-series"] .case-study-opening--text-only .case-study-intro {
+  width: 100%;
+  max-width: none;
+}
+
+[data-project="photography-series"] .case-study-opening--text-only .case-study-title {
+  max-width: none;
+}
+
+[data-project="photography-series"] .case-study-opening--text-only .case-study-description {
+  max-width: 65ch;
+}

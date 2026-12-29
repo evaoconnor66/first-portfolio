@@ -58,7 +58,11 @@ export default function ProjectDetail() {
   const CaseStudy =
     caseStudies[project.id as keyof typeof caseStudies];
 
-  const openingLayout = metadata?.layout ?? "image-led";
+  const showHero = project.id !== "photography-series";
+
+  const openingLayout = showHero
+    ? metadata?.layout ?? "image-led"
+    : "text-only";
 
   const introduction =
     project.id === "equia"
@@ -116,6 +120,7 @@ export default function ProjectDetail() {
 
             </div>
 
+            {showHero && (
             <div className="case-study-hero">
 
               {project.id === "click-into-the-moment" ? (
@@ -149,6 +154,7 @@ export default function ProjectDetail() {
               )}
 
             </div>
+            )}
 
           </div>
 

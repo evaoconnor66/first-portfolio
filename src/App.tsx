@@ -23,7 +23,7 @@ const projectInkColours: Record<string, string> = {
   "physical-computing": "#715B3E",
   eve: "#591D35",
   "click-into-the-moment": "#171D1C",
-  "photography-series": "#626262",
+  "photography-series": "#8D352B",
   nuvair: "#426579",
   "nos-nua": "#171D1C",
 };
