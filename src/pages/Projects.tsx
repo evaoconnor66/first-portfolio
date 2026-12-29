@@ -140,9 +140,11 @@ function Projects() {
                     {project.duration}
                   </p>
 
-                  {project.id === "equia" && (
+                  {(project.id === "equia" || project.id === "nos-nua") && (
                     <p className="projects-editorial-note">
-                      Final year design project
+                      {project.id === "equia"
+                        ? "Final year design project"
+                        : "Industry placement"}
                     </p>
                   )}
 

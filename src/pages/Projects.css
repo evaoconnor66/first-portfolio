@@ -145,7 +145,7 @@
 .projects-editorial-list {
   display: flex;
   flex-direction: column;
-  gap: clamp(48px, 7vw, 96px);
+  gap: clamp(32px, 4vw, 60px);
 }
 
 .projects-editorial-item {
