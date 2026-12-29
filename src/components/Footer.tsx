@@ -11,12 +11,6 @@ function Footer() {
 
         {!compact && (
           <div className="footer-contact">
-            <p className="footer-label">Get In Touch</p>
-
-            <p className="footer-intro">
-              Have something in mind?
-            </p>
-
             <h2 className="footer-heading">
               Let's talk<span>.</span>
             </h2>

@@ -1,0 +1,141 @@
+/* Shared previous and next project navigation */
+
+.project-navigation {
+  width: 100%;
+  margin-top: clamp(32px, 4vw, 56px);
+  padding-top: 28px;
+  border-top: 1px solid #d5d9d7;
+}
+
+.project-navigation-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 4vw, 56px);
+}
+
+.project-navigation .project-nav-card {
+  display: block;
+  min-width: 0;
+  color: #171d1c;
+  text-decoration: none;
+}
+
+.project-navigation .project-nav-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--project-ink, #171d1c);
+}
+
+.project-navigation .project-nav-card--next .project-nav-label {
+  justify-content: flex-end;
+}
+
+.project-navigation .project-nav-label > span[aria-hidden="true"] {
+  font-size: 23px;
+  transition: transform 200ms ease;
+}
+
+/* Project cover images */
+
+.project-navigation .project-nav-image {
+  overflow: hidden;
+  border-radius: 8px;
+  aspect-ratio: 16 / 9;
+}
+
+.project-navigation .project-nav-cover {
+  width: 100%;
+  height: 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  transition: transform 350ms ease;
+}
+
+.project-navigation .project-nav-card:hover .project-nav-cover {
+  transform: scale(1.035);
+}
+
+/* Titles and categories */
+
+.project-navigation .project-nav-information {
+  margin-top: 16px;
+}
+
+.project-navigation .project-nav-information h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(26px, 3vw, 38px);
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  margin: 0 0 8px;
+  color: #171d1c;
+}
+
+.project-navigation .project-nav-information p {
+  margin: 0;
+  color: #626262;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+
+
+/* View all projects */
+
+.project-navigation .project-navigation-all {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.project-navigation .project-navigation-all a {
+  color: var(--project-ink, #171d1c);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.project-navigation a:focus-visible {
+  outline: 2px solid var(--project-ink, #171d1c);
+  outline-offset: 5px;
+  border-radius: 8px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 600px) {
+  .project-navigation {
+    margin-top: 40px;
+    padding-top: 28px;
+  }
+
+  .project-navigation-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .project-navigation .project-nav-card--next .project-nav-label {
+    justify-content: flex-start;
+  }
+
+  .project-navigation .project-navigation-all {
+    margin-top: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-navigation .project-nav-cover,
+  .project-navigation .project-nav-label > span {
+    transition: none;
+  }
+
+  .project-navigation .project-nav-card:hover .project-nav-cover {
+    transform: none;
+  }
+}

@@ -4,6 +4,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import ProjectMetadata from "../components/ProjectMetadata";
 import ProjectContents from "../components/ProjectContents";
+import ProjectNavigation from "../components/ProjectNavigation";
 
 import { getProjectById } from "../data/projects";
 import { projectMetadata } from "../data/projectMetadata";
@@ -211,6 +212,8 @@ export default function ProjectDetail() {
           </div>
 
         </div>
+
+        <ProjectNavigation projectId={project.id} />
 
       </main>
 
