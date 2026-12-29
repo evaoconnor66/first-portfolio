@@ -1,24 +1,7 @@
-
 export default function Eve() {
 
 return (
   <div className="eve-case-study">
-
-    <div className="eve-metadata">
-      {[
-        ["My Role", "3D Designer & Creative Director"],
-        ["Project Type", "Individual Master's Project"],
-        ["Year", "2026"],
-        ["Duration", "Semester 1"],
-        ["Tools", "Autodesk Maya, Affinity & DaVinci Resolve"],
-        ["Deliverables", "3D Product Model & Animated Advertisement"],
-      ].map(([label, value]) => (
-        <div className="eve-meta-item" key={label}>
-          <span>{label}</span>
-          <p>{value}</p>
-        </div>
-      ))}
-    </div>
 
     {/* 01 Creative Direction */}
 
@@ -27,7 +10,7 @@ return (
         01 CREATIVE DIRECTION
       </div>
 
-      <h2>Colour after dark.</h2>
+      <h2>Colour after dark<span className="eve-heading-accent">.</span></h2>
 
       <p className="eve-intro">
         EVE is a conceptual luxury cosmetics brand developed
@@ -62,17 +45,22 @@ return (
         ))}
       </div>
 
-      <figure className="eve-full-image">
-        <img
-          src={`${import.meta.env.BASE_URL}images/eve/eve-reference-artwork.png`}
-          alt="Original six-shot EVE advertisement storyboard"
-          loading="lazy"
-        />
-        <figcaption>
-          Original storyboard exploring product composition,
-          camera movement, lighting and the reveal sequence.
-        </figcaption>
-      </figure>
+      <details className="eve-expandable">
+        <summary>Explore the original storyboard</summary>
+        <div className="eve-expandable-content">
+          <figure className="eve-storyboard">
+            <img
+              src={`${import.meta.env.BASE_URL}images/eve/eve-reference-artwork.png`}
+              alt="Original six-shot EVE advertisement storyboard"
+              loading="lazy"
+            />
+            <figcaption>
+              Original storyboard exploring product composition,
+              camera movement, lighting and the reveal sequence.
+            </figcaption>
+          </figure>
+        </div>
+      </details>
     </section>
 
     {/* 02 Digital Modelling */}
@@ -82,7 +70,7 @@ return (
         02 DIGITAL MODELLING
       </div>
 
-      <h2>Building the product.</h2>
+      <h2>Building the product<span className="eve-heading-accent">.</span></h2>
 
       <p className="eve-intro">
         The lipstick was developed as a digital product model
@@ -94,7 +82,7 @@ return (
 
       <div className="eve-three-column">
         <div className="eve-text-item">
-          <h3>Product Geometry</h3>
+          <h3>Product geometry</h3>
           <p>
             Developing the cylindrical casing, rounded edges
             and proportions of the lipstick.
@@ -102,7 +90,7 @@ return (
         </div>
 
         <div className="eve-text-item">
-          <h3>Component Development</h3>
+          <h3>Component development</h3>
           <p>
             Modelling the cap, outer casing, internal gold
             mechanism and lipstick as separate elements.
@@ -110,7 +98,7 @@ return (
         </div>
 
         <div className="eve-text-item">
-          <h3>Brand Integration</h3>
+          <h3>Brand integration</h3>
           <p>
             Incorporating the EVE identity and Colour After
             Dark typography into the product's appearance.
@@ -150,7 +138,7 @@ return (
         03 MATERIALS & LIGHTING
       </div>
 
-      <h2>Creating a sense of luxury.</h2>
+      <h2>Creating a sense of luxury<span className="eve-heading-accent">.</span></h2>
 
       <p className="eve-intro">
         Material development and lighting played a central
@@ -188,7 +176,7 @@ return (
 
       <div className="eve-three-column">
         <div className="eve-text-item">
-          <h3>Material Contrast</h3>
+          <h3>Material contrast</h3>
           <p>
             Combining understated burgundy surfaces with
             reflective metallic detailing.
@@ -196,7 +184,7 @@ return (
         </div>
 
         <div className="eve-text-item">
-          <h3>Controlled Lighting</h3>
+          <h3>Controlled lighting</h3>
           <p>
             Using highlights and shadows to reveal the
             product gradually against a dark environment.
@@ -204,7 +192,7 @@ return (
         </div>
 
         <div className="eve-text-item">
-          <h3>Visual Consistency</h3>
+          <h3>Visual consistency</h3>
           <p>
             Maintaining a cohesive colour palette and
             atmosphere throughout the advertisement.
@@ -220,7 +208,7 @@ return (
         04 ANIMATION
       </div>
 
-      <h2>Revealing the product through movement.</h2>
+      <h2>Revealing the product through movement<span className="eve-heading-accent">.</span></h2>
 
       <p className="eve-intro">
         The animation translates the original storyboard
@@ -239,7 +227,7 @@ return (
           },
           {
             number: "02",
-            title: "Product Detail",
+            title: "Product detail",
             file: "eve-render-0200.png",
           },
           {
@@ -249,17 +237,17 @@ return (
           },
           {
             number: "04",
-            title: "Colour Reveal",
+            title: "Colour reveal",
             file: "eve-render-0440.png",
           },
           {
             number: "05",
-            title: "Product Rotation",
+            title: "Product rotation",
             file: "eve-render-0680.png",
           },
           {
             number: "06",
-            title: "Hero Composition",
+            title: "Hero composition",
             file: "eve-render-0840.png",
           },
         ].map((shot) => (
@@ -295,6 +283,7 @@ return (
               controls
               playsInline
               preload="none"
+              aria-label="EVE animation development playblast"
               poster={`${import.meta.env.BASE_URL}images/eve/eve-render-0360.png`}
             >
               <source
@@ -318,7 +307,7 @@ return (
         05 FINAL ADVERTISEMENT
       </div>
 
-      <h2>EVE. Colour After Dark.</h2>
+      <h2>EVE. Colour After Dark<span className="eve-heading-accent">.</span></h2>
 
       <p className="eve-intro">
         The final advertisement brings together product
@@ -333,6 +322,7 @@ return (
           controls
           playsInline
           preload="none"
+          aria-label="Final EVE Colour After Dark advertisement"
           poster={`${import.meta.env.BASE_URL}images/eve/eve-render-0840.png`}
         >
           <source
@@ -355,7 +345,7 @@ return (
         06 FINAL VISUALISATION
       </div>
 
-      <h2>The finished product.</h2>
+      <h2>The finished product<span className="eve-heading-accent">.</span></h2>
 
       <p className="eve-intro">
         Selected frames from the final animation showcase
@@ -363,26 +353,15 @@ return (
         and visual identity.
       </p>
 
-      <figure className="eve-full-image">
-        <img
-          src={`${import.meta.env.BASE_URL}images/eve/eve-render-0940.png`}
-          alt="Final EVE lipstick and cap composition"
-          loading="lazy"
-        />
-        <figcaption>
-          Final product composition.
-        </figcaption>
-      </figure>
-
       <div className="eve-image-grid">
         <figure>
           <img
-            src={`${import.meta.env.BASE_URL}images/eve/eve-render-0200.png`}
-            alt="EVE gold branding detail"
+            src={`${import.meta.env.BASE_URL}images/eve/eve-render-0940.png`}
+            alt="Final EVE lipstick and cap composition"
             loading="lazy"
           />
           <figcaption>
-            EVE brand detailing.
+            Final product composition.
           </figcaption>
         </figure>
 
@@ -406,7 +385,7 @@ return (
         07 REFLECTION
       </div>
 
-      <h2>From product design to digital storytelling.</h2>
+      <h2>From product design to digital storytelling<span className="eve-heading-accent">.</span></h2>
 
       <p className="eve-intro">
         This project allowed me to extend my existing product
@@ -418,7 +397,7 @@ return (
 
       <div className="eve-two-column">
         <div className="eve-text-item">
-          <h3>Technical Development</h3>
+          <h3>Technical development</h3>
           <p>
             Developing confidence in Autodesk Maya through
             modelling, material creation, lighting, camera
@@ -427,7 +406,7 @@ return (
         </div>
 
         <div className="eve-text-item">
-          <h3>Future Development</h3>
+          <h3>Future development</h3>
           <p>
             Continuing to refine rendering workflows,
             material realism and animation techniques
