@@ -239,7 +239,43 @@ export const projectSections: Record<string, ProjectSection[]> = {
     },
   ],
 
-  "click-into-the-moment": [],
+  "click-into-the-moment": [
+    {
+      id: "creative-direction",
+      label: "Creative direction",
+      heading: "Capturing moments, not perfection.",
+    },
+    {
+      id: "my-contribution",
+      label: "My contribution",
+      heading: "Bringing the story to life.",
+    },
+    {
+      id: "pre-production",
+      label: "Pre-production",
+      heading: "From concept to storyboard.",
+    },
+    {
+      id: "production",
+      label: "Production",
+      heading: "Filming the experience.",
+    },
+    {
+      id: "post-production",
+      label: "Post-production",
+      heading: "Connecting film and photography.",
+    },
+    {
+      id: "final-outcome",
+      label: "Final outcome",
+      heading: "Memories on 35mm.",
+    },
+    {
+      id: "reflection",
+      label: "Reflection",
+      heading: "Developing my creative confidence.",
+    },
+  ],
 
   "photography-series": [],
 

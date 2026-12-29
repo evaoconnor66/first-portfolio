@@ -1,23 +1,5 @@
-/* ==================================================
-   16 - CLICK INTO THE MOMENT: CASE STUDY
+/* CLICK INTO THE MOMENT — case study */
 
-   Controls styling unique to my video production project.
-
-   Includes:
-   - Main promotional video
-   - Storyboard and production images
-   - Developed film photographs
-   - Featured outcome gallery
-   - Academic blog entries
-   - Responsive and mobile styling
-
-   Shared project styling is in Section 11.
-   ================================================== */
-
-
-/* ---------- VIDEO DISPLAY ---------- */
-
-/* Keeps the project video centred and within the page */
 :where(.project-detail-page) .project-video {
   display: block;
   width: 100%;
@@ -27,123 +9,278 @@
   border-radius: 12px;
 }
 
-/* Removes extra margins inside the main video container */
 :where(.project-detail-page) .project-detail-image .project-video {
   margin: 0 auto;
 }
 
-/* Removes the white background behind the video */
 :where(.project-detail-page) .project-detail-image:has(.project-video) {
   background-color: transparent;
 }
 
+/* Case study content */
+[data-project="click-into-the-moment"] .click-process {
+  --click-yellow: #F1D447;
+  --click-ink: #795F0B;
+  --click-muted: #626B67;
+  min-width: 0;
+  width: 100%;
+}
 
-/* ---------- VIDEO PROCESS IMAGES ---------- */
+[data-project="click-into-the-moment"] .click-process .click-accent {
+  color: var(--click-yellow);
+}
 
-/* Keeps planning images smaller and centred */
-:where([data-project="click-into-the-moment"]) .video-process-image {
+[data-project="click-into-the-moment"] .click-process .click-section {
+  min-width: 0;
+}
+
+[data-project="click-into-the-moment"] .click-process .click-section p {
+  max-width: 100%;
+  line-height: 1.7;
+  margin: 0;
+}
+
+[data-project="click-into-the-moment"] .click-process .click-section p + p {
+  margin-top: 16px;
+}
+
+[data-project="click-into-the-moment"] .click-process figure {
+  margin: 0;
+  min-width: 0;
+}
+
+[data-project="click-into-the-moment"] .click-process figure img {
   display: block;
   width: 100%;
-  max-width: 900px;
   height: auto;
-  margin: 24px auto 48px;
-  border-radius: 12px;
+  border-radius: 8px;
 }
 
-/* Keeps the portrait storyboard compact */
-:where([data-project="click-into-the-moment"]) .video-storyboard-image {
-  max-width: 500px;
+[data-project="click-into-the-moment"] .click-process figcaption,
+[data-project="click-into-the-moment"] .click-process .click-caption {
+  color: var(--click-muted);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin-top: 12px;
+  text-align: left;
 }
 
-/* Styles the credit underneath the storyboard */
-:where([data-project="click-into-the-moment"]) .video-image-caption {
-  max-width: 500px;
-  margin: -24px auto 48px;
-  font-size: 13px;
-  color: #666;
-  text-align: center;
-  line-height: 1.5;
+[data-project="click-into-the-moment"] .click-process .click-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 36px;
+  margin-top: 28px;
 }
 
-/* Keeps behind-the-scenes photographs compact */
-:where([data-project="click-into-the-moment"]) .video-behind-scenes-image {
-  max-width: 500px;
+[data-project="click-into-the-moment"] .click-process .click-concept {
+  align-items: center;
 }
 
+[data-project="click-into-the-moment"] .click-process .click-planning figure img,
+[data-project="click-into-the-moment"] .click-process .click-production figure img {
+  width: auto;
+  max-width: 100%;
+  max-height: 380px;
+  height: auto;
+  object-fit: contain;
+}
 
-/* ---------- BLOG FILM PHOTO GALLERY ---------- */
+[data-project="click-into-the-moment"] .click-process .click-production {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+}
 
-/* Arranges the blog photographs into two columns */
-:where([data-project="click-into-the-moment"]) .video-film-grid {
+[data-project="click-into-the-moment"] .click-process h3 {
+  font-size: 1.2rem;
+  line-height: 1.4;
+  margin: 0 0 10px;
+}
+
+[data-project="click-into-the-moment"] .click-process .click-subheading,
+[data-project="click-into-the-moment"] .click-process .click-split p + h3 {
+  margin-top: 28px;
+}
+
+[data-project="click-into-the-moment"] .click-process .click-contribution-list {
+  list-style: none;
+  padding: 0;
+  margin: 28px 0 20px;
+  display: grid;
+  grid-template-rows: repeat(3, auto);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: column;
+  gap: 16px 28px;
+}
+
+[data-project="click-into-the-moment"] .click-process .click-contribution-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+}
+
+[data-project="click-into-the-moment"] .click-process .click-contribution-list li::before {
+  content: none;
+}
+
+[data-project="click-into-the-moment"] .click-process .click-number {
+  color: var(--click-ink);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+[data-project="click-into-the-moment"] .click-process .click-two-column,
+[data-project="click-into-the-moment"] .click-process .click-three-column {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  max-width: 900px;
-  margin: 32px auto 48px;
+  gap: 32px;
+  margin-top: 28px;
 }
 
-/* Keeps the film photographs consistently sized */
-:where([data-project="click-into-the-moment"]) .video-film-grid img {
+[data-project="click-into-the-moment"] .click-process .click-three-column {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+[data-project="click-into-the-moment"] .click-process .click-three-column p,
+[data-project="click-into-the-moment"] .click-process .click-two-column p {
+  color: #555E59;
+}
+
+/* Expandable credits — same interaction as the other projects */
+[data-project="click-into-the-moment"] .click-process .click-expandable {
+  margin: 28px 0 12px;
+  border: 0;
+  overflow: visible;
+}
+[data-project="click-into-the-moment"] .click-process .click-expandable summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  border: 0;
+  border-radius: 10px;
+  background: #FBF1C5;
+  color: #4F400B;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  transition: background 0.2s ease;
+}
+[data-project="click-into-the-moment"] .click-process .click-expandable summary::-webkit-details-marker {
+  display: none;
+}
+[data-project="click-into-the-moment"] .click-process .click-expandable summary::marker {
+  content: "";
+}
+[data-project="click-into-the-moment"] .click-process .click-expandable summary::after {
+  content: "+";
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1;
+}
+[data-project="click-into-the-moment"] .click-process .click-expandable[open] summary::after {
+  content: "−";
+}
+[data-project="click-into-the-moment"] .click-process .click-expandable summary:hover {
+  background: #F3E4A1;
+}
+[data-project="click-into-the-moment"] .click-process .click-expandable summary:focus:not(:focus-visible) {
+  outline: none;
+}
+[data-project="click-into-the-moment"] .click-process .click-expandable summary:focus-visible {
+  outline: 2px solid #795F0B;
+  outline-offset: 4px;
+}
+[data-project="click-into-the-moment"] .click-process .click-expandable-content {
+  padding: 20px 0 8px;
+}
+[data-project="click-into-the-moment"] .click-process .click-expandable-content a {
+  color: #795F0B;
+  text-decoration: underline;
+}
+
+/* Final film photograph gallery */
+[data-project="click-into-the-moment"] .click-process .click-film-gallery {
+  margin-top: 28px;
+}
+[data-project="click-into-the-moment"] .click-process .click-film-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+[data-project="click-into-the-moment"] .click-process .click-film-grid img {
   width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: 12px;
-  display: block;
-}
-
-
-/* ---------- FEATURED OUTCOME GALLERY ---------- */
-
-/* Displays the featured photographs in one compact row */
-:where([data-project="click-into-the-moment"]) .project-featured-outcome .video-film-grid {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-  max-width: 100%;
-  margin: 30px auto;
-}
-
-
-/* ---------- ACADEMIC BLOG STYLING ---------- */
-
-/* Separates the two video production blog entries */
-:where(.project-detail-page) .video-blog-divider {
-  border: none;
-  border-top: 1px solid #dedbd7;
-  margin: 64px 0 48px;
-}
-
-/* Adds spacing between blog headings */
-:where([data-project="click-into-the-moment"]) .video-project h3 {
-  margin-top: 36px;
-  margin-bottom: 16px;
-}
-
-/* Makes longer paragraphs easier to read */
-:where([data-project="click-into-the-moment"]) .video-project p {
-  line-height: 1.7;
-  margin-bottom: 18px;
-}
-
-
-/* ---------- VIDEO PROJECT MOBILE STYLES ---------- */
-
-@media (max-width: 768px) {
-
-/* Keeps the video within the screen */
-:where(.project-detail-page) .project-video,
-:where(.project-detail-page) .project-detail-image .project-video {
-  max-width: 100%;
   height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  max-height: none;
+  margin: 0;
 }
 
-  /* Displays featured photographs in two columns */
-  :where([data-project="click-into-the-moment"]) .project-featured-outcome .video-film-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+@media (max-width: 900px) {
+  [data-project="click-into-the-moment"] .click-process .click-split {
+    gap: 24px;
   }
-
+}
+@media (max-width: 650px) {
+  [data-project="click-into-the-moment"] .click-process .click-split,
+  [data-project="click-into-the-moment"] .click-process .click-two-column,
+  [data-project="click-into-the-moment"] .click-process .click-three-column,
+  [data-project="click-into-the-moment"] .click-process .click-film-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  [data-project="click-into-the-moment"] .click-process .click-contribution-list {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-auto-flow: row;
+  }
+  [data-project="click-into-the-moment"] .click-process .click-expandable summary {
+    padding: 16px;
+  }
+}
+@media (max-width: 768px) {
+  :where(.project-detail-page) .project-video,
+  :where(.project-detail-page) .project-detail-image .project-video {
+    max-width: 100%;
+    height: auto;
+  }
 }
 
 
+/* Compact image and caption alignment */
+[data-project="click-into-the-moment"] .click-process .click-planning figure,
+[data-project="click-into-the-moment"] .click-process .click-production figure {
+  width: fit-content;
+  max-width: 100%;
+  justify-self: center;
+}
 
+[data-project="click-into-the-moment"] .click-process .click-planning figcaption,
+[data-project="click-into-the-moment"] .click-process .click-production figcaption {
+  max-width: 285px;
+}
 
+[data-project="click-into-the-moment"] .click-process .click-film-grid {
+  align-items: start;
+  gap: 20px;
+}
+
+[data-project="click-into-the-moment"] .click-process .click-section .equia-heading-number {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+[data-project="click-into-the-moment"] .click-process figure img {
+  border-radius: 8px;
+}
