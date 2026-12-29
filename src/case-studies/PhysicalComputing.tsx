@@ -3,39 +3,6 @@ export default function PhysicalComputing() {
 
 return (
   <>
-    {/* Project information */}
-    <div className="project-quick-info equia-project-info">
-      <div className="project-info-item">
-        <span>My Role</span>
-        <p>Interaction Designer &amp; Creative Developer</p>
-      </div>
-
-      <div className="project-info-item">
-        <span>Project Type</span>
-        <p>Individual MSc Project</p>
-      </div>
-
-      <div className="project-info-item">
-        <span>Year</span>
-        <p>2026</p>
-      </div>
-
-      <div className="project-info-item">
-        <span>Duration</span>
-        <p>Autumn Semester</p>
-      </div>
-
-      <div className="project-info-item">
-        <span>Tools &amp; Technologies</span>
-        <p>Arduino, Processing, Affinity &amp; DaVinci Resolve</p>
-      </div>
-
-      <div className="project-info-item">
-        <span>Deliverables</span>
-        <p>Interactive installation, functional prototypes &amp; technical documentation</p>
-      </div>
-    </div>
-
     <section className="project-process pc-process">
 
       {/* 01 Concept */}
@@ -44,7 +11,7 @@ return (
           <span className="equia-heading-number">01</span> THE CONCEPT
         </span>
 
-        <h2>Your presence changes everything.</h2>
+        <h2>Your presence changes everything<span className="heading-accent">.</span></h2>
 
         <p>
           This interactive art installation explores curiosity,
@@ -112,7 +79,7 @@ return (
           <span className="equia-heading-number">02</span> INTERACTION DESIGN
         </span>
 
-        <h2>Influence rather than control.</h2>
+        <h2>Influence rather than control<span className="heading-accent">.</span></h2>
 
         <p>
           The experience was designed around two contrasting
@@ -172,7 +139,7 @@ return (
           </figure>
 
           <div>
-            <h3>Designing for discovery.</h3>
+            <h3>Designing for discovery</h3>
 
             <p>
               Rather than providing complete control over
@@ -210,7 +177,7 @@ return (
           <span className="equia-heading-number">03</span> TECHNICAL DEVELOPMENT
         </span>
 
-        <h2>Connecting physical and digital interactions.</h2>
+        <h2>Connecting physical and digital interactions<span className="heading-accent">.</span></h2>
 
         <p>
           The installation combines Arduino-based capacitive
@@ -260,7 +227,7 @@ return (
           </figure>
 
           <div>
-            <h3>Building the physical system.</h3>
+            <h3>Building the physical system</h3>
 
             <p>
               I developed a dual-sensor circuit using an
@@ -313,7 +280,7 @@ return (
         </div>
 
         <h3 className="pc-subheading">
-          Refining sensor reliability.
+          Refining sensor reliability
         </h3>
 
         <p>
@@ -368,7 +335,7 @@ return (
           <span className="equia-heading-number">04</span> EXPERIMENTATION
         </span>
 
-        <h2>Building complexity through iteration.</h2>
+        <h2>Building complexity through iteration<span className="heading-accent">.</span></h2>
 
         <p>
           The Processing environment was developed
@@ -414,7 +381,7 @@ return (
         </div>
 
         <h3 className="pc-subheading">
-          Developing the visual environment.
+          Developing the visual environment
         </h3>
 
         <p>
@@ -548,7 +515,7 @@ return (
                 />
 
                 <figcaption>
-                  Project development documentation.
+                  Connecting interaction design intentions with theory.
                 </figcaption>
               </figure>
             </div>
@@ -562,7 +529,7 @@ return (
           <span className="equia-heading-number">05</span> PHYSICAL INSTALLATION
         </span>
 
-        <h2>Bringing the experience into a physical space.</h2>
+        <h2>Bringing the experience into a physical space<span className="heading-accent">.</span></h2>
 
         <p>
           The working installation was presented as a
@@ -592,7 +559,7 @@ return (
           </figure>
 
           <div>
-            <h3>Physical integration and testing.</h3>
+            <h3>Physical integration and testing</h3>
 
             <p>
               The installation brought together the
@@ -613,19 +580,19 @@ return (
               Tested interactions
             </h3>
 
-            <div className="pc-testing-list">
-              <span>Independent sensor detection</span>
-              <span>Hover and touch recognition</span>
-              <span>Simultaneous sensor interaction</span>
-              <span>Serial communication</span>
-              <span>Marble collisions and boundary behaviour</span>
-              <span>Physical tabletop interaction</span>
-            </div>
+            <ul className="pc-testing-list">
+              <li>Independent sensor detection</li>
+              <li>Hover and touch recognition</li>
+              <li>Simultaneous sensor interaction</li>
+              <li>Serial communication</li>
+              <li>Marble collisions and boundary behaviour</li>
+              <li>Physical tabletop interaction</li>
+            </ul>
           </div>
         </div>
 
         <h3 className="pc-subheading">
-          Responding to feedback.
+          Responding to feedback
         </h3>
 
         <p>
@@ -674,7 +641,7 @@ return (
           <span className="equia-heading-number">06</span> FINAL OUTCOME
         </span>
 
-        <h2>An environment shaped by interaction.</h2>
+        <h2>An environment shaped by interaction<span className="heading-accent">.</span></h2>
 
         <p>
           The final project demonstrates how physical
@@ -701,7 +668,7 @@ return (
           </video>
 
           <figcaption>
-            Final submitted project video documenting
+            Project overview video documenting
             the concept, technical development, physical
             demonstration and subsequent refinements.
           </figcaption>
@@ -714,7 +681,7 @@ return (
           <span className="equia-heading-number">07</span> REFLECTION
         </span>
 
-        <h2>Designing through code and experimentation.</h2>
+        <h2>Designing through code and experimentation<span className="heading-accent">.</span></h2>
 
         <p>
           This project strengthened my understanding of
