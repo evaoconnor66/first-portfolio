@@ -3,39 +3,6 @@ export default function NosNua() {
 
 return (
   <>
-    {/* Project information */}
-    <div className="project-quick-info equia-project-info">
-      <div className="project-info-item">
-        <span>My Role</span>
-        <p>Design &amp; Marketing Intern</p>
-      </div>
-
-      <div className="project-info-item">
-        <span>Project Type</span>
-        <p>Industry Placement</p>
-      </div>
-
-      <div className="project-info-item">
-        <span>Year</span>
-        <p>2025</p>
-      </div>
-
-      <div className="project-info-item">
-        <span>Duration</span>
-        <p>9 months + continued support</p>
-      </div>
-
-      <div className="project-info-item">
-        <span>Tools</span>
-        <p>Affinity Suite, Figma, Canva &amp; Shopify</p>
-      </div>
-
-      <div className="project-info-item">
-        <span>Deliverables</span>
-        <p>Packaging, e-commerce, photography &amp; digital content</p>
-      </div>
-    </div>
-
     <section className="project-process nos-nua-process">
 
       {/* 01 Overview and Contribution */}
@@ -47,24 +14,18 @@ return (
         <h2>Bringing a product to market.</h2>
 
         <p>
-          During my industry placement with PDPA Research, I worked
-          across the development and launch of Nós-Nua, an Irish
-          dance accessories brand. My responsibilities spanned
-          packaging design, regulatory research, e-commerce
-          development, photography and digital marketing, helping
-          create a consistent customer experience across physical
-          and digital touchpoints.
+          During my industry placement with PDPA Research, I contributed
+          to the development and commercial launch of Nós-Nua, an Irish
+          dance accessories brand. My role connected physical packaging,
+          e-commerce, product photography and digital marketing.
         </p>
 
         <div className="nos-nua-contribution-grid">
           <div>
             <h3>Packaging &amp; product communication</h3>
-
             <div className="equia-contribution-list">
-              <span>Retail and display packaging design</span>
-              <span>Packaging and labelling regulatory research</span>
-              <span>Material and product information</span>
-              <span>Packaging prototyping and refinement</span>
+              <span>Retail packaging design and prototyping</span>
+              <span>Regulatory and labelling research</span>
               <span>Print-ready artwork preparation</span>
               <span>Customer-facing instructional content</span>
             </div>
@@ -72,13 +33,10 @@ return (
 
           <div>
             <h3>Digital &amp; brand experience</h3>
-
             <div className="equia-contribution-list">
-              <span>Website design in Figma</span>
-              <span>Shopify development and website launch</span>
+              <span>Website design and Shopify development</span>
               <span>Product and lifestyle photography</span>
               <span>Photographic editing and retouching</span>
-              <span>Instagram launch and management</span>
               <span>Social media content and campaign planning</span>
             </div>
           </div>
@@ -124,16 +82,7 @@ return (
             </figcaption>
           </figure>
 
-          <figure>
-            <img
-              src={`${import.meta.env.BASE_URL}images/nos nua/nos-nua-packaging-02.png`}
-              alt="Finished packaging for black and white lace twists"
-              loading="lazy"
-            />
-            <figcaption>
-              Packaging for the black and white product variants.
-            </figcaption>
-          </figure>
+          
         </div>
 
         <div className="nos-nua-packaging-details">
@@ -242,44 +191,50 @@ return (
 
         <p>
           I produced and edited product and lifestyle photography
-          for the Nós-Nua website and promotional channels.
-          The photography focused on communicating the product's
-          appearance, application and connection to Irish dance,
-          while maintaining a consistent visual style across
-          digital and commercial materials.
+          for the Nós-Nua e-commerce website and promotional channels.
+          The photography focused on demonstrating how the lace twists
+          are used, while capturing their connection to Irish dance.
         </p>
 
-        {/* Finished product photography */}
         <div className="nos-nua-product-grid">
           <figure>
             <img
-              src={`${import.meta.env.BASE_URL}images/nos nua/nos-nua-product-01.jpg`}
-              alt="Edited product photograph of an Irish dance shoe fitted with Nós-Nua lace twists"
+              src={`${import.meta.env.BASE_URL}images/nos nua/nos-nua-final-01.avif`}
+              alt="Irish dancer wearing Nós-Nua lace twists"
               loading="lazy"
             />
           </figure>
 
           <figure>
             <img
-              src={`${import.meta.env.BASE_URL}images/nos nua/nos-nua-product-02.jpg`}
-              alt="Edited product photograph showing Nós-Nua lace twists on an Irish dance shoe"
+              src={`${import.meta.env.BASE_URL}images/nos nua/nos-nua-final-02.avif`}
+              alt="Irish dancers preparing their shoes using lace twists"
               loading="lazy"
             />
           </figure>
         </div>
 
         <p className="nos-nua-gallery-caption">
-          Final edited product photography created for the
-          e-commerce website and promotional materials.
+          Final commercial photography created for the Nós-Nua e-commerce website.
         </p>
 
-        {/* Original studio photography */}
+        <figure className="nos-nua-lifestyle">
+          <img
+            src={`${import.meta.env.BASE_URL}images/nos nua/nos-nua-lifestyle-01.png`}
+            alt="Lifestyle photography of Irish dancers wearing Nós-Nua lace twists"
+            loading="lazy"
+          />
+          <figcaption>
+            Lifestyle photography showcasing the product in its intended environment.
+          </figcaption>
+        </figure>
+
         <h3 className="nos-nua-gallery-heading">
-          Behind the photography.
+          Behind the photography
         </h3>
 
         <div className="nos-nua-studio-grid">
-          {["01", "02", "03", "04", "05", "06"].map((number) => (
+          {["01", "02", "04", "06"].map((number) => (
             <figure key={number}>
               <img
                 src={`${import.meta.env.BASE_URL}images/nos nua/nos-nua-studio-${number}.jpg`}
@@ -291,22 +246,9 @@ return (
         </div>
 
         <p className="nos-nua-gallery-caption">
-          Original studio photography exploring product
-          presentation, composition and different viewpoints.
+          Studio photography exploring different compositions,
+          product details and viewpoints.
         </p>
-
-        {/* Lifestyle photography */}
-        <figure className="nos-nua-lifestyle">
-          <img
-            src={`${import.meta.env.BASE_URL}images/nos nua/nos-nua-lifestyle-01.png`}
-            alt="Lifestyle photograph of Irish dancers wearing dance shoes fitted with lace twists"
-            loading="lazy"
-          />
-          <figcaption>
-            Lifestyle photography connecting the product
-            with its intended users and environment.
-          </figcaption>
-        </figure>
       </section>
 
       {/* 05 Social Media */}
@@ -372,35 +314,19 @@ return (
         <h2>Designing beyond the concept.</h2>
 
         <p>
-          Working with Nós-Nua gave me practical experience
-          in bringing a commercial product to market.
-          It allowed me to work across physical packaging,
-          digital experiences and visual communication,
-          while responding to real production requirements,
-          regulatory considerations and business needs.
+          My placement gave me an understanding of what it takes to bring
+          a product to market beyond the initial design concept.
+          Working across packaging, e-commerce and visual communication
+          taught me how design decisions respond to manufacturing,
+          regulatory requirements and commercial needs.
         </p>
 
-        <div className="nos-nua-reflection-grid">
-          <div>
-            <h3>Commercial design experience</h3>
-            <p>
-              I developed a stronger understanding of how
-              design decisions translate into manufactured
-              packaging, customer-facing experiences and
-              commercial deliverables.
-            </p>
-          </div>
-
-          <div>
-            <h3>Cross-disciplinary development</h3>
-            <p>
-              Taking responsibility across multiple areas
-              strengthened my ability to work independently,
-              adapt to different design challenges and
-              maintain consistency throughout a product launch.
-            </p>
-          </div>
-        </div>
+        <p>
+          Taking responsibility across different areas also strengthened
+          my independence, adaptability and ability to maintain a
+          consistent customer experience across physical and digital
+          touchpoints.
+        </p>
       </section>
 
     </section>

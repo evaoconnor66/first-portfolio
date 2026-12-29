@@ -1,348 +1,218 @@
-/* ==================================================
-   nos nua - CASE STUDY
+/* NÓS-NUA CASE STUDY */
 
-   Controls styling unique to this project.
-   ================================================== */
-/* ========================================
-   NÓS-NUA CASE STUDY
-======================================== */
-
-/* Shared section styling */
-
-:where([data-project="nos-nua"]) .nos-nua-process {
-  border-top: none;
+[data-project="nos-nua"] .nos-nua-process {
+  border-top: 0;
+  --nos-gap: 24px;
+  --nos-radius: 8px;
 }
 
-:where([data-project="nos-nua"]) .nos-nua-overview {
-  border-top: none;
+[data-project="nos-nua"] .nos-nua-overview {
+  border-top: 0;
+  padding-top: 0;
 }
 
-:where([data-project="nos-nua"]) .nos-nua-process .equia-sense-section > p {
-  max-width: none;
-  width: 100%;
+/* Project opening */
+
+[data-project="nos-nua"] .case-study-hero {
+  min-height: 0;
+  height: auto;
 }
 
-:where([data-project="nos-nua"]) .nos-nua-process figure {
+[data-project="nos-nua"] .case-study-hero-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 460px;
+  object-fit: contain;
+  margin-inline: auto;
+  border-radius: 8px;
+}
+
+/* Shared text and images */
+
+[data-project="nos-nua"] .nos-nua-process figure {
   margin: 0;
   min-width: 0;
 }
 
-:where([data-project="nos-nua"]) .nos-nua-process figure img {
+[data-project="nos-nua"] .nos-nua-process img {
   display: block;
   width: 100%;
+  height: auto;
+  border-radius: var(--nos-radius);
+  box-sizing: border-box;
 }
 
-:where([data-project="nos-nua"]) .nos-nua-process figcaption,
-:where([data-project="nos-nua"]) .nos-nua-process .nos-nua-gallery-caption {
+[data-project="nos-nua"] .nos-nua-process figcaption,
+[data-project="nos-nua"] .nos-nua-process .nos-nua-gallery-caption {
   font-size: 13px;
   line-height: 1.5;
-  color: #777;
-  margin-top: 12px;
-  text-align: center;
-  max-width: none;
+  color: #707070;
+  margin: 12px 0 0;
+  text-align: left;
 }
 
-
-/* Shared two-column text layouts */
-
-:where([data-project="nos-nua"]) .nos-nua-contribution-grid,
-:where([data-project="nos-nua"]) .nos-nua-packaging-details,
-:where([data-project="nos-nua"]) .nos-nua-website-details,
-:where([data-project="nos-nua"]) .nos-nua-social-details,
-:where([data-project="nos-nua"]) .nos-nua-reflection-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 48px;
-  margin-top: 32px;
+[data-project="nos-nua"] .nos-nua-process .equia-sense-section > p {
+  max-width: 85ch;
 }
 
-:where([data-project="nos-nua"]) .nos-nua-contribution-grid h3,
-:where([data-project="nos-nua"]) .nos-nua-packaging-details h3,
-:where([data-project="nos-nua"]) .nos-nua-website-details h3,
-:where([data-project="nos-nua"]) .nos-nua-social-details h3,
-:where([data-project="nos-nua"]) .nos-nua-reflection-grid h3,
-:where([data-project="nos-nua"]) .nos-nua-gallery-heading {
+[data-project="nos-nua"] .nos-nua-process h3 {
   font-size: 20px;
-  font-weight: 600;
   margin: 0 0 12px;
 }
 
-:where([data-project="nos-nua"]) .nos-nua-packaging-details p,
-:where([data-project="nos-nua"]) .nos-nua-website-details p,
-:where([data-project="nos-nua"]) .nos-nua-social-details p,
-:where([data-project="nos-nua"]) .nos-nua-reflection-grid p {
-  max-width: none;
-  margin: 0;
-  line-height: 1.7;
-}
+/* Two-column information */
 
-
-/* 01 Overview and contribution */
-
-:where([data-project="nos-nua"]) .nos-nua-contribution-grid {
+[data-project="nos-nua"] :is(
+  .nos-nua-contribution-grid,
+  .nos-nua-packaging-details,
+  .nos-nua-website-details,
+  .nos-nua-social-details
+) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 32px;
   margin-top: 28px;
 }
 
-:where([data-project="nos-nua"]) .nos-nua-contribution-grid h3 {
-  margin-bottom: 16px;
-}
-
-:where([data-project="nos-nua"]) .nos-nua-contribution-grid .equia-contribution-list {
+[data-project="nos-nua"] .nos-nua-contribution-grid
+.equia-contribution-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
+/* Packaging */
 
-/* 02 Packaging design */
-
-:where([data-project="nos-nua"]) .nos-nua-packaging-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-  margin-top: 32px;
-  align-items: start;
-}
-
-:where([data-project="nos-nua"]) .nos-nua-packaging-grid img {
-  height: 420px;
-  object-fit: contain;
-}
-
-
-/* 03 Website design */
-
-:where([data-project="nos-nua"]) .nos-nua-website-grid {
-  display: grid;
-  grid-template-columns: 1.65fr 1fr;
-  gap: 32px;
-  align-items: center;
-  margin-top: 32px;
-}
-
-:where([data-project="nos-nua"]) .nos-nua-website-desktop img {
-  height: auto;
-  object-fit: contain;
-}
-
-:where([data-project="nos-nua"]) .nos-nua-website-mobile {
+[data-project="nos-nua"] .nos-nua-packaging-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: var(--nos-gap);
   align-items: start;
+  margin-top: 28px;
 }
 
-:where([data-project="nos-nua"]) .nos-nua-website-mobile img {
-  height: 420px;
+[data-project="nos-nua"] .nos-nua-packaging-grid img {
+  height: clamp(260px, 30vw, 380px);
   object-fit: contain;
 }
 
-:where([data-project="nos-nua"]) .nos-nua-website-mobile > figcaption {
+/* Website */
+
+[data-project="nos-nua"] .nos-nua-website-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: var(--nos-gap);
+  align-items: start;
+  margin-top: 28px;
+}
+
+[data-project="nos-nua"] .nos-nua-website-mobile {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+[data-project="nos-nua"] .nos-nua-website-mobile img {
+  object-fit: contain;
+  max-height: 420px;
+}
+
+[data-project="nos-nua"] .nos-nua-website-mobile > figcaption {
   grid-column: 1 / -1;
   margin-top: 0;
 }
 
+/* Photography */
 
-/* 04 Product photography */
-
-:where([data-project="nos-nua"]) .nos-nua-product-grid {
+[data-project="nos-nua"] .nos-nua-product-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  margin-top: 32px;
+  gap: var(--nos-gap);
+  margin-top: 28px;
 }
 
-:where([data-project="nos-nua"]) .nos-nua-product-grid img {
-  height: 440px;
+[data-project="nos-nua"] .nos-nua-product-grid img {
+  height: auto;
+  aspect-ratio: 3 / 4;
   object-fit: contain;
 }
 
-
-/* Original studio photography */
-
-:where([data-project="nos-nua"]) .nos-nua-gallery-heading {
-  margin-top: 40px;
-  margin-bottom: 20px;
+[data-project="nos-nua"] .nos-nua-process .nos-nua-gallery-heading {
+  margin: 32px 0 20px;
 }
 
-:where([data-project="nos-nua"]) .nos-nua-studio-grid {
+[data-project="nos-nua"] .nos-nua-studio-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
+  align-items: start;
 }
 
-:where([data-project="nos-nua"]) .nos-nua-studio-grid img {
+[data-project="nos-nua"] .nos-nua-studio-grid img {
   aspect-ratio: 3 / 4;
   object-fit: cover;
 }
 
-
-/* Lifestyle photography */
-
-:where([data-project="nos-nua"]) .nos-nua-process .nos-nua-lifestyle {
-  margin-top: 40px;
+[data-project="nos-nua"] .nos-nua-process .nos-nua-lifestyle {
+  margin-top: 28px;
 }
 
-:where([data-project="nos-nua"]) .nos-nua-lifestyle img {
+[data-project="nos-nua"] .nos-nua-lifestyle img {
   height: auto;
-  max-height: 580px;
   object-fit: contain;
 }
 
+/* Social media */
 
-/* 05 Social media */
-
-:where([data-project="nos-nua"]) .nos-nua-social-grid {
+[data-project="nos-nua"] .nos-nua-social-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-  margin-top: 32px;
+  gap: 20px;
+  margin-top: 28px;
 }
 
-:where([data-project="nos-nua"]) .nos-nua-social-grid img {
+[data-project="nos-nua"] .nos-nua-social-grid img {
   aspect-ratio: 1 / 1;
   object-fit: contain;
 }
 
-
-/* 06 Reflection */
-
-:where([data-project="nos-nua"]) .nos-nua-reflection-grid {
-  margin-top: 28px;
-}
-
-
-/* Tablet */
-
-@media (max-width: 1024px) {
-
-  :where([data-project="nos-nua"]) .nos-nua-packaging-grid img {
-    height: 340px;
-  }
-
-  :where([data-project="nos-nua"]) .nos-nua-website-mobile img {
-    height: 340px;
-  }
-
-  :where([data-project="nos-nua"]) .nos-nua-product-grid img {
-    height: 360px;
-  }
-
-  :where([data-project="nos-nua"]) .nos-nua-studio-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-}
-
-
-/* Mobile */
+/* Responsive layouts */
 
 @media (max-width: 768px) {
-
-  :where([data-project="nos-nua"]) .nos-nua-contribution-grid,
-  :where([data-project="nos-nua"]) .nos-nua-packaging-details,
-  :where([data-project="nos-nua"]) .nos-nua-website-details,
-  :where([data-project="nos-nua"]) .nos-nua-social-details,
-  :where([data-project="nos-nua"]) .nos-nua-reflection-grid,
-  :where([data-project="nos-nua"]) .nos-nua-website-grid {
+  [data-project="nos-nua"] :is(
+    .nos-nua-contribution-grid,
+    .nos-nua-packaging-details,
+    .nos-nua-website-details,
+    .nos-nua-social-details,
+    .nos-nua-website-grid,
+    .nos-nua-packaging-grid
+  ) {
     grid-template-columns: 1fr;
     gap: 24px;
   }
 
-  :where([data-project="nos-nua"]) .nos-nua-packaging-grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-
-  :where([data-project="nos-nua"]) .nos-nua-packaging-grid img {
-    height: auto;
-    max-height: 420px;
-  }
-
-  :where([data-project="nos-nua"]) .nos-nua-website-mobile img {
-    height: auto;
-    max-height: 420px;
-  }
-
-  :where([data-project="nos-nua"]) .nos-nua-product-grid {
-    gap: 16px;
-  }
-
-  :where([data-project="nos-nua"]) .nos-nua-product-grid img {
-    height: auto;
-  }
-
-  :where([data-project="nos-nua"]) .nos-nua-studio-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  :where([data-project="nos-nua"]) .nos-nua-social-grid {
+  [data-project="nos-nua"] :is(
+    .nos-nua-studio-grid,
+    .nos-nua-social-grid
+  ) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
   }
 
-  :where([data-project="nos-nua"]) .nos-nua-lifestyle img {
-    max-height: none;
+  [data-project="nos-nua"] .nos-nua-packaging-grid img {
+    height: auto;
+    max-height: 380px;
   }
 
+  [data-project="nos-nua"] .nos-nua-product-grid img {
+    height: auto;
+  }
+
+  [data-project="nos-nua"] .case-study-hero-image {
+    max-height: 320px;
+  }
 }
-
-
-/* Small mobile screens */
-
-@media (max-width: 480px) {
-
-  :where([data-project="nos-nua"]) .nos-nua-product-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  :where([data-project="nos-nua"]) .nos-nua-studio-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  :where([data-project="nos-nua"]) .nos-nua-website-mobile {
-    gap: 12px;
-  }
-
-}
-
-/* ========================================
-   NÓS-NUA FINAL VISUAL REFINEMENTS
-======================================== */
-
-@media (min-width: 1025px) {
-
-  :where([data-project="nos-nua"]) .nos-nua-product-grid {
-    gap: 24px;
-  }
-
-  :where([data-project="nos-nua"]) .nos-nua-product-grid img {
-    height: 360px;
-    object-fit: contain;
-  }
-
-  :where([data-project="nos-nua"]) .nos-nua-social-grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 16px;
-  }
-
-  :where([data-project="nos-nua"]) .nos-nua-social-grid img {
-    aspect-ratio: 1 / 1;
-    object-fit: contain;
-  }
-
-}
-
-@media (min-width: 769px) and (max-width: 1024px) {
-
-  :where([data-project="nos-nua"]) .nos-nua-social-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-  }
-
-}
-
-
-
