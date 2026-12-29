@@ -18,39 +18,6 @@ function handleResearchMainToggle(open: boolean) {
 return (
  <>
 
-{/* Summarises the Equia project information */}
-<div className="project-quick-info equia-project-info">
-  <div className="project-info-item">
-    <span>My Role</span>
-    <p>Eva O'Connor — Individual Product Designer</p>
-  </div>
-
-  <div className="project-info-item">
-    <span>Project Type</span>
-    <p>Individual Final Year Project</p>
-  </div>
-
-  <div className="project-info-item">
-    <span>Year</span>
-    <p>2025–2026</p>
-  </div>
-
-  <div className="project-info-item">
-    <span>Duration</span>
-    <p>6 months</p>
-  </div>
-
-  <div className="project-info-item">
-    <span>Tools</span>
-    <p>SolidWorks, Blender, Figma, Affinity &amp; Arduino</p>
-  </div>
-
-  <div className="project-info-item">
-    <span>Deliverables</span>
-    <p>Physical prototypes, digital experience &amp; product visualisation</p>
-  </div>
-</div>
-
 {/* Introduces the Equia challenge and contribution */}
 <div className="project-overview-grid equia-project-overview">
   <div className="project-overview-item">
@@ -58,14 +25,14 @@ return (
       <span className="equia-heading-number">01</span> The Challenge
     </span>
 
-    <h2>Recognising the unseen.</h2>
+    <h2>Recognising the unseen<span className="heading-accent">.</span></h2>
 
     <p>
-      Equine back discomfort can be difficult to identify during everyday riding routines, particularly before visible signs of discomfort develop.
+      Equine back discomfort can be difficult to recognise during everyday riding and care routines, particularly before visible signs develop.
     </p>
 
     <p>
-      Equia explores how product design and technology could support earlier awareness and more accessible preventative care.
+      Equia explores how physical products and digital technology could help riders recognise changes earlier and make more informed decisions about their horses' wellbeing.
     </p>
   </div>
 
@@ -74,8 +41,9 @@ return (
       <span className="equia-heading-number">02</span> My Contribution
     </span>
 
-    <h2>What I did.</h2>
+    <h2>What I did<span className="heading-accent">.</span></h2>
 
+    <p>As an individual final year design project, I led the entire process from initial research through to product development, prototyping and evaluation.</p>
     <div className="equia-contribution-list">
       <span>User-centred research</span>
       <span>Concept development</span>
@@ -95,11 +63,11 @@ return (
     <span className="project-section-label">
       <span className="equia-heading-number">03</span> THE SOLUTION
     </span>
-    <h2>One connected experience.</h2>
+    <h2>One connected experience<span className="heading-accent">.</span></h2>
   </div>
 
   <p className="equia-solution-introduction">
-    Equia brings together physical product design and digital technology to explore a more accessible approach to equine back monitoring and recovery.
+    Three complementary products bring monitoring, recovery support and digital guidance together within one equine care system.
   </p>
 
   <div className="equia-product-showcase">
@@ -113,7 +81,7 @@ return (
       <span className="equia-product-number"><span className="equia-heading-number">01</span> MONITOR</span>
       <h3>Equia Sense</h3>
       <p>
-        A handheld monitoring device designed to support riders in recognising changes across the horse's back during routine care.
+        A handheld monitoring device designed to help riders identify changes in heat and sensitivity across the horse's back.
       </p>
     </article>
 
@@ -127,7 +95,7 @@ return (
       <span className="equia-product-number"><span className="equia-heading-number">02</span> RECOVER</span>
       <h3>Equia Restore</h3>
       <p>
-        A proposed recovery rug combining textile product design with temperature-based recovery support.
+        A proposed therapeutic recovery rug designed to support temperature-based recovery as part of everyday equine care.
       </p>
     </article>
 
@@ -141,7 +109,7 @@ return (
       <span className="equia-product-number"><span className="equia-heading-number">03</span> CONNECT</span>
       <h3>Equia App</h3>
       <p>
-        A connected mobile experience designed to guide monitoring sessions, present accessible feedback and support ongoing care routines.
+        A mobile experience that guides monitoring sessions, translates readings into accessible feedback and supports ongoing care routines.
       </p>
     </article>
   </div>
@@ -150,7 +118,7 @@ return (
 <section className="project-process">
 <section className="equia-research">
   <span className="project-section-label"><span className="equia-heading-number">04</span> RESEARCH &amp; DISCOVERY</span>
-  <h2>Understanding the horse and rider.</h2>
+  <h2>Understanding the horse and rider<span className="heading-accent">.</span></h2>
 
   <div className="equia-research-main">
     <div className="equia-research-image">
@@ -163,24 +131,15 @@ return (
     <div className="equia-research-copy">
       <h3>Designing around real needs.</h3>
       <p>
-        I investigated the relationship between equine anatomy, saddle fit, movement and behavioural changes, with a particular focus on developing horses aged two to six.
+        My research explored the relationship between equine anatomy, saddle fit, movement and behaviour, focusing particularly on developing horses aged two to six.
       </p>
       <p>
-        My research identified a gap between professional assessment and the tools available to riders during everyday care.
+        I identified a gap between professional assessment and the tools available to riders during everyday care.
       </p>
 
-      <EquiaResearchExpandable
-        mainOpen={researchOpen}
-        activeCategory={researchCategory}
-        onMainToggle={handleResearchMainToggle}
-        onCategoryChange={setResearchCategory}
-      />
+      <p>This highlighted an opportunity to support riders in recognising changes earlier, without replacing professional assessment.</p>
     </div>
   </div>
-
-  {researchOpen && researchCategory && (
-    <EquiaResearchDetail category={researchCategory} />
-  )}
 
   <div className="equia-research-findings">
     <h3>What the research revealed.</h3>
@@ -193,36 +152,52 @@ return (
       <div>
         <span>02</span>
         <h4>Behaviour matters</h4>
-        <p>Subtle changes in behaviour may be early indicators of discomfort.</p>
+        <p>Subtle behavioural changes may be early indicators of discomfort.</p>
       </div>
       <div>
         <span>03</span>
         <h4>Anatomy changes</h4>
-        <p>Developing horses undergo muscular changes that can affect saddle suitability.</p>
+        <p>Muscular development can affect saddle suitability over time.</p>
       </div>
       <div>
         <span>04</span>
         <h4>Everyday practicality</h4>
-        <p>Equipment needs to suit busy, wet and muddy yard environments.</p>
+        <p>Equipment must accommodate busy, wet and muddy yard environments.</p>
       </div>
       <div>
         <span>05</span>
         <h4>Accessibility and confidence</h4>
-        <p>Riders need clearer, more accessible guidance.</p>
+        <p>Riders need accessible information that supports informed decisions.</p>
       </div>
       <div>
         <span>06</span>
         <h4>Trust and discretion</h4>
-        <p>Solutions should feel intuitive and integrate naturally into existing routines.</p>
+        <p>New products should integrate naturally into existing care routines.</p>
       </div>
     </div>
+  </div>
+  <div className="equia-research-implication">
+    <span className="equia-research-implication-label">Design Direction</span>
+    <h3>Earlier awareness, not diagnosis.</h3>
+    <p>These findings shaped a design direction centred on accessible monitoring, practical recovery support and clear digital feedback that could fit naturally into everyday equine care.</p>
+  </div>
+  <div className="equia-research-methodology">
+    <EquiaResearchExpandable
+        mainOpen={researchOpen}
+        activeCategory={researchCategory}
+        onMainToggle={handleResearchMainToggle}
+        onCategoryChange={setResearchCategory}
+      />
+    {researchOpen && researchCategory && (
+      <EquiaResearchDetail category={researchCategory} />
+    )}
   </div>
 </section>
   <section className="equia-concept-exploration">
     <span className="project-section-label"><span className="equia-heading-number">05</span> CONCEPT EXPLORATION</span>
-    <h2>Exploring the possibilities.</h2>
+    <h2>Exploring the possibilities<span className="heading-accent">.</span></h2>
     <p className="equia-concept-introduction">
-      Following my research, I explored a range of physical product concepts addressing equine comfort, movement, accessibility and everyday care. This allowed me to investigate different approaches before narrowing the project into more developed design directions.
+      I explored six initial ideas addressing equine comfort, movement and everyday care before developing three distinct product directions.
     </p>
     <details className="portfolio-expandable equia-research-expandable equia-ideation-disclosure">
       <summary>
@@ -258,7 +233,7 @@ return (
     <div className="equia-developed-concepts">
       <h3>Developing three directions.</h3>
       <p>
-        The initial exploration evolved into three more defined product concepts, each approaching equine comfort and preventative care from a different perspective.
+        Each concept addressed a different opportunity identified through research.
       </p>
       <div className="equia-developed-grid">
         {[
@@ -279,21 +254,21 @@ return (
     </div>
 
     <div className="equia-concept-direction">
-      <h3>From individual products to a connected system.</h3>
       <div className="equia-concept-direction-layout">
         <div className="equia-concept-direction-copy">
+          <h3>From individual products to a connected system.</h3>
           <p>
-            Following concept evaluation and tutor feedback, I chose to develop a connected system rather than a single standalone product. My research highlighted a gap between recognising equine back discomfort and having accessible tools to respond to it.
+            Market research identified similar adaptive numnah products already available. Following concept evaluation and tutor feedback, I selected monitoring and recovery as stronger opportunities for further development.
           </p>
           <p>
-            By combining monitoring, recovery and a connected digital experience, I aimed to address different stages of everyday equine back care through one cohesive design proposal.
+            A digital experience connects both products, supporting the journey from observation to informed care.
           </p>
         </div>
         <div className="equia-concept-selection-diagram" aria-label="Concept selection diagram showing Adaptive numnah explored but not progressed, and Handheld monitoring and Recovery rug developed into Equia Sense and Equia Restore, connected through Equia App">
           <div className="equia-concept-selection-neutral">
             <span>01</span>
             <strong>Adaptive numnah</strong>
-            <small>Explored but not progressed.</small>
+            <small>Similar approaches already available.</small>
           </div>
           <div className="equia-concept-selection-label">Selected directions</div>
           <div className="equia-concept-selection-products">
@@ -346,14 +321,14 @@ return (
         </div>
         <div className="equia-concept-selection-conclusion">
           <h3>What this meant for Equia</h3>
-          <p>The concept selection process established Equia as a connected product system rather than an individual intervention. This direction created opportunities to explore physical product design, textile development and digital interaction within a shared design language.</p>
+          <p>The selected direction brings physical product design, textile development and digital interaction together within a shared design language.</p>
         </div>
       </details>
     </div>
   </section>
   <section className="equia-sense-section">
     <span className="project-section-label"><span className="equia-heading-number">06</span> EQUIA SENSE</span>
-    <h2>Designing for the hand.</h2>
+    <h2>Designing for the hand<span className="heading-accent">.</span></h2>
     <p className="equia-sense-introduction">
       The development of Equia Sense focused on creating a handheld monitoring device that could be comfortably integrated into everyday equine care. Through iterative sketching, physical modelling and ergonomic exploration, I investigated how form, grip and usability could shape the product experience.
     </p>
@@ -443,7 +418,7 @@ return (
   </section>
   <section className="equia-restore-section">
     <span className="project-section-label"><span className="equia-heading-number">07</span> EQUIA RESTORE</span>
-    <h2>Designing around the horse.</h2>
+    <h2>Designing around the horse<span className="heading-accent">.</span></h2>
     <p className="equia-restore-introduction">
       The development of Equia Restore focused on integrating recovery technology into a practical textile product. Through sketching, pattern development and iterative physical prototyping, I explored how fit, flexibility and construction could support the horse's comfort while accommodating everyday equestrian care routines.
     </p>
@@ -540,7 +515,7 @@ return (
   </section>
   <section className="equia-app-section">
     <span className="project-section-label"><span className="equia-heading-number">08</span> EQUIA APP</span>
-    <h2>Connecting the experience.</h2>
+    <h2>Connecting the experience<span className="heading-accent">.</span></h2>
     <p className="equia-app-introduction">
       The Equia app was designed as the digital connection between Equia Sense and Equia Restore, bringing monitoring, recovery support and long-term tracking into one accessible experience. Through information architecture, user flow mapping, hand-drawn wireframes and digital interface development in Figma, I explored how complex information could be communicated clearly within the practical constraints of an everyday equestrian environment.
     </p>
@@ -704,7 +679,7 @@ return (
   </section>
   <section className="equia-testing-section">
     <span className="project-section-label"><span className="equia-heading-number">09</span> TESTING &amp; EVALUATION</span>
-    <h2>Refining through physical interaction.</h2>
+    <h2>Refining through physical interaction<span className="heading-accent">.</span></h2>
     <p className="equia-technical-introduction">Ergonomic testing was conducted with 10 participants using full-scale physical models to evaluate the comfort, stability and usability of Equia Sense. The evaluation informed further refinements to the product's form, proportions and handheld interaction.</p>
     <div className="equia-testing-layout">
       <figure>
@@ -721,7 +696,7 @@ return (
 
   <section className="equia-engineering-section">
     <span className="project-section-label"><span className="equia-heading-number">10</span> ENGINEERING &amp; MANUFACTURING</span>
-    <h2>Designing beyond the concept.</h2>
+    <h2>Designing beyond the concept<span className="heading-accent">.</span></h2>
     <p className="equia-technical-introduction">Alongside the development of the physical products and digital experience, I explored how Equia could be developed towards manufacture. This included electronic experimentation, CAD modelling, material selection, mechanical assembly, textile construction and considerations for maintenance and repair.</p>
 
     <div className="equia-engineering-subsection">
@@ -809,9 +784,9 @@ return (
 
 {/* 11 Final Outcome */}
 <section className="project-outcome">
-  <p className="equia-section-label">11 FINAL OUTCOME</p>
+  <span className="project-section-label"><span className="equia-heading-number">11</span> Final Outcome</span>
 
-  <h2>Bringing Equia together.</h2>
+  <h2>Bringing Equia together<span className="heading-accent">.</span></h2>
 
   <p>
     Equia brings together physical product design, textile
@@ -836,10 +811,10 @@ return (
 </section>
 
 {/* 12 Reflection */}
-<section className="project-outcome">
-  <p className="equia-section-label">12 REFLECTION</p>
+<section className="project-outcome equia-reflection">
+  <span className="project-section-label"><span className="equia-heading-number">12</span> Reflection</span>
 
-  <h2>Looking back and moving forward.</h2>
+  <h2>Looking back and moving forward<span className="heading-accent">.</span></h2>
 
   <p>
     Equia allowed me to bring together multiple areas of design
@@ -848,6 +823,8 @@ return (
     digital interface design.
   </p>
 
+  <div className="equia-reflection-grid">
+    <div>
   <h3>Project achievements</h3>
 
   <p>
@@ -856,6 +833,8 @@ return (
     interface development.
   </p>
 
+    </div>
+    <div>
   <h3>Future development</h3>
 
   <p>
@@ -863,6 +842,8 @@ return (
     functional integration, testing within equestrian
     environments and validation with equine professionals.
   </p>
+    </div>
+  </div>
 </section>
 
   </>

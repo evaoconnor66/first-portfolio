@@ -7,6 +7,7 @@ import ProjectContents from "../components/ProjectContents";
 
 import { getProjectById } from "../data/projects";
 import { projectMetadata } from "../data/projectMetadata";
+import { projectSections } from "../data/projectSections";
 
 import Equia from "../case-studies/Equia";
 import Align from "../case-studies/Align";
@@ -64,6 +65,9 @@ export default function ProjectDetail() {
       ? "Early insight for better equine care."
       : project.description;
 
+  const hasContents =
+    (projectSections[project.id]?.length ?? 0) > 0;
+
   return (
     <div
       className="project-detail-page"
@@ -90,8 +94,6 @@ export default function ProjectDetail() {
             className={`case-study-opening case-study-opening--${openingLayout}`}
           >
 
-            {/* PROJECT TITLE AND INTRODUCTION */}
-
             <div className="case-study-intro">
 
               {metadata?.annotation && (
@@ -113,8 +115,6 @@ export default function ProjectDetail() {
               </p>
 
             </div>
-
-            {/* PROJECT COVER IMAGE OR VIDEO */}
 
             <div className="case-study-hero">
 
@@ -152,22 +152,30 @@ export default function ProjectDetail() {
 
           </div>
 
-          {/* PROJECT METADATA */}
-
           <ProjectMetadata project={project} />
-
-<ProjectContents
-  key={project.id}
-  projectId={project.id}
-/>
 
         </header>
 
-        {/* INDIVIDUAL CASE STUDY CONTENT */}
+        {/* CASE STUDY LAYOUT */}
 
-        <div className="case-study-body">
+        <div
+          className={`case-study-layout ${
+            hasContents ? "case-study-layout--with-sidebar" : ""
+          }`}
+        >
 
-          {CaseStudy && <CaseStudy />}
+          {hasContents && (
+            <ProjectContents
+              key={project.id}
+              projectId={project.id}
+            />
+          )}
+
+          <div className="case-study-body">
+
+            {CaseStudy && <CaseStudy />}
+
+          </div>
 
         </div>
 

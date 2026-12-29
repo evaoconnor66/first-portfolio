@@ -69,8 +69,6 @@
 }
 
 :where([data-project="equia"]) .equia-solution {
-  border-top: 1px solid #ddd;
-  border-bottom: 1px solid #ddd;
   padding: 36px 0;
   margin: 0 0 48px;
 }
@@ -288,7 +286,6 @@
 }
 
 :where([data-project="equia"]) .equia-research-findings {
-  border-top: 1px solid #ddd;
   margin-top: 40px;
   padding-top: 28px;
 }
@@ -306,9 +303,10 @@
 
 :where([data-project="equia"]) .equia-research-findings-grid span {
   color: var(--project-ink);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 1px;
+  font-family: var(--font-heading);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
 }
 
 :where([data-project="equia"]) .equia-research-findings-grid h4 {
@@ -495,7 +493,6 @@
 }
 
 :where([data-project="equia"]) .equia-concept-direction {
-  border-top: 1px solid #ddd;
   margin-top: 40px;
   padding-top: 28px;
 }
@@ -543,7 +540,7 @@
 
 :where([data-project="equia"]) .equia-concept-selection-neutral span {
   grid-row: 1 / span 2;
-  color: #777;
+  color: var(--color-muted);
   font-size: 11px;
   font-weight: 700;
 }
@@ -579,7 +576,7 @@
   grid-template-columns: 22px 1fr;
   gap: 2px 6px;
   padding: 8px;
-  background: rgba(167, 184, 177, 0.24);
+  background: var(--project-light);
   border-left: 2px solid var(--project-light);
 }
 
@@ -798,7 +795,7 @@
 :where([data-project="equia"]) .equia-sense-section .equia-sense-gallery-caption {
   width: 100%;
   max-width: none !important;
-  color: #777;
+  color: var(--color-muted);
   font-size: 13px;
   line-height: 1.5;
   margin: 14px 0 0;
@@ -927,7 +924,6 @@
 }
 
 :where([data-project="equia"]) .equia-restore-section {
-  border-top: 1px solid #ddd;
   margin: 48px 0;
   padding-top: 36px;
 }
@@ -994,7 +990,7 @@
 }
 
 :where([data-project="equia"]) .equia-restore-section .equia-restore-gallery-caption {
-  color: #777;
+  color: var(--color-muted);
   font-size: 13px;
   line-height: 1.5;
   margin: 14px 0 0;
@@ -1022,7 +1018,7 @@
 }
 
 :where([data-project="equia"]) .equia-restore-textile-strip figcaption {
-  color: #777;
+  color: var(--color-muted);
   font-size: 12px;
   line-height: 1.4;
   text-align: center;
@@ -1128,7 +1124,6 @@
 }
 
 :where([data-project="equia"]) .equia-app-section {
-  border-top: 1px solid #ddd;
   margin: 48px 0;
   padding-top: 36px;
 }
@@ -1203,7 +1198,7 @@
 :where([data-project="equia"]) .equia-app-architecture-grid figcaption,
 :where([data-project="equia"]) .equia-app-wireframe-comparison figcaption,
 :where([data-project="equia"]) .equia-app-screen-grid figcaption {
-  color: #777;
+  color: var(--color-muted);
   font-size: 12px;
   line-height: 1.4;
   margin-top: 10px;
@@ -1319,7 +1314,7 @@
 :where([data-project="equia"]) .equia-app-final-interface-caption {
   width: 100%;
   max-width: none !important;
-  color: #777;
+  color: var(--color-muted);
   font-size: 12px;
   line-height: 1.4;
   margin: 24px 0 30px;
@@ -1379,7 +1374,6 @@
 
 :where([data-project="equia"]) .equia-testing-section,
 :where([data-project="equia"]) .equia-engineering-section {
-  border-top: 1px solid #ddd;
   margin: 48px 0;
   padding-top: 36px;
 }
@@ -1419,7 +1413,7 @@
 
 :where([data-project="equia"]) .equia-testing-layout figcaption,
 :where([data-project="equia"]) .equia-engineering-subsection figcaption {
-  color: #777;
+  color: var(--color-muted);
   font-size: 12px;
   line-height: 1.4;
   margin-top: 10px;
@@ -1608,14 +1602,14 @@
   cursor: pointer;
   list-style: none;
   padding: 16px 18px;
-  background: rgba(167, 184, 177, 0.24);
-  border-radius: 2px;
+  background: var(--project-light);
+  border-radius: 6px;
   transition: background-color 160ms ease;
 }
 
 :where([data-project="equia"]) .portfolio-expandable summary:hover,
 :where([data-project="equia"]) .equia-research-expandable summary:hover {
-  background: rgba(167, 184, 177, 0.38);
+  background: color-mix(in srgb, var(--project-light) 75%, var(--project-primary));
 }
 
 :where([data-project="equia"]) .portfolio-expandable summary:focus-visible,
@@ -1792,7 +1786,7 @@
 :where([data-project="equia"]) .equia-market-table td { text-align: left; vertical-align: top; border-bottom: 1px solid #ddd; padding: 12px 16px 12px 0; }
 :where([data-project="equia"]) .equia-market-table th { font-size: 13px; }
 :where([data-project="equia"]) .equia-market-table td { font-size: 14px; line-height: 1.5; }
-:where([data-project="equia"]) .equia-market-caption { color: #777; font-size: 12px !important; }
+:where([data-project="equia"]) .equia-market-caption { color: var(--color-muted); font-size: 12px !important; }
 
 :where([data-project="equia"]) .equia-timeline {
   display: grid;
@@ -2121,5 +2115,157 @@
   }
 }
 
+/* Equia-specific disclosure indicators */
+:where([data-project="equia"]) details.portfolio-expandable:not([open]) > summary .expandable-disclosure-icon::before {
+  content: "+";
+}
+:where([data-project="equia"]) details.portfolio-expandable[open] > summary .expandable-disclosure-icon::before {
+  content: "−";
+}
 
+/* Research design direction */
+[data-project="equia"] .equia-research-implication {
+  background: var(--project-light);
+  padding: clamp(24px, 3vw, 36px);
+  border-radius: 6px;
+  margin: 36px 0 24px;
+}
+[data-project="equia"] .equia-research-implication-label {
+  display: block;
+  color: var(--project-ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+[data-project="equia"] .equia-research-implication h3 {
+  font-family: var(--font-heading);
+  font-size: clamp(24px, 2.5vw, 32px);
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+[data-project="equia"] .equia-research-implication p {
+  max-width: none;
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 0;
+}
+[data-project="equia"] .equia-research-methodology {
+  width: 100%;
+  margin: 24px 0 0;
+}
 
+/* 08.04 Concept exploration refinement */
+[data-project="equia"] .equia-developed-caption span,
+[data-project="equia"] .equia-ideation-caption {
+  color: var(--project-ink);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+[data-project="equia"] .equia-concept-selection-product {
+  background: var(--project-light);
+  border-color: transparent;
+}
+[data-project="equia"] .equia-concept-selection-product span {
+  color: var(--project-ink);
+  font-size: 22px;
+}
+[data-project="equia"] .equia-concept-selection-product small,
+[data-project="equia"] .equia-concept-selection-neutral small,
+[data-project="equia"] .equia-concept-selection-app small {
+  font-size: 13px;
+  line-height: 1.45;
+}
+[data-project="equia"] .equia-concept-selection-app {
+  background: var(--project-ink);
+  color: #fff;
+}
+[data-project="equia"] .equia-concept-selection-app small,
+[data-project="equia"] .equia-concept-selection-app strong {
+  color: #fff;
+}
+
+/* Equia page consistency pass */
+[data-project="equia"] .case-study-body .heading-accent { color: var(--project-primary); }
+[data-project="equia"] .equia-concept-selection-neutral {
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 16px; row-gap: 6px; padding: 18px 20px; margin-bottom: 24px;
+}
+[data-project="equia"] .equia-concept-selection-label { margin-bottom: 12px; font-size: 12px; }
+[data-project="equia"] .equia-concept-selection-products { gap: 14px; }
+[data-project="equia"] .equia-concept-selection-product {
+  grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; row-gap: 6px;
+  padding: 20px 16px; align-items: center;
+}
+[data-project="equia"] .equia-concept-selection-product span { align-self: center; }
+[data-project="equia"] .equia-concept-selection-connectors { height: 48px; }
+[data-project="equia"] .equia-concept-selection-connectors::before,
+[data-project="equia"] .equia-concept-selection-connectors::after { height: 25px; background: var(--project-primary); }
+[data-project="equia"] .equia-concept-selection-connectors span { top: 24px; background: var(--project-primary); }
+[data-project="equia"] .equia-concept-selection-connectors span::after { height: 24px; background: var(--project-primary); }
+[data-project="equia"] .equia-concept-selection-app { padding: 20px 16px; }
+[data-project="equia"] .equia-sense-prototype-mosaic { margin-inline: auto; }
+[data-project="equia"] .equia-sense-section .equia-sense-prototype-caption { margin: 14px auto 0; text-align: center; }
+[data-project="equia"] .case-study-body .project-outcome,
+[data-project="equia"] .case-study-body .project-outcome > p,
+[data-project="equia"] .case-study-body .equia-solution-introduction,
+[data-project="equia"] .case-study-body .equia-concept-exploration > p,
+[data-project="equia"] .case-study-body .project-process > section > p { width: 100%; max-width: none; }
+@media (max-width: 600px) {
+  [data-project="equia"] .equia-concept-selection-product { padding: 14px 10px; column-gap: 8px; grid-template-columns: minmax(0,1fr); }
+  [data-project="equia"] .equia-concept-selection-product span { grid-row: auto; }
+  [data-project="equia"] .equia-concept-selection-app { width: 85%; }
+  [data-project="equia"] .equia-sense-prototype-mosaic > figure { grid-column: 1 !important; grid-row: auto; }
+}
+
+/* Reflection layout */
+[data-project="equia"] .equia-reflection-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 56px);
+  margin-top: 32px;
+}
+[data-project="equia"] .equia-reflection-grid h3 {
+  margin: 0 0 12px;
+}
+[data-project="equia"] .equia-reflection-grid p {
+  margin: 0;
+  max-width: none;
+  width: 100%;
+}
+@media (max-width: 768px) {
+  [data-project="equia"] .equia-reflection-grid { grid-template-columns: 1fr; }
+}
+
+/* Concept direction alignment */
+[data-project="equia"] .equia-concept-direction-layout {
+  align-items: start;
+  gap: clamp(24px, 4vw, 48px);
+}
+[data-project="equia"] .equia-concept-direction-copy h3 {
+  margin: 0 0 20px;
+  line-height: 1.25;
+}
+[data-project="equia"] .equia-concept-selection-product {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 6px;
+  padding: clamp(14px, 2vw, 22px);
+}
+[data-project="equia"] .equia-concept-selection-product span {
+  grid-row: auto;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+[data-project="equia"] .equia-concept-selection-product strong {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+[data-project="equia"] .equia-concept-selection-connectors::before { left: calc(25% - 3.5px); }
+[data-project="equia"] .equia-concept-selection-connectors::after { right: calc(25% - 3.5px); }
+[data-project="equia"] .equia-concept-selection-connectors span { left: calc(25% - 3.5px); right: calc(25% - 3.5px); }
+@media (max-width: 768px) {
+  [data-project="equia"] .equia-concept-direction-layout { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { projectSections } from "../data/projectSections";
 
 type ProjectContentsProps = {
@@ -13,12 +13,7 @@ export default function ProjectContents({
 
   const sections = projectSections[projectId] ?? emptySections;
 
-  const contentsRef = useRef<HTMLElement>(null);
-  const floatingRef = useRef<HTMLDivElement>(null);
-
-  const [isOpen, setIsOpen] = useState(false);
-  const [floatingOpen, setFloatingOpen] = useState(false);
-  const [showFloating, setShowFloating] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const [progress, setProgress] = useState(0);
 
@@ -62,17 +57,15 @@ export default function ProjectContents({
 
     const updateScroll = () => {
 
-      let current = "";
+      let current = targets[0]?.section.id ?? "";
 
       for (const { section, heading } of targets) {
 
-        if (heading.getBoundingClientRect().top <= 150) {
+        if (heading.getBoundingClientRect().top <= 260) {
           current = section.id;
         }
 
       }
-
-      setActiveSection(current);
 
       const bodyRect = body.getBoundingClientRect();
 
@@ -89,21 +82,12 @@ export default function ProjectContents({
         )
       );
 
-      setProgress(readingProgress);
-
-      const contentsBottom =
-        contentsRef.current?.getBoundingClientRect().bottom;
-
-      const shouldShow =
-        contentsBottom !== undefined &&
-        contentsBottom < 100 &&
-        bodyRect.bottom > 150;
-
-      setShowFloating(shouldShow);
-
-      if (!shouldShow) {
-        setFloatingOpen(false);
+      if (bodyRect.bottom <= window.innerHeight) {
+        current = targets[targets.length - 1]?.section.id ?? "";
       }
+
+      setActiveSection(current);
+      setProgress(readingProgress);
 
     };
 
@@ -121,10 +105,6 @@ export default function ProjectContents({
 
     observer.observe(body);
 
-    if (contentsRef.current) {
-      observer.observe(contentsRef.current);
-    }
-
     return () => {
 
       window.removeEventListener("scroll", updateScroll);
@@ -140,56 +120,6 @@ export default function ProjectContents({
 
   }, [projectId, sections]);
 
-  useEffect(() => {
-
-    if (!floatingOpen) return;
-
-    const handleOutsideClick = (event: PointerEvent) => {
-
-      if (
-        event.target instanceof Node &&
-        !floatingRef.current?.contains(event.target)
-      ) {
-        setFloatingOpen(false);
-      }
-
-    };
-
-    const handleEscape = (event: KeyboardEvent) => {
-
-      if (event.key === "Escape") {
-        setFloatingOpen(false);
-
-        floatingRef.current
-          ?.querySelector<HTMLButtonElement>("button")
-          ?.focus();
-      }
-
-    };
-
-    document.addEventListener(
-      "pointerdown",
-      handleOutsideClick
-    );
-
-    document.addEventListener("keydown", handleEscape);
-
-    return () => {
-
-      document.removeEventListener(
-        "pointerdown",
-        handleOutsideClick
-      );
-
-      document.removeEventListener(
-        "keydown",
-        handleEscape
-      );
-
-    };
-
-  }, [floatingOpen]);
-
   const scrollToSection = (sectionId: string) => {
 
     const target = document.getElementById(
@@ -202,18 +132,21 @@ export default function ProjectContents({
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    setFloatingOpen(false);
+    setMobileOpen(false);
+    setActiveSection(sectionId);
 
     target.setAttribute("tabindex", "-1");
 
-    target.focus({ preventScroll: true });
+    requestAnimationFrame(() => {
 
-    target.scrollIntoView({
-      behavior: reducedMotion ? "auto" : "smooth",
-      block: "start",
+      target.focus({ preventScroll: true });
+
+      target.scrollIntoView({
+        behavior: reducedMotion ? "auto" : "smooth",
+        block: "start",
+      });
+
     });
-
-    setActiveSection(sectionId);
 
   };
 
@@ -221,144 +154,94 @@ export default function ProjectContents({
     availableSections.includes(section.id)
   );
 
-  const renderSectionLinks = () => (
-
-    <ol className="case-study-contents-list">
-
-      {visibleSections.map((section) => (
-
-        <li key={section.id}>
-
-          <button
-            type="button"
-            className={`case-study-contents-link ${
-              activeSection === section.id
-                ? "is-active"
-                : ""
-            }`}
-            aria-current={
-              activeSection === section.id
-                ? "location"
-                : undefined
-            }
-            onClick={() => scrollToSection(section.id)}
-          >
-            {section.label}
-          </button>
-
-        </li>
-
-      ))}
-
-    </ol>
-
-  );
-
   if (sections.length === 0) return null;
 
   return (
-    <>
+
+    <aside className="case-study-sidebar">
 
       <nav
-        ref={contentsRef}
-        className="case-study-contents"
+        className={`case-study-sidebar-nav ${
+          mobileOpen ? "is-open" : ""
+        }`}
         aria-label="Project contents"
       >
 
+        <p className="case-study-sidebar-title">
+          Project contents
+        </p>
+
         <button
           type="button"
-          className="case-study-contents-toggle"
-          aria-expanded={isOpen}
+          className="case-study-sidebar-toggle"
+          aria-expanded={mobileOpen}
           aria-controls={`contents-${projectId}`}
-          onClick={() => setIsOpen(!isOpen)}
+          onClick={() => setMobileOpen(!mobileOpen)}
         >
 
-          <span className="case-study-contents-title">
-            Explore this project
-          </span>
+          <span>Project contents</span>
 
-          <span className="case-study-contents-count">
-            {visibleSections.length} sections
-          </span>
-
-          <span
-            className="case-study-contents-symbol"
-            aria-hidden="true"
-          >
-            {isOpen ? "−" : "+"}
+          <span aria-hidden="true">
+            {mobileOpen ? "−" : "+"}
           </span>
 
         </button>
 
         <div
-          id={`contents-${projectId}`}
-          className="case-study-contents-panel"
-          hidden={!isOpen}
+          className="case-study-reading-track"
+          role="progressbar"
+          aria-label="Project reading progress"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(progress)}
         >
 
-          {renderSectionLinks()}
+          <div
+            className="case-study-reading-fill"
+            style={{ width: `${progress}%` }}
+          />
+
+        </div>
+
+        <div
+          id={`contents-${projectId}`}
+          className="case-study-sidebar-panel"
+        >
+
+          <ol className="case-study-contents-list">
+
+            {visibleSections.map((section) => (
+
+              <li key={section.id}>
+
+                <button
+                  type="button"
+                  className={`case-study-contents-link ${
+                    activeSection === section.id
+                      ? "is-active"
+                      : ""
+                  }`}
+                  aria-current={
+                    activeSection === section.id
+                      ? "location"
+                      : undefined
+                  }
+                  onClick={() => scrollToSection(section.id)}
+                >
+                  {section.label}
+                </button>
+
+              </li>
+
+            ))}
+
+          </ol>
 
         </div>
 
       </nav>
 
-      {showFloating && (
+    </aside>
 
-        <div
-          ref={floatingRef}
-          className="case-study-floating-contents"
-        >
-
-          <button
-            type="button"
-            className="case-study-floating-toggle"
-            aria-expanded={floatingOpen}
-            aria-controls={`floating-contents-${projectId}`}
-            onClick={() => setFloatingOpen(!floatingOpen)}
-          >
-
-            <span>Project contents</span>
-
-            <span
-              className="case-study-floating-symbol"
-              aria-hidden="true"
-            >
-              {floatingOpen ? "−" : "+"}
-            </span>
-
-          </button>
-
-          <div
-            className="case-study-reading-track"
-            role="progressbar"
-            aria-label="Project reading progress"
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={Math.round(progress)}
-          >
-
-            <div
-              className="case-study-reading-fill"
-              style={{ width: `${progress}%` }}
-            />
-
-          </div>
-
-          <nav
-            id={`floating-contents-${projectId}`}
-            className="case-study-floating-panel"
-            aria-label="Floating project contents"
-            hidden={!floatingOpen}
-          >
-
-            {renderSectionLinks()}
-
-          </nav>
-
-        </div>
-
-      )}
-
-    </>
   );
 }
