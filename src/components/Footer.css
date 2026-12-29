@@ -21,26 +21,35 @@
 /* Contact invitation */
 
 .footer-contact {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 20px 32px;
-  padding: 32px 0;
+  padding: clamp(56px, 7vw, 104px) 0;
 }
 
+.footer .footer-label {
+  margin: 0 0 24px;
+  color: var(--project-highlight);
+  font-family: var(--font-handwritten);
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+  line-height: 1.2;
+}
 
-
-
+.footer .footer-intro {
+  margin: 0 0 8px;
+  color: var(--color-white);
+  font-size: clamp(18px, 2vw, 26px);
+  font-weight: 400;
+}
 
 .footer-heading {
-  margin: 0;
+  margin: 0 0 24px;
   color: var(--color-white);
   font-family: var(--font-heading);
-  font-size: clamp(36px, 5vw, 56px);
+  font-size: clamp(64px, 10vw, 144px);
   font-weight: 700;
-  letter-spacing: -0.045em;
-  line-height: 1.1;
+  letter-spacing: -0.065em;
+  line-height: 0.95;
 }
 
 .footer-heading span {
@@ -78,7 +87,7 @@ html[data-theme="personal"] .footer-heading span {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 12px 0;
+  padding: 24px 0;
   border-top: 1px solid rgba(255, 255, 255, 0.15);
 }
 
@@ -130,21 +139,18 @@ html[data-theme="personal"] .footer-heading span {
 
 @media (max-width: 768px) {
   .footer-contact {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-    padding: 28px 0;
+    padding: 56px 0;
   }
 
   .footer-heading {
-    font-size: clamp(32px, 8vw, 48px);
+    font-size: clamp(56px, 13vw, 88px);
   }
 
   .footer-bottom {
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
-    padding: 12px 0 20px;
+    padding: 20px 0 28px;
   }
 
   .footer-links {
@@ -153,5 +159,44 @@ html[data-theme="personal"] .footer-heading span {
 
   .footer .footer-copyright {
     font-size: 13px;
+  }
+}
+
+/* Compact case study footer */
+
+.footer-project .footer-contact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px 32px;
+  padding: 32px 0;
+}
+
+.footer-project .footer-heading {
+  margin: 0;
+  font-size: clamp(36px, 5vw, 56px);
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+
+.footer-project .footer-bottom {
+  padding: 12px 0;
+}
+
+@media (max-width: 768px) {
+  .footer-project .footer-contact {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 28px 0;
+  }
+
+  .footer-project .footer-heading {
+    font-size: clamp(32px, 8vw, 48px);
+  }
+
+  .footer-project .footer-bottom {
+    padding: 12px 0 20px;
   }
 }

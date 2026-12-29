@@ -4,13 +4,24 @@ import { useLocation } from "react-router";
 function Footer() {
   const location = useLocation();
   const compact = location.pathname === "/contact";
+  const isProject = location.pathname.startsWith("/projects/");
 
   return (
-    <footer className={`footer ${compact ? "footer-compact" : ""}`}>
+    <footer className={`footer ${compact ? "footer-compact" : ""} ${isProject ? "footer-project" : ""}`}>
       <div className="footer-inner">
 
         {!compact && (
           <div className="footer-contact">
+            {!isProject && (
+              <>
+                <p className="footer-label">Get in touch</p>
+
+                <p className="footer-intro">
+                  Have something in mind?
+                </p>
+              </>
+            )}
+
             <h2 className="footer-heading">
               Let's talk<span>.</span>
             </h2>
