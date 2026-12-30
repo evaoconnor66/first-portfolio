@@ -87,6 +87,30 @@ function App() {
     root.dataset.theme = themeId;
   }, [theme, themeId]);
 
+  /* Individual browser titles */
+
+  useLayoutEffect(() => {
+    const pageTitles: Record<string, string> = {
+      "/about": "About",
+      "/projects": "Projects",
+      "/contact": "Contact",
+      "/projects/equia": "Equia",
+      "/projects/align": "Align",
+      "/projects/physical-computing": "Interactive Art Installation",
+      "/projects/eve": "EVE - Colour After Dark",
+      "/projects/click-into-the-moment": "Click Into the Moment",
+      "/projects/photography-series": "Photographic Series",
+      "/projects/nos-nua": "Nós-Nua",
+      "/projects/nuvair": "NUVAIR",
+    };
+
+    const pageTitle = pageTitles[location.pathname];
+
+    document.title = pageTitle
+      ? `${pageTitle} | Eva O’Connor`
+      : "Eva O’Connor | Product & Interaction Designer";
+  }, [location.pathname]);
+
   /* Reset scrolling when changing pages */
 
   useLayoutEffect(() => {

@@ -51,10 +51,6 @@ export default function ProjectContents({
 
     });
 
-    setAvailableSections(
-      targets.map(({ section }) => section.id)
-    );
-
     const updateScroll = () => {
 
       let current = targets[0]?.section.id ?? "";
@@ -91,7 +87,13 @@ export default function ProjectContents({
 
     };
 
-    updateScroll();
+    const initialFrame = requestAnimationFrame(() => {
+      setAvailableSections(
+        targets.map(({ section }) => section.id)
+      );
+
+      updateScroll();
+    });
 
     window.addEventListener(
       "scroll",
@@ -106,6 +108,8 @@ export default function ProjectContents({
     observer.observe(body);
 
     return () => {
+
+      cancelAnimationFrame(initialFrame);
 
       window.removeEventListener("scroll", updateScroll);
       window.removeEventListener("resize", updateScroll);

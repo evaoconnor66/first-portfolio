@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import Headshot from "../assets/Headshot.png";
+import Headshot from "../assets/Headshot-optimized.png";
 import { homepageProjects } from "../data/projects";
 import type { Project } from "../data/projects";
 

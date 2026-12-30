@@ -10,12 +10,16 @@ const navigationLinks = [
 ];
 
 function Navbar() {
+  const location = useLocation();
+
+  return <NavbarContent key={location.pathname} />;
+}
+
+function NavbarContent() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(
     () => window.scrollY > 80
   );
-
-  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -32,10 +36,6 @@ function Navbar() {
       window.removeEventListener("scroll", handleScroll);
     };
   }, []);
-
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [location.pathname]);
 
   useEffect(() => {
     const handleEscape = (event: KeyboardEvent) => {
