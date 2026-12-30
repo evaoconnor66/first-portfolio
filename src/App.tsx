@@ -108,7 +108,7 @@ function App() {
 
     document.title = pageTitle
       ? `${pageTitle} | Eva O’Connor`
-      : "Eva O’Connor | Product & Interaction Designer";
+      : "Eva O’Connor | Product & Interaction Designer | Ireland";
   }, [location.pathname]);
 
   /* Reset scrolling when changing pages */
