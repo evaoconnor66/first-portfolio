@@ -95,14 +95,14 @@ function About() {
 
 <div className="about-cv">
   <div className="about-cv-action">
-    <button
-      type="button"
+    <a
       className="about-cv-button"
-      disabled
+      href={`${import.meta.env.BASE_URL}documents/Eva-OConnor-CV.pdf`}
+      download="Eva-OConnor-CV.pdf"
     >
       <i className="bi bi-download" aria-hidden="true"></i>
       Download my CV
-    </button>
+    </a>
     
   </div>
 
